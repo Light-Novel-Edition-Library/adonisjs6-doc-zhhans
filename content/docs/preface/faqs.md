@@ -1,48 +1,50 @@
 ---
-summary: Frequently asked questions about AdonisJS, the framework, and its ecosystem.
+summary: 关于 AdonisJS、框架本身及其生态的常见问题。
 ---
 
-# FAQs
+# 常见问题
 
-## Who maintains AdonisJS?
+## 谁在维护 AdonisJS？
 
-AdonisJS is an independent project created by [Harminder Virk](https://twitter.com/AmanVirk1) in 2015. The framework is actively maintained by the [core team](https://github.com/orgs/adonisjs/people) and community contributors.
+AdonisJS 是一个独立项目，由 [Harminder Virk](https://twitter.com/AmanVirk1) 于 2015 年创建。框架由[核心团队](https://github.com/orgs/adonisjs/people)和社区贡献者积极维护。
 
-The framework creator (Harminder Virk) is the project lead and works full-time on the framework.
+框架的创建者（Harminder Virk）是项目负责人，并全职投入框架开发。
 
-The project is funded through GitHub Sponsors. If you or your business benefit from AdonisJS, consider [sponsoring us to support the framework development](https://github.com/sponsors/thetutlage).
+项目通过 GitHub Sponsors 获得资助。如果你或你的企业从 AdonisJS 中受益，请考虑[赞助我们以支持框架开发](https://github.com/sponsors/thetutlage)。
 
-## How is AdonisJS licensed?
+## AdonisJS 采用何种许可证？
 
-AdonisJS (the framework) and the official packages are distributed under the [MIT License](https://opensource.org/license/mit/). In addition, the source code is publicly available on [GitHub](https://github.com/adonisjs).
+AdonisJS（框架本身）以及官方软件包均基于 [MIT 许可证](https://opensource.org/license/mit/) 分发。此外，源代码已在 [GitHub](https://github.com/adonisjs) 上公开。
 
-## Is AdonisJS reliable and well-maintained?
+## AdonisJS 可靠且维护良好吗？
 
-AdonisJS is used in production by [Marie Claire](https://www.marieclaire.com/), [Cleavr](https://cleavr.io), [Ledger](https://www.ledger.com/), [Cavai](https://cavai.com), [Kayako](https://kayako.com), [Renault Group](https://www.renaultgroup.com/en/), [Zakodium](https://www.zakodium.com/), [FIVB](https://www.fivb.com), and many more companies in varying capacities.
+AdonisJS 已在生产环境中被 [Marie Claire](https://www.marieclaire.com/)、[Cleavr](https://cleavr.io)、[Ledger](https://www.ledger.com/)、[Cavai](https://cavai.com)、[Kayako](https://kayako.com)、[Renault Group](https://www.renaultgroup.com/en/)、[Zakodium](https://www.zakodium.com/)、[FIVB](https://www.fivb.com) 等众多企业以不同规模使用。
 
-The framework creator works full-time on AdonisJS and ensures the framework is actively improved and maintained.
+框架创建者全职投入 AdonisJS，确保框架得到持续的改进与维护。
 
-- During the v6 release, we migrated to the ES module system.
-- Officially maintained packages have zero security vulnerabilities reported by Snyk’s security scan.
-- We continuously work towards writing better documentation, releasing new features, and improving the existing codebase. 
+- 在 v6 发布时，我们迁移到了 ES 模块系统。
+- 官方维护的软件包在 Snyk 安全扫描中报告的安全漏洞为零。
+- 我们持续致力于撰写更好的文档、发布新功能，并改进现有代码库。
 
-## Is AdonisJS fast?
+## AdonisJS 快吗？
 
-When creating the framework or adding new features, we primarily focus on solving real-world problems rather than cutting down the functionality to make AdonisJS win the benchmark Olympics.
+在创建框架或添加新功能时，我们主要聚焦于解决现实世界的问题，而不是削减功能来让 AdonisJS 在基准测试中获胜。
 
-However, we look closer at the performance metrics and fine-tune the framework performance wherever it matters. For example:
+不过，我们也会关注性能指标，并在关键之处对框架性能进行微调。例如：
 
-- The AdonisJS HTTP server in standalone mode is [on par with Fastify in performance](https://github.com/adonisjs/http-server/blob/main/benchmarks.md). 
-- The validation layer of the framework [outperforms other popular validation libraries](https://github.com/vinejs/vine/blob/main/benchmarks.md) in the Node.js ecosystem.
+- 独立模式下的 AdonisJS HTTP 服务器[性能与 Fastify 持平](https://github.com/adonisjs/http-server/blob/main/benchmarks.md)。
+- 框架的校验层[在 Node.js 生态中优于其他流行的校验库](https://github.com/vinejs/vine/blob/main/benchmarks.md)。
 
-## Do you offer paid support?
-Yes! On our website, you can learn more about the [priority support program](https://adonisjs.com/contact).
+## 你们提供付费支持吗？
 
-## How do I stay up to date with AdonisJS?
-Check out the following links to stay connected and up-to-date.
+提供！你可以在我们的网站上了解更多关于[优先支持计划](https://adonisjs.com/contact)的信息。
 
-- [Discord server](https://discord.gg/vDcEjq6)
-- [X (Formerly Twitter)](https://twitter.com/adonisframework)
-- [GitHub discussions](https://github.com/orgs/adonisjs/discussions)
-- [Blog and Newsletter](https://adonisjs.com/blog?referrer=adonisjs_docs_faq)
+## 如何及时了解 AdonisJS 的动态？
+
+查看以下链接，保持联系并获取最新信息。
+
+- [Discord 服务器](https://discord.gg/vDcEjq6)
+- [X（原 Twitter）](https://twitter.com/adonisframework)
+- [GitHub 讨论区](https://github.com/orgs/adonisjs/discussions)
+- [博客与新闻邮件](https://adonisjs.com/blog?referrer=adonisjs_docs_faq)
 - [Adocasts](https://adocasts.com/?referrer=adonisjs_docs_faq)

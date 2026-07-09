@@ -18,7 +18,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import { joinToURL } from "@adonisjs/core/helpers";
 import { existsSync, writeFileSync } from "node:fs";
 import string from "@adonisjs/core/helpers/string";
-import { join, relative } from "node:path";
+import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
@@ -47,7 +47,25 @@ async function generateOgImage(entry: ReturnType<Collection["all"]>[0], htmlOutp
    * frontmatter from markdown files, I think Dimmer doesn't support it yet.
    */
   const htmlLocation = joinToURL(import.meta.url, "../", "dist", htmlOutput);
-  const html = await readFile(htmlLocation, "utf-8");
+  let html = await readFile(htmlLocation, "utf-8");
+
+  /**
+   * Inject `data-pagefind-url` using the page's clean URL (from og:url) so that
+   * Pagefind result links point to the site's clean URLs instead of the
+   * `.html` file path produced by the static export.
+   */
+  const ogUrlMatch = html.match(/<meta property="og:url" content="([^"]+)">/);
+  if (ogUrlMatch) {
+    try {
+      const pageUrl = new URL(ogUrlMatch[1]).pathname;
+      if (pageUrl && !html.includes("data-pagefind-url")) {
+        html = html.replace("<html", `<html data-pagefind-url="${pageUrl}"`);
+      }
+    } catch {
+      /* ignore malformed urls */
+    }
+  }
+
   const metaDescription = html.match(/<meta name="og:description" content="(.*)">/);
   const description = metaDescription ? metaDescription[1] : "";
   const category = html.match(
@@ -63,7 +81,11 @@ async function generateOgImage(entry: ReturnType<Collection["all"]>[0], htmlOutp
    * Generate the output filename
    */
   const relativePath = relative(join(fileURLToPath(APP_ROOT), "content/docs"), entry.contentPath);
-  const filename = relativePath.replace(".md", "").replace(/\//g, "-").replace("-", "_");
+  // Replace BOTH forward and back slashes so the filename stays flat and OS-independent.
+  // On Windows, path.relative() returns backslashes (e.g. "concepts\foo.md"); the old
+  // /\//g regex only matched forward slashes, which left a "\" in the path, created a
+  // non-existent subdirectory, and made sharp fail with "unable to open for write".
+  const filename = relativePath.replace(".md", "").replace(/[\\/]+/g, "_");
 
   /**
    * Skip generating the og image when it already exists
@@ -95,6 +117,7 @@ async function generateOgImage(entry: ReturnType<Collection["all"]>[0], htmlOutp
 
   try {
     if (shouldGenerateOgImage) {
+      await mkdir(dirname(output), { recursive: true });
       await sharp(Buffer.from(svg))
         .resize(1200 * 1.1, 630 * 1.1)
         .png()
@@ -133,7 +156,7 @@ async function exportHTML() {
         await generateOgImage(entry, output.filePath);
         ace.ui.logger.action(`create ${output.filePath}`).succeeded();
       } catch (error) {
-        ace.ui.logger.action(`create ${entry.permalink}`).failed(error);
+        ace.ui.logger.action(`create ${entry.permalink}`).failed(error as string | Error);
       }
     }
   }

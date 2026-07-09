@@ -1,40 +1,42 @@
 ---
-summary: Update your AdonisJS application without restarting the process using hot module replacement (HMR).
+summary: 使用热模块替换（HMR）在不重启进程的情况下更新你的 AdonisJS 应用。
 ---
 
-# Hot module replacement
+# 热模块替换
 
-Hot module replacement (HMR) refers to the process of reloading JavaScript modules after modification without restarting the entire process. HMR usually results in a faster feedback loop since, after a file change, you do not have to wait for the whole of the process to restart.
+热模块替换（HMR）指的是在修改 JavaScript 模块后重新加载它们，而无需重启整个进程的过程。HMR 通常会带来更快的反馈循环，因为在文件变更后，你无需等待整个进程重启。
 
-The term HMR has been used for many years now in the frontend ecosystem, where tools like Vite can hot-reload modules and apply changes to a webpage while maintaining its existing state.
+HMR 这个术语在前端生态中已经使用多年，在 Vite 等工具中，它可以热重载模块并将变更应用到网页上，同时保持其现有状态。
 
-However, the HMR performed by AdonisJS is a lot simpler and vastly differs from tools like Vite or Webpack. Our goal with HMR is to offer faster reloads, and that's it.
+然而，AdonisJS 执行的 HMR 要简单得多，而且与 Vite 或 Webpack 等工具有着很大的不同。我们进行 HMR 的目标只是提供更快的重载，仅此而已。
 
-## Key concepts
+## 关键概念
 
-### No updates are propagated to the browser
+### 不会向浏览器传播任何更新
 
-Since AdonisJS is a backend framework, we are not in charge of maintaining the state of a frontend application or applying CSS to a web page. Therefore, our HMR integration cannot talk to your frontend app and reconcile its state.
+由于 AdonisJS 是一个后端框架，我们并不负责维护前端应用的状态，也不负责向网页应用 CSS。因此，我们的 HMR 集成无法与你的前端应用对话并调和其状态。
 
-In fact, not every AdonisJS application is a browser-rendered web app. Many use AdonisJS for creating pure JSON APIs, and they can also benefit from our HMR integration.
+事实上，并非每个 AdonisJS 应用都是浏览器渲染的 Web 应用。许多应用使用 AdonisJS 来创建纯 JSON API，它们同样可以从我们的 HMR 集成中获益。
 
-### Works only with dynamic imports
-Most HMR tools use code transformations to inject additional code into the compiled output. At AdonisJS, we are not a big fan of transpilers and always strive to embrace the platform as it is. Therefore, our approach to HMR uses [Node.js loader hooks](https://nodejs.org/api/module.html#customization-hooks) and works only with dynamic imports.
+### 仅适用于动态导入
 
-**The good news is that all the critical parts of your AdonisJS application are dynamically imported by default**. For example, Controllers, middleware, and event listeners are all dynamically imported, and hence, you can leverage HMR from today without changing a single line of code in your app.
+大多数 HMR 工具会使用代码转换，将额外的代码注入到编译输出中。在 AdonisJS，我们并不热衷于转译器，始终努力如实地拥抱平台本身。因此，我们实现 HMR 的方式使用了 [Node.js loader hooks](https://nodejs.org/api/module.html#customization-hooks)，并且仅适用于动态导入。
 
-It is worth mentioning that the imports of a dynamically imported module can be at the top level. For example, a controller (which is dynamically imported in the routes file) can have top-level imports for validators, TSX files, models, and services, and they all benefit from HMR.
+**好消息是，你的 AdonisJS 应用中所有关键部分默认都是动态导入的**。例如，控制器、中间件和事件监听器都是动态导入的，因此，你今天就可以利用 HMR，而无需改动应用中的任何一行代码。
 
-## Usage
-All official starter kits have been updated to use HMR by default. However, if you have an existing application, you can configure HMR as follows.
+值得一提的是，被动态导入的模块的导入语句可以位于顶层。例如，一个控制器（在路由文件中被动态导入）可以为校验器、TSX 文件、模型和服务使用顶层导入，它们都能从 HMR 中获益。
 
-Install the [hot-hook](https://github.com/Julien-R44/hot-hook) npm package as a development dependency. The AdonisJS core team has created this package, which can also be used outside of an AdonisJS application.
+## 用法
+
+所有官方启动套件都已更新为默认使用 HMR。不过，如果你有一个既有的应用，可以按如下方式配置 HMR。
+
+安装 [hot-hook](https://github.com/Julien-R44/hot-hook) npm 包作为开发依赖。这个包由 AdonisJS 核心团队创建，也可以在 AdonisJS 应用之外使用。
 
 ```sh
 npm i -D hot-hook
 ```
 
-Next, copy-paste the following configuration to the `package.json` file. The `boundaries` property accepts an array of glob patterns that must be considered for HMR.
+接下来，将以下配置复制粘贴到 `package.json` 文件中。`boundaries` 属性接受一个 glob 模式数组，这些模式所匹配的文件都应被纳入 HMR 的考量范围。
 
 ```json
 {
@@ -47,13 +49,13 @@ Next, copy-paste the following configuration to the `package.json` file. The `bo
 }
 ```
 
-After the configuration, you can start the development server with the `--hmr` flag.
+配置完成后，你可以使用 `--hmr` 标志启动开发服务器。
 
 ```sh
 node ace serve --hmr
 ```
 
-Also, you might want to update the `dev` script within the `package.json` file to use this new flag.
+另外，你可能想要更新 `package.json` 文件中的 `dev` 脚本以使用这个新标志。
 
 ```json
 {
@@ -63,34 +65,36 @@ Also, you might want to update the `dev` script within the `package.json` file t
 }
 ```
 
-## Full reloads vs HMR
+## 完全重载 vs HMR
 
-:::note
+::::note
 
-This section explains the underlying workings of `hot-hook`. Feel free to skip it if you are not in the mood to read extended technical theory 🤓
+本节讲解 `hot-hook` 的底层工作机制。如果你没有心情阅读扩展的技术理论，可以随意跳过 🤓
 
-Or, go through the [README file](https://github.com/Julien-R44/hot-hook) of the package if you want an even deeper explanation.
+或者，如果你想了解更深入的说明，可以阅读该包的 [README 文件](https://github.com/Julien-R44/hot-hook)。
 
-:::
+::::
 
-Let's understand when AdonisJS will perform a complete reload (restarting the process) and when it will hot reload the module.
+让我们了解一下 AdonisJS 何时会执行一次完整的重载（重启进程），以及何时会热重载模块。
 
-### Creating a dependency tree
-When using the `--hmr` flag, AdonisJS will use `hot-hook` to create a dependency tree of your application starting from the `bin/server.ts` file and will watch all the files that are part of this dependency tree.
+### 创建依赖树
 
-It means that if you create a TypeScript file in your application source code but never import it anywhere in your app, this file will not trigger any reload. It will be ignored as if the file does not exist.
+当使用 `--hmr` 标志时，AdonisJS 会使用 `hot-hook` 从 `bin/server.ts` 文件开始创建你应用的依赖树，并会监控属于该依赖树的所有文件。
 
-### Identifying boundaries
-Next, `hot-hook` will use the `boundaries` array from the configuration to identify the files that qualify for HMR. 
+这意味着，如果你在应用源代码中创建了一个 TypeScript 文件，但从未在任何地方导入它，这个文件将不会触发任何重载。它会被忽略，就好像该文件不存在一样。
 
-As a rule of thumb, you should never register config files, service providers, or preload files as boundaries. This is because these files usually result in some side-effect that will re-occur if we reload them without clearing the side-effects. Here are some examples:
+### 识别边界
 
-- The `config/database.ts` file establishes a connection with the database. Hot reloading this file means closing the existing connection and re-creating it. The same can be achieved by restarting the entire process without adding any additional complexity.
+接下来，`hot-hook` 会使用配置中的 `boundaries` 数组来识别有资格进行 HMR 的文件。
 
-- The `start/routes.ts` file is used to register the routes. Hot reloading this file means removing existing routes registered with the framework and re-registering them. Again, restarting the process is simple.
+作为经验法则，你绝不应该把配置文件、服务提供者或预加载文件注册为边界。这是因为这些文件通常会产生一些副作用，如果我们在不清除副作用的情况下重新加载它们，这些副作用会再次发生。以下是一些示例：
 
-In other words, we can say that the modules imported/executed during an HTTP request should be part of HMR boundaries, and modules needed to boot the application should not be.
+- `config/database.ts` 文件负责与数据库建立连接。热重载该文件意味着关闭现有连接并重新创建它。同样的效果可以通过重启整个进程来实现，而无需增加额外的复杂度。
 
-### Performing reloads
-Once `hot-hook` has identified the boundaries, it will perform HMR for dynamically imported modules that are part of the boundary and restart the process for the rest of the files.
+- `start/routes.ts` 文件用于注册路由。热重载该文件意味着移除已向框架注册的现有路由并重新注册它们。同样，重启进程更简单。
 
+换句话说，我们可以说在 HTTP 请求期间被导入/执行的模块应当是 HMR 边界的一部分，而启动应用所需的模块则不应是。
+
+### 执行重载
+
+一旦 `hot-hook` 识别出了边界，它就会对属于边界、且被动态导入的模块执行 HMR，并对其余文件重启进程。

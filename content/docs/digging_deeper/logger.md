@@ -1,14 +1,14 @@
 ---
-summary: Learn how to use the AdonisJS logger to write logs to the console, files, and external services. Built on top of Pino, the logger is fast and supports multiple targets.
+summary: 学习如何使用 AdonisJS 日志记录器将日志写入控制台、文件和外部服务。日志记录器构建于 Pino 之上，速度快且支持多个目标（target）。
 ---
 
-# Logger
+# 日志记录器（Logger）
 
-AdonisJS has an inbuilt logger that supports writing logs to a **file**, **standard output**, and **external logging services**. Under the hood, we use [pino](https://getpino.io/#/). Pino is one of the fastest logging libraries in the Node.js ecosystem that generates logs in the [NDJSON format](https://github.com/ndjson/ndjson-spec).
+AdonisJS 拥有一个内置的日志记录器，支持将日志写入 **文件**、**标准输出** 和 **外部日志服务**。在底层，我们使用 [pino](https://getpino.io/#/)。Pino 是 Node.js 生态系统中最快的日志库之一，它以 [NDJSON 格式](https://github.com/ndjson/ndjson-spec)生成日志。
 
-## Usage
+## 用法
 
-To begin, you may import the Logger service to write logs from anywhere inside your application.  The logs are written to `stdout` and will appear on the terminal.
+首先，你可以导入 Logger 服务，从而在应用中的任何地方写入日志。日志会被写入 `stdout` 并出现在终端上。
 
 ```ts
 import logger from '@adonisjs/core/services/logger'
@@ -17,7 +17,7 @@ logger.info('this is an info message')
 logger.error({ err: error }, 'Something went wrong')
 ```
 
-It is recommended to use the `ctx.logger` property during HTTP requests. The HTTP context holds an instance of a request-aware logger that adds the current request ID to every log statement.
+建议在 HTTP 请求期间使用 `ctx.logger` 属性。HTTP 上下文持有一个请求感知（request-aware）的日志记录器实例，它会将当前请求 ID 添加到每一条日志语句中。
 
 ```ts
 import router from '@adonisjs/core/services/router'
@@ -29,9 +29,9 @@ router.get('/users/:id', async ({ logger, params }) => {
 })
 ```
 
-## Configuration
+## 配置
 
-The config for the logger is stored within the `config/logger.ts` file. By default, only one logger is configured. However, you can define config for multiple loggers if you want to use more than one in your application.
+日志记录器的配置存储在 `config/logger.ts` 文件中。默认情况下，只配置了一个日志记录器。不过，如果你想在应用中使用多个日志记录器，可以为它们分别定义配置。
 
 
 ```ts
@@ -61,9 +61,9 @@ default
 
 <dd>
 
-The `default` property is a reference to one of the configured loggers within the same file under the `loggers` object. 
+`default` 属性是对同一文件中 `loggers` 对象下某个已配置日志记录器的引用。
 
-The default logger is used to write logs unless you select a specific logger when using the logger API.
+除非你在使用日志记录器 API 时选择了特定的日志记录器，否则将使用默认日志记录器来写入日志。
 
 </dd>
 
@@ -75,23 +75,23 @@ loggers
 
 <dd>
 
-The `loggers` object is a key-value pair to configure multiple loggers. The key is the name of the logger, and the value is the config object accepted by [pino](https://getpino.io/#/docs/api?id=options)
+`loggers` 对象是一个键值对，用于配置多个日志记录器。键是日志记录器的名称，值是 [pino](https://getpino.io/#/docs/api?id=options) 所接受的配置对象。
 
 </dd>
 </dl>
 
 
 
-## Transport targets
-Transports in pino play an essential role as they write logs to a destination. You can configure [multiple targets](https://getpino.io/#/docs/api?id=transport-object) within your config file, and pino will deliver logs to all of them. Each target can also specify a level from which it wants to receive the logs.
+## 传输目标（Transport targets）
+pino 中的传输（transport）扮演着至关重要的角色，因为它们将日志写入目的地。你可以在配置文件中配置[多个目标](https://getpino.io/#/docs/api?id=transport-object)，pino 会将日志分发给所有目标。每个目标还可以指定它希望从哪个级别开始接收日志。
 
-:::note
+::::note
 
-If you have not defined the `level` within the target configuration, the configured targets will inherit it from the parent logger.
+如果你没有在目标配置中定义 `level`，配置的目标将从父日志记录器继承该级别。
 
-This behavior is different from pino. In Pino, targets do not inherit levels from the parent logger.
+此行为与 pino 不同。在 Pino 中，目标不会从父日志记录器继承级别。
 
-:::
+::::
 
 ```ts
 {
@@ -133,7 +133,7 @@ File target
 
 <dd>
 
-The `pino/file` target writes logs to a file descriptor. The `destination = 1` means write logs to `stdout` (this is a standard [unix convention for file descriptors](https://en.wikipedia.org/wiki/File_descriptor)).
+`pino/file` 目标将日志写入一个文件描述符。`destination = 1` 表示将日志写入 `stdout`（这是[文件描述符的标准 unix 约定](https://en.wikipedia.org/wiki/File_descriptor)）。
 
 </dd>
 
@@ -145,16 +145,16 @@ Pretty target
 
 <dd>
 
-The `pino-pretty` target uses the [pino-pretty npm module](http://npmjs.com/package/pino-pretty) to pretty-print logs to a file descriptor.
+`pino-pretty` 目标使用 [pino-pretty npm 模块](http://npmjs.com/package/pino-pretty)将日志美化输出到一个文件描述符。
 
 </dd>
 </dl>
 
-## Defining targets conditionally
+## 有条件地定义目标
 
-It is common to register targets based on the environment in which the code is running. For example, using the `pino-pretty` target in development and the `pino/file` target in production.
+根据代码运行的环境注册目标是很常见的做法。例如，在开发环境中使用 `pino-pretty` 目标，在生产环境中使用 `pino/file` 目标。
 
-As shown below, constructing the `targets` array with conditionals makes the config file look untidy.
+如下所示，用条件语句来构造 `targets` 数组会让配置文件看起来杂乱无章。
 
 ```ts
 import app from '@adonisjs/core/services/app'
@@ -177,7 +177,7 @@ loggers: {
 }
 ```
 
-Therefore, you can use the `targets` helper to define conditional array items using a fluent API. We express the same conditionals in the following example using the `targets.pushIf` method.
+因此，你可以使用 `targets` helper，通过流式（fluent）API 来定义有条件的数组项。在以下示例中，我们使用 `targets.pushIf` 方法表达了相同的条件。
 
 ```ts
 import { targets, defineConfig } from '@adonisjs/core/logger'
@@ -200,7 +200,7 @@ loggers: {
 }
 ```
 
-To further simplify the code, you can define the config object for the `pino/file` and `pino-pretty` targets using the `targets.pretty` and `targets.file` methods.
+为了进一步简化代码，你可以使用 `targets.pretty` 和 `targets.file` 方法为 `pino/file` 和 `pino-pretty` 目标定义配置对象。
 
 ```ts
 import { targets, defineConfig } from '@adonisjs/core/logger'
@@ -217,9 +217,9 @@ loggers: {
 }
 ```
 
-## Using multiple loggers
+## 使用多个日志记录器
 
-AdonisJS has first-class support for configuring multiple loggers. The logger's unique name and config are defined within the `config/logger.ts` file.
+AdonisJS 对配置多个日志记录器提供了一等支持。日志记录器的唯一名称和配置在 `config/logger.ts` 文件中定义。
 
 ```ts
 export default defineConfig({
@@ -242,7 +242,7 @@ export default defineConfig({
 })
 ```
 
-Once configured, you can access a named logger using the `logger.use` method.
+配置完成后，你可以使用 `logger.use` 方法访问指定名称的日志记录器。
 
 ```ts
 import logger from '@adonisjs/core/services/logger'
@@ -254,11 +254,11 @@ logger.use('app')
 logger.use()
 ```
 
-## Dependency injection
+## 依赖注入
 
-When using Dependency injection, you can type-hint the `Logger` class as a dependency, and the IoC container will resolve an instance of the default logger defined inside the config file.
+在使用依赖注入时，你可以将 `Logger` 类作为依赖进行类型提示，IoC 容器将解析出配置文件中定义的默认日志记录器的实例。
 
-If the class is constructed during an HTTP request, then the container will inject the request-aware instance of the Logger.
+如果该类是在 HTTP 请求期间构造的，那么容器将注入请求感知的 Logger 实例。
 
 ```ts
 import { inject } from '@adonisjs/core'
@@ -279,9 +279,9 @@ class UserService {
 }
 ```
 
-## Logging methods
+## 日志记录方法
 
-The Logger API is nearly identical to Pino, except the AdonisJS logger is not an instance of an Event emitter (whereas Pino is). Apart from that, the logging methods have the same API as pino.
+Logger API 与 Pino 几乎完全相同，只是 AdonisJS 日志记录器不是 Event emitter 的实例（而 Pino 是）。除此之外，日志记录方法与 pino 具有相同的 API。
 
 ```ts
 import logger from '@adonisjs/core/services/logger'
@@ -294,23 +294,23 @@ logger.error({ err: Error }, 'Something went wrong')
 logger.fatal({ err: Error }, 'Something went wrong')
 ```
 
-An additional merging object can be passed as the first argument. Then, the object properties are added to the output JSON.
+可以将一个额外的合并对象作为第一个参数传递。然后，该对象的属性会被添加到输出的 JSON 中。
 
 ```ts
 logger.info({ user: user }, 'Fetched user by id %s', user.id)
 ```
 
-To display errors, you can [use the `err` key](https://getpino.io/#/docs/api?id=serializers-object) to specify the error value.
+要显示错误，你可以[使用 `err` 键](https://getpino.io/#/docs/api?id=serializers-object)来指定错误值。
 
 ```ts
 logger.error({ err: error }, 'Unable to lookup user')
 ```
 
-## Logging conditionally
+## 有条件地记录日志
 
-The logger produces logs for and above the level configured in the config file. For example, if the level is set to `warn`, the logs for the `info`, `debug`, and the `trace` levels will be ignored.
+日志记录器只会为配置文件中所配置级别及以上的级别生成日志。例如，如果级别设置为 `warn`，那么 `info`、`debug` 和 `trace` 级别的日志将被忽略。
 
-If computing data for a log message is expensive, you should check if a given log level is enabled before computing the data.
+如果为某条日志消息计算数据的开销很大，你应该在计算数据之前先检查给定的日志级别是否已启用。
 
 ```ts
 import logger from '@adonisjs/core/services/logger'
@@ -321,7 +321,7 @@ if (logger.isLevelEnabled('debug')) {
 }
 ```
 
-You may express the same conditional using the `ifLevelEnabled` method. The method accepts a callback as the 2nd argument, which gets executed when the specified logging level is enabled.
+你可以使用 `ifLevelEnabled` 方法表达相同的条件。该方法接受一个回调作为第 2 个参数，当指定的日志级别启用时该回调会被执行。
 
 ```ts
 logger.ifLevelEnabled('debug', async () => {
@@ -330,11 +330,11 @@ logger.ifLevelEnabled('debug', async () => {
 })
 ```
 
-## Child logger
+## 子日志记录器（Child logger）
 
-A child logger is an isolated instance that inherits the config and bindings from the parent logger.
+子日志记录器是一个隔离的实例，它从父日志记录器继承配置和绑定（bindings）。
 
-An instance of the child logger can be created using the `logger.child` method. The method accepts bindings as the first argument and an optional config object as the second argument.
+可以使用 `logger.child` 方法创建子日志记录器的实例。该方法接受绑定作为第一个参数，以及一个可选的配置对象作为第二个参数。
 
 ```ts
 import logger from '@adonisjs/core/services/logger'
@@ -342,15 +342,15 @@ import logger from '@adonisjs/core/services/logger'
 const requestLogger = logger.child({ requestId: ctx.request.id() })
 ```
 
-The child logger can also log under a different logging level.
+子日志记录器也可以在不同的日志级别下记录日志。
 
 ```ts
 logger.child({}, { level: 'warn' })
 ```
 
-## Pino statics
+## Pino 静态成员
 
-[Pino static](https://getpino.io/#/docs/api?id=statics) methods and properties are exported by the `@adonisjs/core/logger` module.
+[Pino 静态](https://getpino.io/#/docs/api?id=statics)方法和属性由 `@adonisjs/core/logger` 模块导出。
 
 ```ts
 import { 
@@ -364,9 +364,9 @@ import {
 } from '@adonisjs/core/logger'
 ```
 
-## Writing logs to a file
+## 将日志写入文件
 
-Pino ships with a `pino/file` target, which you can use to write logs to a file. Within the target options, you can specify the log file destination path.
+Pino 自带一个 `pino/file` 目标，你可以用它将日志写入文件。在目标选项中，你可以指定日志文件的目的地路径。
 
 ```ts
 app: {
@@ -388,8 +388,8 @@ app: {
 }
 ```
 
-### File rotation
-Pino does not have inbuilt support for file rotation, and therefore, you either have to use a system-level tool like [logrotate](https://getpino.io/#/docs/help?id=rotate) or make use of a third-party package like [pino-roll](https://github.com/feugy/pino-roll).
+### 文件轮转（File rotation）
+Pino 没有内置的文件轮转支持，因此你要么必须使用像 [logrotate](https://getpino.io/#/docs/help?id=rotate) 这样的系统级工具，要么使用像 [pino-roll](https://github.com/feugy/pino-roll) 这样的第三方包。
 
 ```sh
 npm i pino-roll
@@ -420,11 +420,11 @@ app: {
 ```
 
 
-## Hiding sensitive values
+## 隐藏敏感值
 
-Logs can become the source for leaking sensitive data. Therefore, it is recommended to observe your logs and remove/hide sensitive values from the output.
+日志可能成为敏感数据泄露的来源。因此，建议你观察你的日志，并从输出中移除/隐藏敏感值。
 
-In Pino, you can use the `redact` option to hide/remove sensitive key-value pairs from the logs. Under the hood, the [fast-redact](https://github.com/davidmarkclements/fast-redact) package is used, and you can consult its documentation to view available expressions.
+在 Pino 中，你可以使用 `redact` 选项从日志中隐藏/移除敏感的键值对。在底层，它使用了 [fast-redact](https://github.com/davidmarkclements/fast-redact) 包，你可以查阅其文档以查看可用的表达式。
 
 ```ts
 // title: config/logger.ts
@@ -451,7 +451,7 @@ logger.info({ username, password }, 'user signup')
 // output: {"username":"virk","password":"[Redacted]","msg":"user signup"}
 ```
 
-By default, the value is replaced with the `[Redacted]` placeholder. You can define a custom placeholder or remove the key-value pair.
+默认情况下，该值会被替换为 `[Redacted]` 占位符。你可以定义自定义占位符，或移除该键值对。
 
 ```ts
 redact: {
@@ -466,10 +466,10 @@ redact: {
 }
 ```
 
-### Using the Secret data type
-An alternative to redaction is to wrap sensitive values inside the Secret class. For example:
+### 使用 Secret 数据类型
+除了脱敏（redaction），另一种方式是将敏感值包裹在 Secret 类中。例如：
 
-See also: [Secret class usage docs](../references/helpers.md#secret)
+另见：[Secret 类用法文档](../references/helpers.md#secret)
 
 ```ts
 import { Secret } from '@adonisjs/core/helpers'

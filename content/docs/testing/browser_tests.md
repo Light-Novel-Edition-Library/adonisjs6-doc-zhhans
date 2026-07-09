@@ -1,29 +1,29 @@
 ---
-summary: Browser testing with Playwright and Japa inside AdonisJS applications.
+summary: 在 AdonisJS 应用中使用 Playwright 和 Japa 进行浏览器测试。
 ---
 
-# Browser tests
+# 浏览器测试
 
-Browser tests are executed inside real browsers like Chrome, Firefox, or Safari. We make use of [Playwright](https://playwright.dev/) (a browser automation tool) for interacting with webpages programmatically.
+浏览器测试在 Chrome、Firefox 或 Safari 等真实浏览器中执行。我们使用 [Playwright](https://playwright.dev/)（一个浏览器自动化工具）来以编程方式与网页交互。
 
-Playwright is both a testing framework and a library that exposes JavaScript APIs to interact with the browser. We **do not use the Playwright testing framework** because we are already using Japa, and using multiple testing frameworks inside a single project will only lead to confusion and config bloat.
+Playwright 既是一个测试框架，也是一个暴露 JavaScript API 以与浏览器交互的库。我们 **不使用 Playwright 的测试框架**，因为我们已经在使用 Japa，而在单个项目中使用多个测试框架只会导致混乱和配置臃肿。
 
-Instead, we will use the [Browser Client](https://japa.dev/docs/plugins/browser-client) plugin from Japa, which integrates nicely with Playwright and offers a great testing experience.
+相反，我们将使用 Japa 的 [Browser Client](https://japa.dev/docs/plugins/browser-client) 插件，它与 Playwright 集成良好，并提供出色的测试体验。
 
-## Setup
-The first step is to install the following packages from the npm packages registry.
+## 安装配置
+第一步是从 npm 包注册表安装以下软件包。
 
-:::codegroup
+::::codegroup
 
 ```sh
 // title: npm
 npm i -D playwright @japa/browser-client
 ```
 
-:::
+::::
 
-### Registering browser suite
-Let's start by creating a new test suite for browser tests inside the `adonisrc.ts` file. The test files for the browser suite will be stored inside the `tests/browser` directory.
+### 注册浏览器套件
+让我们先在 `adonisrc.ts` 文件中为浏览器测试创建一个新的测试套件。浏览器套件的测试文件将存放在 `tests/browser` 目录中。
 
 ```ts
 {
@@ -43,8 +43,8 @@ Let's start by creating a new test suite for browser tests inside the `adonisrc.
 }
 ```
 
-### Configuring the plugin
-Before you can start writing tests, you must register the `browserClient` plugin within the `tests/bootstrap.ts` file.
+### 配置插件
+在开始编写测试之前，你必须在 `tests/bootstrap.ts` 文件中注册 `browserClient` 插件。
 
 ```ts
 import { browserClient } from '@japa/browser-client'
@@ -61,10 +61,10 @@ export const plugins: Config['plugins'] = [
 ]
 ```
 
-## Basic example
-Let's create an example test that will open the home page of your AdonisJS application and verify the contents of the page. The [`visit`](https://japa.dev/docs/plugins/browser-client#browser-api) helper opens a new page and visits a URL. The return value is the [page object](https://playwright.dev/docs/api/class-page).
+## 基础示例
+让我们创建一个示例测试，它会打开 AdonisJS 应用的主页并验证页面内容。[`visit`](https://japa.dev/docs/plugins/browser-client#browser-api) 辅助函数会打开一个新页面并访问某个 URL。其返回值是 [page 对象](https://playwright.dev/docs/api/class-page)。
 
-See also: [List of assertions methods](https://japa.dev/docs/plugins/browser-client#assertions)
+另见：[断言方法列表](https://japa.dev/docs/plugins/browser-client#assertions)
 
 ```sh
 node ace make:test pages/home --suite=browser
@@ -83,7 +83,7 @@ test.group('Home page', () => {
 })
 ```
 
-Finally, let's run the above test using the `test` command. You may use the `--watch` flag to create a file watcher and re-run tests on every file change.
+最后，让我们使用 `test` 命令运行上面的测试。你可以使用 `--watch` 标志创建文件监视器，并在每次文件更改时重新运行测试。
 
 ```sh
 node ace test browser
@@ -91,10 +91,10 @@ node ace test browser
 
 ![](./browser_tests_output.jpeg)
 
-## Reading/writing cookies
-When testing inside a real browser, the cookies are persisted throughout the lifecycle of a [browser context](https://playwright.dev/docs/api/class-browsercontext). 
+## 读取/写入 cookie
+在真实浏览器中测试时，cookie 会在整个[浏览器上下文（browser context）](https://playwright.dev/docs/api/class-browsercontext)的生命周期内保持存在。
 
-Japa creates a fresh browser context for each test. Therefore, the cookies from one test will not leak onto other tests. However, multiple page visits inside a single test will share the cookies because they use the same `browserContext`.
+Japa 为每个测试创建一个全新的浏览器上下文。因此，一个测试中的 cookie 不会泄漏到其他测试中。不过，单个测试中的多次页面访问将共享 cookie，因为它们使用的是同一个 `browserContext`。
 
 ```ts
 test.group('Home page', () => {
@@ -112,7 +112,7 @@ test.group('Home page', () => {
 })
 ```
 
-Similarly, the cookies set by the server can be accessed using the `browserContext.getCookie` method.
+类似地，服务器设置的 cookie 可以使用 `browserContext.getCookie` 方法访问。
 
 ```ts
 import router from '@adonisjs/core/services/router'
@@ -137,7 +137,7 @@ test.group('Home page', () => {
 })
 ```
 
-You may use the following methods to read/write encrypted and plain cookies.
+你可以使用以下方法来读取/写入加密 cookie 和明文 cookie。
 
 ```ts
 // Write
@@ -149,11 +149,11 @@ await browserContext.getEncryptedCookie('cartTotal')
 await browserContext.getPlainCookie('cartTotal')
 ```
 
-## Populating session store
-If you are using the [`@adonisjs/session`](../basics/session.md) package to read/write session data in your application, you may also want to use the `sessionBrowserClient` plugin to populate the session store when writing tests.
+## 填充会话存储
+如果你使用 [`@adonisjs/session`](../basics/session.md) 包在应用中读写会话数据，那么在编写测试时你可能还想使用 `sessionBrowserClient` 插件来填充会话存储。
 
-### Setup
-The first step is registering the plugin inside the `tests/bootstrap.ts` file.
+### 安装配置
+第一步是在 `tests/bootstrap.ts` 文件中注册该插件。
 
 ```ts
 // insert-start
@@ -169,17 +169,17 @@ export const plugins: Config['plugins'] = [
 ]
 ```
 
-And then, update the `.env.test` file (create one if it is missing) and set the `SESSON_DRIVER` to `memory`.
+然后，更新 `.env.test` 文件（如果不存在则创建一个），并将 `SESSON_DRIVER` 设置为 `memory`。
 
 ```dotenv
 // title: .env.test
 SESSION_DRIVER=memory
 ```
 
-### Writing session data
-You may use the `browserContext.setSession` method to define the session data for the current browser context. 
+### 写入会话数据
+你可以使用 `browserContext.setSession` 方法为当前浏览器上下文定义会话数据。
 
-All page visits using the same browser context will have access to the same session data. However, the session data will be removed when the browser or the context is closed.
+使用同一浏览器上下文的所有页面访问都将能够访问相同的会话数据。不过，当浏览器或上下文关闭时，会话数据将被移除。
 
 ```ts
 test('checkout with cart items', async ({ browserContext, visit }) => {
@@ -202,7 +202,7 @@ test('checkout with cart items', async ({ browserContext, visit }) => {
 })
 ```
 
-Like the `setSession` method, you may use the `browser.setFlashMessages` method to define flash messages.
+与 `setSession` 方法类似，你可以使用 `browser.setFlashMessages` 方法来定义闪存消息。
 
 ```ts
 /**
@@ -224,18 +224,18 @@ await page.assertExists(page.locator(
 ))
 ```
 
-### Reading session data
-You may read the data inside a session store using the `browserContext.getSession` and `browser.getFlashMessages` methods. These methods will return all the data for the session ID associated with a specific browser context instance.
+### 读取会话数据
+你可以使用 `browserContext.getSession` 和 `browser.getFlashMessages` 方法读取会话存储中的数据。这些方法将返回与特定浏览器上下文实例关联的会话 ID 的所有数据。
 
 ```ts
 const session = await browserContext.getSession()
 const flashMessages = await browserContext.getFlashMessages()
 ```
 
-## Authenticating users
-If you are using the `@adonisjs/auth` package to authenticate users in your application, you may use the `authBrowserClient` Japa plugin to authenticate users when making HTTP requests to your application.
+## 认证用户
+如果你使用 `@adonisjs/auth` 包在应用中认证用户，那么在向应用发起 HTTP 请求时，你可以使用 `authBrowserClient` Japa 插件来认证用户。
 
-The first step is registering the plugin inside the `tests/bootstrap.ts` file.
+第一步是在 `tests/bootstrap.ts` 文件中注册该插件。
 
 ```ts
 // title: tests/bootstrap.ts
@@ -252,11 +252,11 @@ export const plugins: Config['plugins'] = [
 ]
 ```
 
-If you are using session-based authentication, make sure to also set up the session plugin. See [Populating session store - Setup](#setup-1).
+如果你使用基于会话的身份认证，请务必同时设置好 session 插件。参见[填充会话存储 - 安装配置](#setup-1)。
 
-That's all. Now, you may login users using the `loginAs` method. The method accepts the user object as the only argument and marks the user as logged in the current browser context.
+这样就可以了。现在，你可以使用 `loginAs` 方法登录用户。该方法接受用户对象作为唯一参数，并将该用户标记为在当前浏览器上下文中已登录。
 
-All page visits using the same browser context will have access to the logged-in user. However, the user session will be destroyed when the browser or the context is closed.
+使用同一浏览器上下文的所有页面访问都将能够访问已登录的用户。不过，当浏览器或上下文关闭时，用户会话将被销毁。
 
 ```ts
 import User from '#models/user'
@@ -271,7 +271,7 @@ test('get payments list', async ({ browserContext, visit }) => {
 })
 ```
 
-The `loginAs` method uses the default guard configured inside the `config/auth.ts` file for authentication. However, you may specify a custom guard using the `withGuard` method. For example:
+`loginAs` 方法使用 `config/auth.ts` 文件中配置的默认守卫进行身份认证。不过，你可以使用 `withGuard` 方法指定自定义守卫。例如：
 
 ```ts
 const user = await User.create(payload)
@@ -281,10 +281,10 @@ await browserContext
 ```
 
 
-## The route helper
-You may use the `route` helper from the TestContext to create a URL for a route. Using the route helper ensures that whenever you update your routes, you do not have to come back and fix all the URLs inside your tests.
+## route 辅助函数
+你可以使用 TestContext 中的 `route` 辅助函数为某个路由创建 URL。使用 route 辅助函数可确保每当你更新路由时，无需回过头去修复测试中所有的 URL。
 
-The `route` helper accepts the same set of arguments accepted by the global template method [route](../basics/routing.md#url-builder).
+`route` 辅助函数接受与全局模板方法 [route](../basics/routing.md#url-builder) 相同的一组参数。
 
 ```ts
 test('see list of users', async ({ visit, route }) => {

@@ -1,26 +1,26 @@
 ---
-summary: Use the `@adonisjs/lock` package to manage atomic locks in your AdonisJS application. 
+summary: 使用 `@adonisjs/lock` 包在你的 AdonisJS 应用中管理原子锁（atomic locks）。
 ---
 
-# Atomic Locks
+# 原子锁（Atomic Locks）
 
-An atomic lock, otherwise known as a `mutex`, is used for synchronizing access to a shared resource. In other words, it prevents several processes, or concurrent code, from executing a section of code at the same time.
+原子锁，也称为 `mutex`（互斥锁），用于同步对共享资源的访问。换句话说，它可以防止多个进程或并发代码同时执行某一段代码。
 
-The AdonisJS team has created a framework-agnostic package called [Verrou](https://github.com/Julien-R44/verrou). The `@adonisjs/lock` package is based on this package, **so make sure to also read [the Verrou documentation](https://verrou.dev/docs/introduction) which is more detailed.**
+AdonisJS 团队创建了一个与框架无关的包，名为 [Verrou](https://github.com/Julien-R44/verrou)。`@adonisjs/lock` 包基于此包，**因此请务必同时阅读更为详细的 [Verrou 文档](https://verrou.dev/docs/introduction)。**
 
-## Installation
+## 安装
 
-Install and configure the package using the following command:
+使用以下命令安装并配置该包：
 
 ```sh
 node ace add @adonisjs/lock
 ```
 
-:::disclosure{title="See steps performed by the add command"}
+::::disclosure{title="查看 add 命令执行的步骤"}
 
-1. Install the `@adonisjs/lock` package using the detected package manager.
+1. 使用检测到的包管理器安装 `@adonisjs/lock` 包。
 
-2. Registers the following service provider inside the `adonisrc.ts` file.
+2. 在 `adonisrc.ts` 文件中注册以下服务提供者。
     ```ts
     {
       providers: [
@@ -30,19 +30,19 @@ node ace add @adonisjs/lock
     }
     ```
 
-3. Create the `config/lock.ts` file.
+3. 创建 `config/lock.ts` 文件。
 
-4. Define the following environment variable alongside its validation inside the `start/env.ts` file.
+4. 在 `start/env.ts` 文件中定义以下环境变量及其校验规则。
    ```ts
    LOCK_STORE=redis
    ```
 
-5. Optionally, create the database migration for the `locks` table if using the `database` store.
+5. 如果使用 `database` store，可选地为 `locks` 表创建数据库迁移。
 
-:::
+::::
 
-## Configuration
-The configuration for the locks is stored inside the `config/lock.ts` file.
+## 配置
+锁的配置存储在 `config/lock.ts` 文件中。
 
 ```ts
 import env from '#start/env'
@@ -79,7 +79,7 @@ default
 
 <dd>
 
-The `default` store to use for managing locks. The store is defined within the same config file under the `stores` object.
+用于管理锁的 `default` store。该 store 在同一配置文件的 `stores` 对象中定义。
 
 </dd>
 
@@ -91,7 +91,7 @@ stores
 
 <dd>
 
-A collection of stores you plan to use within your application. We recommend always configuring the `memory` store that could be used during testing.
+你计划在应用中使用的 store 集合。我们建议始终配置一个可在测试期间使用的 `memory` store。
 
 </dd>
 
@@ -100,10 +100,10 @@ A collection of stores you plan to use within your application. We recommend alw
 ---
 
 
-### Environment variables
-The default lock store is defined using the `LOCK_STORE` environment variable, and therefore, you can switch between different stores in different environments. For example, use the `memory` store during testing and the `redis` store for development and production.
+### 环境变量
+默认的锁 store 使用 `LOCK_STORE` 环境变量定义，因此你可以在不同环境中切换不同的 store。例如，在测试期间使用 `memory` store，在开发和生产环境中使用 `redis` store。
 
-Also, the environment variable must be validated to allow one of the pre-configured stores. The validation is defined inside the `start/env.ts` file using the `Env.schema.enum` rule.
+此外，必须对该环境变量进行校验，以只允许使用预配置的 store 之一。校验在 `start/env.ts` 文件中使用 `Env.schema.enum` 规则定义。
 
 ```ts
 {
@@ -112,9 +112,9 @@ Also, the environment variable must be validated to allow one of the pre-configu
 ```
 
 ### Redis store
-The `redis` store has a peer dependency on the `@adonisjs/redis` package; therefore, you must configure this package before using the Redis store.
+`redis` store 对 `@adonisjs/redis` 包有一个对等依赖（peer dependency）；因此，在使用 Redis store 之前，你必须先配置该包。
 
-Following is the list of options the Redis store accepts:
+以下是 Redis store 接受的选项列表：
 
 ```ts
 {
@@ -130,16 +130,16 @@ connectionName
 </dt>
 <dd>
 
-The `connectionName` property refers to a connection defined within the `config/redis.ts` file.
+`connectionName` 属性引用在 `config/redis.ts` 文件中定义的连接。
 
 </dd>
 </dl>
 
 ### Database store
 
-The `database` store has a peer dependency on the `@adonisjs/lucid` package, and therefore, you must configure this package before using the database store.
+`database` store 对 `@adonisjs/lucid` 包有一个对等依赖，因此，在使用 database store 之前，你必须先配置该包。
 
-Following is the list of options the database store accepts:
+以下是 database store 接受的选项列表：
 
 ```ts
 {
@@ -160,7 +160,7 @@ connectionName
 
 <dd>
 
-Reference to the database connection defined within the `config/database.ts` file. If not defined, we will use the default database connection.
+对 `config/database.ts` 文件中定义的数据库连接的引用。如果未定义，我们将使用默认的数据库连接。
 
 </dd>
 
@@ -172,7 +172,7 @@ tableName
 
 <dd>
 
-The database table to use to store rate limits. 
+用于存储限流数据的数据库表。
 
 </dd>
 
@@ -180,9 +180,9 @@ The database table to use to store rate limits.
 
 ### Memory store
 
-The `memory` store is a simple in-memory store that can be useful for testing purposes but not only. Sometimes, for some use cases, you might want to have a lock that is only valid for the current process and not shared across multiple ones.
+`memory` store 是一个简单的内存 store，不仅可用于测试目的。有时，在某些用例中，你可能希望拥有一个仅对当前进程有效、不跨多个进程共享的锁。
 
-The memory store is built on top of the [`async-mutex`](https://www.npmjs.com/package/async-mutex) package.
+memory store 构建于 [`async-mutex`](https://www.npmjs.com/package/async-mutex) 包之上。
 
 ```ts
 {
@@ -190,14 +190,14 @@ The memory store is built on top of the [`async-mutex`](https://www.npmjs.com/pa
 }
 ```
 
-## Locking a resource
+## 锁定资源
 
-Once you have configured your lock store, you can start using locks to protect your resources anywhere within your application.
+一旦配置好锁 store，你就可以开始在应用的任何地方使用锁来保护你的资源。
 
-Here is a simple example of how to use locks to protect a resource.
+以下是一个如何使用锁来保护资源的简单示例。
 
 
-:::codegroup
+::::codegroup
 
 ```ts
 // title: Manual locking
@@ -271,17 +271,17 @@ export default class OrderController {
 }
 ```
 
-:::
+::::
 
-This is a quick example of how to use locks within your application. 
+这是一个如何在应用中使用锁的快速示例。
 
-They are many other methods available to manage locks, such as `extend` for extending the lock duration, `getRemainingTime` to get the remaining time before the lock expires, options to configure the lock, and more.
+还有许多其他可用的方法来管理锁，例如用于延长锁持续时间的 `extend`、用于获取锁过期前剩余时间的 `getRemainingTime`、配置锁的各种选项等等。
 
-**For that, make sure to read the [Verrou documentation](https://verrou.dev/docs/introduction) for more details**. As a reminder, the `@adonisjs/lock` package is based on the `Verrou` package, so everything you read in the Verrou documentation is also applicable to the `@adonisjs/lock` package.
+**为此，请务必阅读 [Verrou 文档](https://verrou.dev/docs/introduction) 以获取更多细节**。提醒一下，`@adonisjs/lock` 包基于 `Verrou` 包，因此你在 Verrou 文档中读到的所有内容同样适用于 `@adonisjs/lock` 包。
 
-## Using another store
+## 使用另一个 store
 
-If you defined multiple stores inside the `config/lock.ts` file, you can use a different store for a specific lock by using the `use` method.
+如果你在 `config/lock.ts` 文件中定义了多个 store，你可以使用 `use` 方法为特定的锁使用不同的 store。
 
 ```ts
 import locks from '@adonisjs/lock/services/main'
@@ -289,7 +289,7 @@ import locks from '@adonisjs/lock/services/main'
 const lock = locks.use('redis').createLock('order.processing.1')
 ```
 
-Otherwise, if using only the `default` store, you can omit the `use` method.
+否则，如果只使用 `default` store，你可以省略 `use` 方法。
 
 ```ts
 import locks from '@adonisjs/lock/services/main'
@@ -297,9 +297,9 @@ import locks from '@adonisjs/lock/services/main'
 const lock = locks.createLock('order.processing.1')
 ```
 
-## Managing locks across multiple processes
+## 跨多个进程管理锁
 
-Sometimes, you might want to have one process creating and acquiring a lock, and another process releasing it. For example, you might want to acquire a lock inside a web request and release it inside a background job. This is possible using the `restoreLock` method.
+有时，你可能希望由一个进程创建并获取锁，而由另一个进程释放它。例如，你可能希望在 Web 请求中获取锁，并在后台任务中释放它。这可以通过 `restoreLock` 方法实现。
 
 ```ts
 // title: Your main server
@@ -349,20 +349,20 @@ export class ProcessOrder {
 }
 ```
 
-## Testing 
+## 测试
 
-During testing, you can use the `memory` store to avoid making real network requests to acquire locks. You can do this by setting the `LOCK_STORE` environment variable to `memory` inside the `.env.testing` file.
+在测试期间，你可以使用 `memory` store 以避免发起真实的网络请求来获取锁。你可以通过在 `.env.testing` 文件中将 `LOCK_STORE` 环境变量设置为 `memory` 来实现这一点。
 
 ```env
 // title: .env.test
 LOCK_STORE=memory
 ```
 
-## Create a custom lock store
+## 创建自定义锁 store
 
-First, make sure to consult the [Verrou documentation](https://verrou.dev/docs/custom-lock-store) that goes deeper into the creation of a custom lock store. In AdonisJS, it will be pretty much the same. 
+首先，请务必查阅深入介绍如何创建自定义锁 store 的 [Verrou 文档](https://verrou.dev/docs/custom-lock-store)。在 AdonisJS 中，做法基本相同。
 
-Let's create a simple Noop store that does not do anything. First, we must create a class that will implement the `LockStore` interface.
+让我们创建一个什么都不做的简单 Noop store。首先，我们必须创建一个实现 `LockStore` 接口的类。
 
 ```ts
 import type { LockStore } from '@adonisjs/lock/types'
@@ -418,9 +418,9 @@ class NoopStore implements LockStore {
 }
 ```
 
-### Defining the store factory
+### 定义 store 工厂函数
 
-Once you have created your store, you must define a simple factory function that will be used by `@adonisjs/lock` to create an instance of you store.
+一旦创建好 store，你必须定义一个简单的工厂函数，供 `@adonisjs/lock` 用于创建你的 store 实例。
 
 ```ts
 function noopStore(options: MyNoopStoreConfig) {
@@ -428,9 +428,9 @@ function noopStore(options: MyNoopStoreConfig) {
 }
 ```
 
-### Using the custom store
+### 使用自定义 store
 
-Once done, you may use the `noopStore` function as follows:
+完成后，你可以按如下方式使用 `noopStore` 函数：
 
 ```ts
 import { defineConfig } from '@adonisjs/lock'

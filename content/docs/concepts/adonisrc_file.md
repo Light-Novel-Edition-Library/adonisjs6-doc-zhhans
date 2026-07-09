@@ -1,24 +1,24 @@
 ---
-summary: 'The `adonisrc.ts` file is used to configure the workspace settings of your application.'
+summary: '`adonisrc.ts` 文件用于配置应用的工程设置。'
 ---
 
-# AdonisRC file
+# AdonisRC 文件
 
-The `adonisrc.ts` file is used to configure the workspace settings of your application. In this file, you can [register providers](#providers), define [command aliases](#commandsaliases), specify the [files to copy](#metafiles) to the production build, and much more.
+`adonisrc.ts` 文件用于配置应用的工程设置。在这个文件中，你可以[注册服务提供者](#providers)、定义[命令别名](#commandsaliases)、指定要复制到生产构建的[文件](#metafiles)，以及更多配置。
 
-:::warning
+::::warning
 
-The `adonisrc.ts` file is imported by tools other than your AdonisJS application. Therefore, you must not write any application specific code or environment specific conditionals in this file.
+`adonisrc.ts` 文件不仅会被你的 AdonisJS 应用导入，还会被其他工具导入。因此，你绝对不能在此文件中编写任何与具体应用相关或与环境相关的条件判断代码。
 
-:::
+::::
 
-The file contains the minimum required configuration to run your application. However, you can view the complete file contents by running the `node ace inspect:rcfile` command.
+该文件包含运行应用所需的最低配置。不过，你可以通过运行 `node ace inspect:rcfile` 命令查看完整的文件内容。
 
 ```sh
 node ace inspect:rcfile
 ```
 
-You can access the parsed RCFile contents using the `app` service.
+你可以使用 `app` 服务访问解析后的 RCFile 内容。
 
 ```ts
 import app from '@adonisjs/core/services/app'
@@ -28,11 +28,11 @@ console.log(app.rcFile)
 
 ## typescript
 
-The `typescript` property informs the framework and the Ace commands that your application uses TypeScript. Currently, this value is always set to `true`. However, we will later allow applications to be written in JavaScript.
+`typescript` 属性用于告知框架和 Ace 命令你的应用使用了 TypeScript。目前，该值始终设置为 `true`。不过，我们后续将允许使用 JavaScript 编写应用。
 
 ## directories
 
-A set of directories and their paths used by the scaffolding commands. If you decide to rename specific directories, update their new path inside the `directories` object to notify scaffolding commands.
+一组脚手架命令所使用的目录及其路径。如果你决定重命名特定目录，请在 `directories` 对象中更新其新路径，以便通知脚手架命令。
 
 ```ts
 {
@@ -66,22 +66,22 @@ A set of directories and their paths used by the scaffolding commands. If you de
 ```
 
 ## preloads
-An array of files to import at the time of booting the application. The files are imported immediately after booting the service providers.
 
-You can define the environment in which to import the file. The valid options are:
+一组在应用启动时要导入的文件。这些文件会在服务提供者启动之后立即被导入。
 
-- `web` environment refers to the process started for the HTTP server.
-- `console` environment refers to the Ace commands except for the `repl` command.
-- `repl` environment refers to the process started using the `node ace repl` command.
-- Finally, the `test` environment refers to the process started for running the tests.
+你可以定义导入该文件所处的环境。可用选项如下：
 
-
-:::note
-
-You can create and register a preload file using the `node ace make:preload` command.
+- `web` 环境指为 HTTP 服务器启动的进程。
+- `console` 环境指除 `repl` 命令之外的 Ace 命令。
+- `repl` 环境指使用 `node ace repl` 命令启动的进程。
+- 最后，`test` 环境指为运行测试而启动的进程。
 
 
-:::
+::::note
+
+你可以使用 `node ace make:preload` 命令创建并注册一个预加载文件。
+
+::::
 
 
 ```ts
@@ -109,12 +109,12 @@ You can create and register a preload file using the `node ace make:preload` com
 
 ## metaFiles
 
-The `metaFiles` array is a collection of files you want to copy to the `build` folder when creating the production build.
+`metaFiles` 数组是你在创建生产构建时要复制到 `build` 文件夹的一组文件。
 
-These are non-TypeScript/JavaScript files that must exist in the production build for your application to work. For example, the Edge templates, i18n language files, etc.
+这些是非 TypeScript/JavaScript 文件，你的应用要正常运行，生产构建中必须包含它们。例如 Edge 模板、i18n 语言文件等。
 
-- `pattern`: The [glob pattern](https://github.com/sindresorhus/globby#globbing-patterns) to find matching files. 
-- `reloadServer`: Reload the development server when matching files change.
+- `pattern`：用于查找匹配文件的 [glob 模式](https://github.com/sindresorhus/globby#globbing-patterns)。
+- `reloadServer`：当匹配文件发生变化时重新加载开发服务器。
 
 ```ts
 {
@@ -132,9 +132,10 @@ These are non-TypeScript/JavaScript files that must exist in the production buil
 ```
 
 ## commands
-An array of functions to lazy import ace commands from installed packages. Your applications commands will be imported automatically and hence you do not have to register them explicitly.
 
-See also: [Creating ace commands](../ace/creating_commands.md)
+一组用于从已安装包中懒加载导入 ace 命令的函数。你应用自己的命令会被自动导入，因此无需显式注册它们。
+
+另见：[创建 ace 命令](../ace/creating_commands.md)
 
 ```ts
 {
@@ -146,9 +147,10 @@ See also: [Creating ace commands](../ace/creating_commands.md)
 ```
 
 ## commandsAliases
-A key-value pairs of command aliases. This is usually to help you create memorable aliases for the commands that are harder to type or remember.
 
-See also: [Creating command aliases](../ace/introduction.md#creating-command-aliases)
+一组命令别名的键值对。通常用于为那些难以输入或记忆的命令创建好记的别名。
+
+另见：[创建命令别名](../ace/introduction.md#creating-command-aliases)
 
 ```ts
 {
@@ -158,7 +160,7 @@ See also: [Creating command aliases](../ace/introduction.md#creating-command-ali
 }
 ```
 
-You can also define multiple aliases for the same command.
+你还可以为同一个命令定义多个别名。
 
 ```ts
 {
@@ -171,9 +173,9 @@ You can also define multiple aliases for the same command.
 
 ## tests
 
-The `tests` object registers the test suites and some of the global settings for the test runner.
+`tests` 对象用于注册测试套件以及测试运行器的一些全局设置。
 
-See also: [Introduction to testing](../testing/introduction.md)
+另见：[测试入门](../testing/introduction.md)
 
 ```ts
 {
@@ -193,27 +195,28 @@ See also: [Introduction to testing](../testing/introduction.md)
 }
 ```
 
-- `timeout`: Define the default timeout for all the tests.
-- `forceExit`:  Forcefully exit the application process as soon as the tests are complete. Usually, it is good practice to perform a graceful exit.
-- `suite.name`: A unique name for the test suite.
-- `suite.files`: An array of glob patterns to import the test files.
-- `suite.timeout`: The default timeout for all the tests inside the suite.
+- `timeout`：为所有测试定义默认超时时间。
+- `forceExit`：测试一完成就强制退出应用进程。通常，优雅退出才是良好的实践。
+- `suite.name`：测试套件的唯一名称。
+- `suite.files`：用于导入测试文件的一组 glob 模式。
+- `suite.timeout`：套件内所有测试的默认超时时间。
 
 ## providers
-An array of service providers to load during the application boot phase.
 
-By default, the providers are loaded in all the environments. However, you can also define an explicit array of environments to import the provider.
+一组在应用启动阶段要加载的服务提供者。
 
-- `web` environment refers to the process started for the HTTP server.
-- `console` environment refers to the Ace commands except for the `repl` command.
-- `repl` environment refers to the process started using the `node ace repl` command.
-- Finally, the `test` environment refers to the process started for running the tests.
+默认情况下，服务提供者在所有环境中都会被加载。不过，你也可以显式定义一个环境数组来指定加载该提供者的环境。
 
-:::note
-Providers are loaded in the same order as registered inside the `providers` array.
-:::
+- `web` 环境指为 HTTP 服务器启动的进程。
+- `console` 环境指除 `repl` 命令之外的 Ace 命令。
+- `repl` 环境指使用 `node ace repl` 命令启动的进程。
+- 最后，`test` 环境指为运行测试而启动的进程。
 
-See also: [Service providers](./service_providers.md)
+::::note
+服务提供者会按照其在 `providers` 数组中注册的顺序被加载。
+::::
+
+另见：[服务提供者](./service_providers.md)
 
 ```ts
 {
@@ -251,11 +254,11 @@ See also: [Service providers](./service_providers.md)
 
 ## assetsBundler
 
-The `serve` and `build` command attempt to detect the assets used by your application to compile the frontend assets.
+`serve` 和 `build` 命令会尝试检测你的应用用于编译前端资源的打包工具。
 
-The detection is performed for [vite](https://vitejs.dev) by searching for the `vite.config.js` file and [Webpack encore](https://github.com/symfony/webpack-encore) by searching for the `webpack.config.js` file.
+检测过程是：通过查找 `vite.config.js` 文件来检测 [vite](https://vitejs.dev)，通过查找 `webpack.config.js` 文件来检测 [Webpack encore](https://github.com/symfony/webpack-encore)。
 
-However, if you use a different assets bundler, you can configure it inside the `adonisrc.ts` file as follows.
+不过，如果你使用了不同的资源打包工具，可以按如下方式在 `adonisrc.ts` 文件中进行配置。
 
 ```ts
 {
@@ -273,6 +276,6 @@ However, if you use a different assets bundler, you can configure it inside the 
 }
 ```
 
-- `name` - The name of the asset bundler you use. It is required for display purposes.
-- `devServer.*` - The command and its arguments to start the development server.
-- `build.*` - The command and its arguments to create the production build.
+- `name` - 你所使用的资源打包工具的名称。它仅用于展示。
+- `devServer.*` - 用于启动开发服务器的命令及其参数。
+- `build.*` - 用于创建生产构建的命令及其参数。

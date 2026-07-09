@@ -1,22 +1,22 @@
 ---
-summary: Learn how to create custom Ace commands in AdonisJS
+summary: 学习如何在 AdonisJS 中创建自定义 Ace 命令
 ---
 
-# Creating commands
+# 创建命令
 
-Alongside using Ace commands, you may also create custom commands as part of your application codebase. The commands are stored inside the `commands` directory (at the root level). You may create a command by running the following command.
+除了使用 Ace 命令，你也可以将自定义命令作为应用代码库的一部分来创建。命令存储在 `commands` 目录（位于根级别）。你可以通过运行以下命令来创建命令。
 
-See also: [Make command](../references/commands.md#makecommand)
+相关阅读：[Make command](../references/commands.md#makecommand)
 
 ```sh
 node ace make:command greet
 ```
 
-The above command will create a `greet.ts` file inside the `commands` directory. Ace commands are represented by a class and must implement the `run` method to execute the command instructions.
+上述命令会在 `commands` 目录中创建一个 `greet.ts` 文件。Ace 命令由一个类表示，并且必须实现 `run` 方法来执行命令逻辑。
 
-## Command metadata
+## 命令元数据
 
-The command metadata consists of the **command name**, **description**, **help text**, and the **options** to configure the command behavior.
+命令元数据包含**命令名称**、**描述**、**帮助文本**，以及用于配置命令行为的**选项**。
 
 ```ts
 import { BaseCommand } from '@adonisjs/core/ace'
@@ -41,9 +41,9 @@ export default class GreetCommand extends BaseCommand {
 
 <dd>
 
-The `commandName` property is used to define the command name. A command name should not contain spaces. Also, it is recommended to avoid using unfamiliar special characters like `*`, `&`, or slashes in the command name.
+`commandName` 属性用于定义命令名称。命令名称不应包含空格。此外，建议避免在命令名称中使用 `*`、`&` 或不熟悉的斜杠等特殊的字符。
 
-The command names can be under a namespace. For example, to define a command under the `make` namespace, you may prefix it with `make:`.
+命令名称可以位于某个命名空间之下。例如，要在 `make` 命名空间下定义一个命令，可以在其前面加上 `make:`。
 
 </dd>
 
@@ -53,7 +53,7 @@ The command names can be under a namespace. For example, to define a command und
 
 <dd>
 
-The command description is shown inside the commands list and on the command help screen. You must keep the description short and use the **help text** for longer descriptions.
+命令描述会显示在命令列表和命令帮助屏幕上。你必须保持描述简短，并使用**帮助文本**来书写更长的描述。
 
 </dd>
 
@@ -63,7 +63,7 @@ The command description is shown inside the commands list and on the command hel
 
 <dd>
 
-The help text is used to write a longer description or show usage examples.
+帮助文本用于书写更长的描述或展示用法示例。
 
 ```ts
 export default class GreetCommand extends BaseCommand {
@@ -76,7 +76,7 @@ export default class GreetCommand extends BaseCommand {
 }
 ```
 
-> The `{{ binaryName }}` variable substitution is a reference to the binary used to execute ace commands.
+> `{{ binaryName }}` 变量替换是对用于执行 ace 命令的二进制文件的引用。
 
 </dd>
 
@@ -86,7 +86,7 @@ export default class GreetCommand extends BaseCommand {
 
 <dd>
 
-You may define one or more aliases for the command name using the `aliases` property.
+你可以使用 `aliases` 属性为命令名称定义一个或多个别名。
 
 ```ts
 export default class GreetCommand extends BaseCommand {
@@ -103,9 +103,9 @@ export default class GreetCommand extends BaseCommand {
 
 <dd>
 
-By default, AdonisJS does not boot the application when running an Ace command. This ensures that the commands are quick to run and do not go through the application boot phase to perform simple tasks.
+默认情况下，AdonisJS 在运行 Ace 命令时不会启动应用。这样可以确保命令运行快速，并且无需经过应用启动阶段即可执行简单任务。
 
-However, if your command relies on the application state, you can tell Ace to start the app before executing the command.
+但是，如果你的命令依赖应用状态，你可以告诉 Ace 在执行命令之前启动应用。
 
 ```ts
 import { BaseCommand } from '@adonisjs/core/ace'
@@ -128,7 +128,7 @@ export default class GreetCommand extends BaseCommand {
 
 <dd>
 
-By default, Ace prints an error if you pass an unknown flag to the command. However, you can disable strict flags parsing at the command level using the `options.allowUnknownFlags` property.
+默认情况下，如果你向命令传递了未知的标志，Ace 会打印错误。但是，你可以使用 `options.allowUnknownFlags` 属性在命令级别禁用严格的标志解析。
 
 ```ts
 import { BaseCommand } from '@adonisjs/core/ace'
@@ -151,9 +151,9 @@ export default class GreetCommand extends BaseCommand {
 
 <dd>
 
-AdonisJS implicitly terminates the app after executing the command's `run` command. However, if you want to start a long-running process in a command, you must tell Ace not to kill the process.
+AdonisJS 会在执行完命令的 `run` 命令后隐式终止应用。但是，如果你想在命令中启动一个长时间运行的进程，就必须告诉 Ace 不要杀死该进程。
 
-See also: [Terminating app](#terminating-application) and [cleaning up before the app terminates](#cleaning-up-before-the-app-terminates) sections.
+相关阅读：[终止应用](#terminating-application) 以及 [应用终止前的清理](#cleaning-up-before-the-app-terminates) 章节。
 
 ```ts
 import { BaseCommand } from '@adonisjs/core/ace'
@@ -170,9 +170,9 @@ export default class GreetCommand extends BaseCommand {
 </dd>
 </dl>
 
-## Command lifecycle methods
+## 命令生命周期方法
 
-You may define the following lifecycle methods on a command class, and Ace will execute them in a pre-defined order.
+你可以在一个命令类上定义以下生命周期方法，Ace 会按照预定义的顺序执行它们。
 
 ```ts
 import { BaseCommand, args, flags } from '@adonisjs/core/ace'
@@ -199,8 +199,8 @@ export default class GreetCommand extends BaseCommand {
 <table>
   <thead>
     <tr>
-      <th width="120px">Method</th>
-      <th>Description</th>
+      <th width="120px">方法</th>
+      <th>描述</th>
     </tr>
   </thead>
   <tbody>
@@ -208,34 +208,34 @@ export default class GreetCommand extends BaseCommand {
       <td>
         <code>prepare</code>
       </td>
-      <td>This is the first method Ace executes on a command. This method can set up the state or data needed to run the command.</td>
+      <td>这是 Ace 在命令上执行的第一个方法。此方法可以设置运行命令所需的状态或数据。</td>
     </tr>
     <tr>
       <td>
         <code>interact</code>
       </td>
-      <td>The interact method is executed after the <code>prepare</code> method. It can be used to display prompts to the user. </td>
+      <td>interact 方法在 <code>prepare</code> 方法之后执行。它可以用于向用户显示交互提示。</td>
     </tr>
     <tr>
       <td>
         <code>run</code>
       </td>
-      <td>The command main logic goes inside the <code>run</code> method. This method is called after the <code>interact</code> method. </td>
+      <td>命令的主要逻辑放在 <code>run</code> 方法中。此方法在 <code>interact</code> 方法之后被调用。</td>
     </tr>
     <tr>
       <td>
         <code>completed</code>
       </td>
-      <td>The completed method is called after running all other lifecycle methods. This method can be used to perform cleanup or handle/display thrown raised by other methods.</td>
+      <td>completed 方法在运行完所有其他生命周期方法后被调用。此方法可以用于执行清理，或处理/展示其他方法抛出的异常。</td>
     </tr>
   </tbody>
 </table>
 
-## Dependency injection
+## 依赖注入
 
-Ace commands are constructed and executed using the [IoC container](../concepts/dependency_injection.md). Therefore, you can type-hint dependencies on command lifecycle methods and use the `@inject` decorator to resolve them.
+Ace 命令是通过 [IoC 容器](../concepts/dependency_injection.md) 构建和执行的。因此，你可以在命令的生命周期方法上标注依赖类型提示，并使用 `@inject` 装饰器来解析它们。
 
-For demonstration, let's inject the `UserService` class in all the lifecycle methods.
+为了演示，让我们将 `UserService` 类注入到所有生命周期方法中。
 
 ```ts
 import { inject } from '@adonisjs/core'
@@ -261,13 +261,13 @@ export default class GreetCommand extends BaseCommand {
 }
 ```
 
-## Handling errors and exit code
+## 处理错误与退出码
 
-Exceptions raised by commands are displayed using the CLI logger, and the command `exitCode` is set to `1` (a non-zero error code means the command failed).
+命令抛出的异常会通过 CLI 日志记录器显示，并且命令的 `exitCode` 会被设置为 `1`（非零错误码表示命令执行失败）。
 
-However, you may also capture errors by wrapping your code inside a `try/catch` block or using the `completed` lifecycle method to handle errors. In either situation, remember to update the command `exitCode` and `error` properties.
+不过，你也可以通过将代码包裹在 `try/catch` 块中，或使用 `completed` 生命周期方法来捕获错误。在这两种情况下，记得更新命令的 `exitCode` 和 `error` 属性。
 
-### Handling errors with try/catch
+### 使用 try/catch 处理错误
 
 ```ts
 import { BaseCommand } from '@adonisjs/core/ace'
@@ -285,7 +285,7 @@ export default class GreetCommand extends BaseCommand {
 }
 ```
 
-### Handling errors inside the completed method
+### 在 completed 方法中处理错误
 
 ```ts
 import { BaseCommand } from '@adonisjs/core/ace'
@@ -300,7 +300,7 @@ export default class GreetCommand extends BaseCommand {
       this.logger.error(this.error.message)
       
       /**
-       * Notify Ace that error has been handled
+       * 通知 Ace 错误已被处理
        */
       return true
     }
@@ -308,11 +308,11 @@ export default class GreetCommand extends BaseCommand {
 }
 ```
 
-## Terminating application
+## 终止应用
 
-By default, Ace will terminate the application after executing the command. However, if you have enabled the `staysAlive` option, you will have to explicitly terminate the application using the `this.terminate` method.
+默认情况下，Ace 会在执行完命令后终止应用。但是，如果你启用了 `staysAlive` 选项，就必须使用 `this.terminate` 方法显式终止应用。
 
-Let's assume we make a redis connection to monitor the server memory. We listen for the `error` event on the redis connection and terminate the app when the connection fails.
+假设我们建立一个 redis 连接来监控服务器内存。我们监听 redis 连接上的 `error` 事件，并在连接失败时终止应用。
 
 ```ts
 import { BaseCommand } from '@adonisjs/core/ace'
@@ -336,11 +336,11 @@ export default class GreetCommand extends BaseCommand {
 }
 ```
 
-## Cleaning up before the app terminates
+## 在应用终止前进行清理
 
-Multiple events can trigger an application to terminate, including the [`SIGTERM` signal](https://www.howtogeek.com/devops/linux-signals-hacks-definition-and-more/). Therefore, you must listen for the `terminating` hook in your commands to perform the cleanup.
+多个事件都可能触发应用终止，包括 [`SIGTERM` 信号](https://www.howtogeek.com/devops/linux-signals-hacks-definition-and-more/)。因此，你必须在命令中监听 `terminating` 钩子来执行清理工作。
 
-You can listen for the terminating hook inside the `prepare` lifecycle method.
+你可以在 `prepare` 生命周期方法中监听 terminating 钩子。
 
 ```ts
 import { BaseCommand } from '@adonisjs/core/ace'
@@ -353,7 +353,7 @@ export default class GreetCommand extends BaseCommand {
   
   prepare() {
     this.app.terminating(() => {
-      // perform the cleanup
+      // 执行清理
     })
   }
   

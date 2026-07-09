@@ -1,23 +1,25 @@
 ---
-summary: Learn how to use the access tokens guard to authenticate HTTP requests using access tokens.
+summary: 了解如何使用访问令牌守卫（access tokens guard）通过访问令牌对 HTTP 请求进行身份认证。
 ---
 
-# Access tokens guard
-Access tokens authenticate HTTP requests in API contexts where the server cannot persist cookies on the end-user device, for example, third-party access to an API or authentication for a mobile app.
+# 访问令牌守卫（Access tokens guard）
 
-Access tokens can be generated in any format; for instance, the tokens that conform to the JWT standard are known as JWT access tokens, and tokens in a proprietary format are known as opaque access tokens.
+访问令牌用于在服务器无法在终端用户设备上持久化 cookie 的 API 场景下对 HTTP 请求进行认证，例如第三方对 API 的访问，或移动应用的认证。
 
-AdonisJS uses opaque access tokens that are structured and stored as follows.
+访问令牌可以生成任意格式；例如，符合 JWT 标准的令牌被称为 JWT 访问令牌，而采用专有格式的令牌被称为不透明访问令牌（opaque access tokens）。
 
-- A token is represented by a cryptographically secure random value suffixed with a CRC32 checksum.
-- A hash of the token value is persisted in the database. This hash is used to verify the token at the time of authentication.
-- The final token value is base64 encoded and prefixed with `oat_`. The prefix can be customized.
-- The prefix and the CRC32 checksum suffix help [secret scanning tools](https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning) identify a token and prevent them from leaking inside a codebase. 
+AdonisJS 使用的是不透明访问令牌，其结构与存储方式如下。
 
-## Configuring the user model
-Before using the access tokens guard, you must set up a tokens provider with the User model. **The tokens provider is used to create, list, and verify access tokens**.
+- 令牌由一个加密安全的随机值表示，并附带一个 CRC32 校验和（checksum）后缀。
+- 令牌值的哈希会被持久化存储在数据库中。该哈希用于在认证时验证令牌。
+- 最终的令牌值经过 base64 编码，并以 `oat_` 作为前缀。该前缀可自定义。
+- 前缀和 CRC32 校验和后缀有助于[密钥扫描工具（secret scanning tools）](https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning) 识别令牌，防止其泄漏到代码库中。
 
-The auth package comes with a database tokens provider, which persists tokens inside an SQL database. You can configure it as follows.
+## 配置用户模型
+
+在使用访问令牌守卫之前，你必须使用 User 模型设置一个令牌提供器（tokens provider）。**令牌提供器用于创建、列出和验证访问令牌**。
+
+auth 软件包自带一个数据库令牌提供器，它将令牌持久化存储在 SQL 数据库中。你可以按如下方式配置它。
 
 ```ts
 import { BaseModel } from '@adonisjs/lucid/orm'
@@ -26,7 +28,7 @@ import { DbAccessTokensProvider } from '@adonisjs/auth/access_tokens'
 // highlight-end
 
 export default class User extends BaseModel {
-  // ...rest of the model properties
+  // ...其余模型属性
 
   // highlight-start
   static accessTokens = DbAccessTokensProvider.forModel(User)
@@ -34,11 +36,11 @@ export default class User extends BaseModel {
 }
 ```
 
-The `DbAccessTokensProvider.forModel` accepts the User model as the first argument and an options object as the second argument.
+`DbAccessTokensProvider.forModel` 接受 User 模型作为第一个参数，以及一个选项对象作为第二个参数。
 
 ```ts
 export default class User extends BaseModel {
-  // ...rest of the model properties
+  // ...其余模型属性
 
   static accessTokens = DbAccessTokensProvider.forModel(User, {
     expiresIn: '30 days',
@@ -60,9 +62,9 @@ expiresIn
 
 <dd>
 
-The duration after which the token will expire. You can pass a numeric value in seconds or a [time expression](https://github.com/poppinss/utils?tab=readme-ov-file#secondsparseformat) as a string.
+令牌过期所需的时间。你可以传入以秒为单位的数值，或传入一个字符串形式的[时间表达式](https://github.com/poppinss/utils?tab=readme-ov-file#secondsparseformat)。
 
-By default, tokens are long-lived and do not expire. Also, you can specify the expiry of a token at the time it is generated.
+默认情况下，令牌是长生命周期的，不会过期。此外，你也可以在生成令牌时指定其过期时间。
 
 </dd>
 
@@ -74,11 +76,11 @@ prefix
 
 <dd>
 
-The prefix for the publicly shared token value. Defining a prefix helps [secret scanning tools](https://github.blog/2021-04-05-behind-githubs-new-authentication-token-formats/#identifiable-prefixes) identify a token and prevent it from leaking inside the codebases.
+对外公开共享的令牌值的前缀。定义一个前缀有助于[密钥扫描工具](https://github.blog/2021-04-05-behind-githubs-new-authentication-token-formats/#identifiable-prefixes) 识别令牌，防止其泄漏到代码库中。
 
-Changing the prefix after issuing tokens will make them invalid. Therefore, choose the prefix carefully and do not change them often.
+在已颁发令牌之后再更改前缀会使这些令牌失效。因此，请谨慎选择前缀，且不要频繁更改。
 
-Defaults to `oat_`.
+默认值为 `oat_`。
 
 </dd>
 
@@ -90,7 +92,7 @@ table
 
 <dd>
 
-The database table name for storing the access tokens. Defaults to `auth_access_tokens`. 
+用于存储访问令牌的数据库表名。默认值为 `auth_access_tokens`。
 
 </dd>
 
@@ -102,9 +104,9 @@ type
 
 <dd>
 
-A unique type to identify a bucket of tokens. If you issue multiple types of tokens within a single application, you must define a unique type for all of them.
+用于标识一组令牌的唯一类型。如果你在单个应用中颁发多种类型的令牌，则必须为它们都定义一个唯一类型。
 
-Defaults to `auth_token`.
+默认值为 `auth_token`。
 
 </dd>
 
@@ -116,7 +118,7 @@ tokenSecretLength
 
 <dd>
 
-The length (in characters) of the random token value. Defaults to `40`.
+随机令牌值的长度（以字符为单位）。默认值为 `40`。
 
 </dd>
 
@@ -124,18 +126,19 @@ The length (in characters) of the random token value. Defaults to `40`.
 
 ---
 
-Once you have configured a token provider, you can start [issuing tokens](#issuing-a-token) on behalf of a user. You do not have to set up an authentication guard for issuing tokens. The guard is needed to verify tokens.
+配置好令牌提供器后，你就可以开始[颁发令牌](#issuing-a-token)（代表用户）。你无需为颁发令牌而设置身份认证守卫。守卫是用于验证令牌的。
 
-## Creating the access tokens database table
-We create the migration file for the `auth_access_tokens` table during the initial setup. The migration file is stored inside the `database/migrations` directory.
+## 创建访问令牌数据库表
 
-You may create the database table by executing the `migration:run` command.
+在初始设置期间，我们会为 `auth_access_tokens` 表创建迁移文件。该迁移文件存储在 `database/migrations` 目录中。
+
+你可以通过执行 `migration:run` 命令来创建数据库表。
 
 ```sh
 node ace migration:run
 ```
 
-However, if you are configuring the auth package manually for some reason, you can create a migration file manually and copy-paste the following code snippet inside it.
+不过，如果你出于某种原因手动配置 auth 软件包，也可以手动创建迁移文件，并将以下代码片段复制粘贴到其中。
 
 ```sh
 node ace make:migration auth_access_tokens
@@ -175,16 +178,17 @@ export default class extends BaseSchema {
 }
 ```
 
-## Issuing tokens
-Depending upon your application, you might issue a token during login or after login from the application dashboard. In either case, issuing a token requires a user object (for whom the token will be generated), and you can generate them directly using the `User` model.
+## 颁发令牌
 
-If you are using access tokens as the primary way to log users in/out, you might prefer to create/invalidate tokens directly through the auth guard, see [Logging in and out](#logging-in-and-out).
+根据你的应用，你可能会在登录时或从应用仪表盘登录后颁发令牌。无论哪种情况，颁发令牌都需要一个用户对象（令牌将为该用户生成），并且你可以直接使用 `User` 模型来生成它们。
 
-In the following example, we **find a user by id** and **issue them an access token** using the `User.accessTokens.create` method. Of course, in a real-world application, you will have this endpoint guarded by authentication, but let's keep it simple for now.
+如果你将访问令牌用作登录/登出用户的主要方式，你可能更倾向于直接通过 auth 守卫来创建/使令牌失效，请参阅[登录与登出](#logging-in-and-out)。
 
-The `.create` method accepts an instance of the User model and returns an instance of the [AccessToken](https://github.com/adonisjs/auth/blob/main/modules/access_tokens_guard/access_token.ts) class. 
+在以下示例中，我们**通过 id 查找用户**，并使用 `User.accessTokens.create` 方法**为其颁发一个访问令牌**。当然，在一个真实的应用中，你会让这个端点受身份认证保护，但为了简单起见，我们暂时保持这样。
 
-The `token.value` property contains the value (wrapped as a [Secret](../references/helpers.md#secret)) that must be shared with the user. The value is only available when generating the token, and the user will not be able to see it again.
+`.create` 方法接受 User 模型的一个实例，并返回一个 [AccessToken](https://github.com/adonisjs/auth/blob/main/modules/access_tokens_guard/access_token.ts) 类的实例。
+
+`token.value` 属性包含必须共享给用户的令牌值（包装为一个 [Secret](../references/helpers.md#secret)）。该值仅在生成令牌时可用，用户之后将无法再次看到它。
 
 ```ts
 import router from '@adonisjs/core/services/router'
@@ -201,7 +205,7 @@ router.post('users/:id/tokens', async ({ params }) => {
 })
 ```
 
-You can also return the `token` directly in response, which will be serialized to the following JSON object.
+你也可以直接返回 `token` 作为响应，它会被序列化为以下 JSON 对象。
 
 ```ts
 router.post('users/:id/tokens', async ({ params }) => {
@@ -228,34 +232,35 @@ router.post('users/:id/tokens', async ({ params }) => {
  */
 ```
 
-### Defining abilities
-Depending upon the application you are building, you might want to limit access tokens to only perform specific tasks. For example, issue a token that allows reading and listing projects without creating or deleting them.
+### 定义能力（abilities）
 
-In the following example, we define an array of abilities as the second parameter. The abilities are serialized to a JSON string and persisted inside the database.
+根据你的应用，你可能希望限制访问令牌只执行特定任务。例如，颁发一个允许读取和列出项目、但不允许创建或删除它们的令牌。
 
-For the auth package, the abilities have no real meaning. It is up to your application to check for token abilities before performing a given action.
+在以下示例中，我们将一个能力数组定义为第二个参数。这些能力会被序列化为 JSON 字符串并持久化存储在数据库中。
+
+对于 auth 软件包而言，能力（abilities）本身没有实际意义。由你的应用在执行业务操作前自行检查令牌能力。
 
 ```ts
 await User.accessTokens.create(user, ['server:create', 'server:read'])
 ```
 
-### Token abilities vs. Bouncer abilities
+### 令牌能力 vs. Bouncer 能力
 
-You should not confuse token abilities with [bouncer authorization checks](../security/authorization.md#defining-abilities). Let's try to understand the difference with a practical example.
+你不应将令牌能力与 [bouncer 授权检查](../security/authorization.md#defining-abilities) 混淆。让我们通过一个实际的例子来理解二者之间的区别。
 
-- Let's say you define a **bouncer ability that allows admin users to create new projects**.
+- 假设你在 bouncer 中定义了一个**允许管理员用户创建新项目的能力**。
 
-- The same admin user creates a token for themselves, but to prevent token abuse, they limit the token abilities to **read projects**.
+- 同一位管理员用户为自己创建了一个令牌，但为了防止令牌被滥用，他们将令牌能力限制为**读取项目**。
 
-- Now, within your application, you will have to implement access control, which allows the admin users to create new projects while disallowing the token from creating new projects.
+- 现在，在你的应用内部，你将必须实现访问控制，允许管理员用户创建新项目，同时禁止该令牌创建新项目。
 
-You can write a bouncer ability for this use case as follows.
+你可以为此用例编写如下的 bouncer 能力。
 
-:::note
+::::note
 
-The `user.currentAccessToken` refers to the access token used for authentication during the current HTTP request. You can learn more about it inside the [authenticating requests](#the-current-access-token) section.
+`user.currentAccessToken` 指的是当前 HTTP 请求期间用于认证的访问令牌。你可以在[认证请求](#the-current-access-token) 部分了解更多。
 
-:::
+::::
 
 ```ts
 import { AccessToken } from '@adonisjs/auth/access_tokens'
@@ -264,40 +269,42 @@ import { Bouncer } from '@adonisjs/bouncer'
 export const createProject = Bouncer.ability(
   (user: User & { currentAccessToken?: AccessToken }) => {
     /**
-     * If there is no "currentAccessToken" token property, it means
-     * the user authenticated without an access token
+     * 如果没有 "currentAccessToken" 令牌属性，意味着
+     * 用户是在没有访问令牌的情况下完成认证的
      */
     if (!user.currentAccessToken) {
       return user.isAdmin
     }
 
     /**
-     * Otherwise, check the user isAdmin and the token they
-     * used for authentication allows "project:create"
-     * ability.
+     * 否则，检查用户是否为 isAdmin，
+     * 以及他们用于认证的令牌是否允许
+     * "project:create" 能力。
      */
     return user.isAdmin && user.currentAccessToken.allows('project:create')
   }
 )
 ```
 
-### Expiring tokens
-By default, the tokens are long-lived, and they never expire. However, you define the expiration at the time of [configuring the tokens provider](#configuring-the-user-model) or when generating a token.
+### 令牌过期
 
-The expiry can be defined as a numeric value representing seconds or a string-based time expression.
+默认情况下，令牌是长生命周期的，它们永远不会过期。不过，你可以在[配置令牌提供器](#configuring-the-user-model) 时或生成令牌时定义过期时间。
+
+过期时间可以定义为表示秒的数值，或基于字符串的时间表达式。
 
 ```ts
 await User.accessTokens.create(
-  user, // for user
-  ['*'], // with all abilities
+  user, // 针对用户
+  ['*'], // 拥有所有能力
   {
-    expiresIn: '30 days' // expires in 30 days
+    expiresIn: '30 days' // 30 天后过期
   }
 )
 ```
 
-### Naming tokens
-By default, the tokens are not named. However, you can assign them a name when generating the token. For example, if you allow the users of your application to self-generate tokens, you may ask them also to specify a recognizable name.
+### 命名令牌
+
+默认情况下，令牌没有名称。不过，你可以在生成令牌时为其分配一个名称。例如，如果你允许应用的用户自行生成令牌，你可以要求他们同时指定一个可识别的名称。
 
 ```ts
 await User.accessTokens.create(
@@ -310,8 +317,9 @@ await User.accessTokens.create(
 )
 ```
 
-## Configuring the guard
-Now that we can issue tokens, let's configure an authentication guard to verify requests and authenticate users. The guard must be configured inside the `config/auth.ts` file under the `guards` object.
+## 配置守卫
+
+既然我们可以颁发令牌了，接下来配置一个身份认证守卫来验证请求并对用户进行认证。该守卫必须在 `config/auth.ts` 文件的 `guards` 对象下进行配置。
 
 ```ts
 // title: config/auth.ts
@@ -337,35 +345,36 @@ const authConfig = defineConfig({
 export default authConfig
 ```
 
-The `tokensGuard` method creates an instance of the [AccessTokensGuard](https://github.com/adonisjs/auth/blob/main/modules/access_tokens_guard/guard.ts) class. It accepts a user provider that can be used for verifying tokens and finding users.
+`tokensGuard` 方法会创建 [AccessTokensGuard](https://github.com/adonisjs/auth/blob/main/modules/access_tokens_guard/guard.ts) 类的实例。它接受一个可用于验证令牌和查找用户的用户提供器。
 
-The `tokensUserProvider` method accepts the following options and returns an instance of the [AccessTokensLucidUserProvider](https://github.com/adonisjs/auth/blob/main/modules/access_tokens_guard/user_providers/lucid.ts) class.
+`tokensUserProvider` 方法接受以下选项，并返回 [AccessTokensLucidUserProvider](https://github.com/adonisjs/auth/blob/main/modules/access_tokens_guard/user_providers/lucid.ts) 类的实例。
 
-- `model`: The Lucid model to use for finding users.
-- `tokens`: The static property name of the model to reference the tokens provider.
+- `model`：用于查找用户的 Lucid 模型。
+- `tokens`：用于引用令牌提供器的模型静态属性名称。
 
-## Authenticating requests
-Once the guard has been configured, you can start authenticating requests using the `auth` middleware or manually calling the `auth.authenticate` method.
+## 认证请求
 
-The `auth.authenticate` method returns an instance of the User model for the authenticated user, or it throws an [E_UNAUTHORIZED_ACCESS](../references/exceptions.md#e_unauthorized_access) exception when unable to authenticate the request.
+守卫配置好后，你就可以开始使用 `auth` 中间件或手动调用 `auth.authenticate` 方法来认证请求了。
+
+`auth.authenticate` 方法会返回已认证用户的 User 模型实例，或者在无法认证请求时抛出 [E_UNAUTHORIZED_ACCESS](../references/exceptions.md#e_unauthorized_access) 异常。
 
 ```ts
 import router from '@adonisjs/core/services/router'
 
 router.post('projects', async ({ auth }) => {
-  // Authenticate using the default guard
+  // 使用默认守卫进行认证
   const user = await auth.authenticate()
 
-  // Authenticate using a named guard
+  // 使用命名守卫进行认证
   const user = await auth.authenticateUsing(['api'])
 })
 ```
 
-### Using the auth middleware
+### 使用 auth 中间件
 
-Instead of manually calling the `authenticate` method. You can use the `auth` middleware to authenticate the request or throw an exception.
+与其手动调用 `authenticate` 方法，你可以使用 `auth` 中间件来认证请求或抛出异常。
 
-The auth middleware accepts an array of guards to use for authenticating the request. The authentication process stops after one of the mentioned guards authenticates the request.
+auth 中间件接受一组用于认证请求的守卫。一旦上述某个守卫成功认证了请求，认证过程即停止。
 
 ```ts
 import router from '@adonisjs/core/services/router'
@@ -382,8 +391,9 @@ router
   }))
 ```
 
-### Check if the request is authenticated
-You can check if a request has been authenticated using the `auth.isAuthenticated` flag. The value of `auth.user` will always be defined for an authenticated request.
+### 检查请求是否已认证
+
+你可以使用 `auth.isAuthenticated` 标志检查某个请求是否已经过认证。对于一个已认证的请求，`auth.user` 的值始终是有定义的。
 
 ```ts
 import { HttpContext } from '@adonisjs/core/http'
@@ -397,9 +407,9 @@ class PostsController {
 }
 ```
 
-### Get authenticated user or fail
+### 获取已认证用户，否则失败
 
-If you do not like using the [non-null assertion operator](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-) on the `auth.user` property, you may use the `auth.getUserOrFail` method. This method will return the user object or throw [E_UNAUTHORIZED_ACCESS](../references/exceptions.md#e_unauthorized_access) exception.
+如果你不喜欢在 `auth.user` 属性上使用[非空断言运算符（non-null assertion operator）](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-)，你可以使用 `auth.getUserOrFail` 方法。该方法会返回用户对象，否则抛出 [E_UNAUTHORIZED_ACCESS](../references/exceptions.md#e_unauthorized_access) 异常。
 
 ```ts
 import { HttpContext } from '@adonisjs/core/http'
@@ -412,18 +422,19 @@ class PostsController {
 }
 ```
 
-## The current access token
-The access token guard defines the `currentAccessToken` property on the user object after successfully authenticating the request. The `currentAccessToken` property is an instance of the [AccessToken](https://github.com/adonisjs/auth/blob/main/modules/access_tokens_guard/access_token.ts) class. 
+## 当前访问令牌（The current access token）
 
-You may use the `currentAccessToken` object to get the token's abilities or check the expiration of the token. Also, during authentication, the guard will update the `last_used_at` column to reflect the current timestamp.
+访问令牌守卫在成功认证请求后，会在用户对象上定义 `currentAccessToken` 属性。`currentAccessToken` 属性是 [AccessToken](https://github.com/adonisjs/auth/blob/main/modules/access_tokens_guard/access_token.ts) 类的一个实例。
 
-If you reference the User model with `currentAccessToken` as a type in the rest of the codebase, you may want to declare this property on the model itself.
+你可以使用 `currentAccessToken` 对象来获取令牌的能力或检查令牌的过期时间。此外，在认证期间，守卫会更新 `last_used_at` 列以反映当前时间戳。
 
-:::caption{for="error"}
+如果你在代码库的其他地方以 `currentAccessToken` 作为类型来引用 User 模型，你可能希望在模型本身上声明该属性。
 
-**Instead of merging `currentAccessToken`**
+::::caption{for="error"}
 
-:::
+**不要合并 `currentAccessToken`**
+
+::::
 
 ```ts
 import { AccessToken } from '@adonisjs/auth/access_tokens'
@@ -434,11 +445,11 @@ Bouncer.ability((
 })
 ```
 
-:::caption{for="success"}
+::::caption{for="success"}
 
-**Declare it as a property on the model**
+**将其声明为模型上的一个属性**
 
-:::
+::::
 
 ```ts
 import { AccessToken } from '@adonisjs/auth/access_tokens'
@@ -453,8 +464,9 @@ Bouncer.ability((user: User) => {
 })
 ```
 
-## Listing all tokens
-You may use the tokens provider to get a list of all the tokens using the `accessTokens.all` method. The return value will be an array of `AccessToken` class instances.
+## 列出所有令牌
+
+你可以使用令牌提供器的 `accessTokens.all` 方法获取所有令牌的列表。返回值将是一个 `AccessToken` 类实例的数组。
 
 ```ts
 router
@@ -468,7 +480,7 @@ router
   )
 ```
 
-The `all` method also returns expired tokens. You may want to filter them before rendering the list or display a **"Token expired"** message next to the token. For example
+`all` 方法也会返回已过期的令牌。你可能想在渲染列表之前对它们进行过滤，或者在令牌旁边显示一条**"令牌已过期（Token expired）"** 消息。例如
 
 ```edge
 @each(token in tokens)
@@ -481,43 +493,45 @@ The `all` method also returns expired tokens. You may want to filter them before
 @end
 ```
 
-## Deleting tokens
-You may delete a token using the `accessTokens.delete` method. The method accepts the user as the first parameter and the token id as the second parameter.
+## 删除令牌
+
+你可以使用 `accessTokens.delete` 方法删除某个令牌。该方法接受用户作为第一个参数，令牌 id 作为第二个参数。
 
 ```ts
 await User.accessTokens.delete(user, token.identifier)
 ```
 
-You could also delete all tokens for the user using `accessTokens.deleteAll` method. This method accepts just the user as the parameter. Useful after a password reset for example
+你也可以使用 `accessTokens.deleteAll` 方法删除该用户的所有令牌。该方法仅接受用户作为参数。例如，在密码重置之后这很有用
 
 ```ts
 await User.accessTokens.deleteAll(user)
 ```
 
-## Events
-Please check the [events reference guide](../references/events.md#access_tokens_authauthentication_attempted) to view the list of available events emitted by the access tokens guard.
+## 事件
 
-## Logging in and out
+请查阅[事件参考指南](../references/events.md#access_tokens_authauthentication_attempted)，查看访问令牌守卫发出的可用事件列表。
 
-Access tokens are sometimes the preferred method for signing users in and out - for instance when authenticating a native app.
+## 登录与登出
 
-To accommodate those situations the access tokens guard provides an API similar to the [login](./session_guard.md#performing-login) and [logout](./session_guard.md#performing-logout) methods of the [session guard](./session_guard.md).
+访问令牌有时是登录/登出用户的首选方式——例如在对原生应用进行认证时。
 
-Logging in:
+为了适应这些情况，访问令牌守卫提供了一组类似于[会话守卫](./session_guard.md) 的 [login](./session_guard.md#performing-login) 和 [logout](./session_guard.md#performing-logout) 方法的 API。
+
+登录：
 
 ```ts
 const token = await auth.use('api').createToken(user)
 ```
 
-Logging out (the currently authenticated token):
+登出（当前已认证的令牌）：
 
 ```ts
 await auth.use('api').invalidateToken()
 ```
 
-### Session controller example
+### 会话控制器示例
 
-Assuming that an access tokens guards, `api`, is already in place (e.g. you've set up: [user model](#configuring-the-user-model), [access tokens](#creating-the-access-tokens-database-table), and [auth guard](#configuring-the-guard)), a session controller can be implemented in the following way:
+假设已经配置好了一个访问令牌守卫 `api`（例如你已经配置了：[用户模型](#configuring-the-user-model)、[访问令牌](#creating-the-access-tokens-database-table) 以及 [auth 守卫](#configuring-the-guard)），就可以按如下方式实现一个会话控制器：
 
 ```ts
 // title: app/controllers/session_controller.ts
@@ -549,17 +563,17 @@ router.delete('session', [SessionController, 'destroy'])
   .use(middleware.auth({ guards: ['api'] }))
 ```
 
-:::warning
+::::warning
 
-Use [content negotiation](../authentication/verifying_user_credentials.md#handling-exceptions) to get appropriate responses when `User.verifyCredentials` fails (and throws [E_INVALID_CREDENTIALS](../references/exceptions#e_invalid_credentials)).
+当 `User.verifyCredentials` 失败（并抛出 [E_INVALID_CREDENTIALS](../references/exceptions#e_invalid_credentials)）时，请使用[内容协商](../authentication/verifying_user_credentials.md#handling-exceptions) 来获取恰当的响应。
 
-In the above example's case, the client should include an `Accept=application/json` header in post requests to `/session`. This ensures that failures will result in json formatted responses rather than redirects.
+在上述示例的情况下，客户端应在对 `/session` 的 POST 请求中包含 `Accept=application/json` 请求头。这样可以确保在失败时会得到 JSON 格式的响应，而不是重定向。
 
-:::
+::::
 
-:::tip
+::::tip
 
-If you are using access tokens to sign in from an external source, like a mobile app, you might want to disable [CSRF protection](../security/securing_ssr_applications.md#csrf-protection).
-You can either disable CSRF protection globally (if your app is solely used as an API), or add exceptions for API routes (including the `/session` route). See [shield config reference](../security/securing_ssr_applications.md#config-reference)
+如果你要从外部来源（如移动应用）使用访问令牌登录，你可能需要禁用 [CSRF 保护](../security/securing_ssr_applications.md#csrf-protection)。
+你可以全局禁用 CSRF 保护（如果你的应用仅作为 API 使用），或者为 API 路由（包括 `/session` 路由）添加例外。请参阅 [shield 配置参考](../security/securing_ssr_applications.md#config-reference)
 
-:::
+::::

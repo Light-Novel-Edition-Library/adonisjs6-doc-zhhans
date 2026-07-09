@@ -1,63 +1,63 @@
 ---
-summary: Manage user sessions inside your AdonisJS application using the @adonisjs/session package. 
+summary: 使用 @adonisjs/session 包在你的 AdonisJS 应用中管理用户会话。
 ---
 
 # Session
 
-You can manage user sessions inside your AdonisJS application using the `@adonisjs/session` package. The session package provides a unified API for storing session data across different storage providers. 
+你可以使用 `@adonisjs/session` 包在 AdonisJS 应用中管理用户会话。session 包提供了一个统一的 API，用于在不同的存储提供商之间存储会话数据。
 
-**Following is the list of the bundled stores.**
+**以下是内置存储的列表。**
 
-- `cookie`: The session data is stored inside an encrypted cookie. The cookie store works great with multi-server deployments since the data is stored with the client.
+- `cookie`：会话数据存储在加密的 cookie 中。cookie 存储非常适合多服务器部署，因为数据存储在客户端。
 
-- `file`: The session data is saved inside a file on the server. The file store can only scale to multi-server deployments if you implement sticky sessions with the load balancer.
+- `file`：会话数据保存在服务器上的一个文件中。只有当你通过负载均衡器实现了粘性会话时，file 存储才能扩展到多服务器部署。
 
-- `redis`: The session data is stored inside a Redis database. The redis store is recommended for apps with large volumes of session data and can scale to multi-server deployments.
+- `redis`：会话数据存储在 Redis 数据库中。redis 存储推荐用于会话数据量大的应用，并且可以扩展到多服务器部署。
 
-- `dynamodb`: The session data is stored inside an Amazon DynamoDB table. The DynamoDB store is suitable for applications that require a highly scalable and distributed session store, especially when the infrastructure is built on AWS.
+- `dynamodb`：会话数据存储在 Amazon DynamoDB 表中。DynamoDB 存储适用于需要高度可扩展、分布式会话存储的应用，尤其是当基础设施构建在 AWS 之上时。
 
-- `database`: The session data is stored inside a SQL database using Lucid. The database store is a good option if you are already using a SQL database in your application and want to avoid adding an extra dependency like Redis.
+- `database`：会话数据使用 Lucid 存储在 SQL 数据库中。如果你已经在应用中使用 SQL 数据库，并且想避免添加 Redis 这样的额外依赖，database 存储是一个不错的选择。
 
-- `memory`: The session data is stored within a global memory store. The memory store is used during testing.
+- `memory`：会话数据存储在全局内存存储中。memory 存储在测试期间使用。
 
-Alongside the inbuilt backend stores, you can also create and [register custom session stores](#creating-a-custom-session-store).
+除了内置的后端存储之外，你还可以创建并[注册自定义会话存储](#creating-a-custom-session-store)。
 
-## Installation
+## 安装
 
-Install and configure the package using the following command :
+使用以下命令安装并配置该包：
 
 ```sh
 node ace add @adonisjs/session
 ```
 
-:::disclosure{title="See steps performed by the add command"}
+::::disclosure{title="查看 add 命令执行的步骤"}
 
-1. Installs the `@adonisjs/session` package using the detected package manager.
+1. 使用检测到的包管理器安装 `@adonisjs/session` 包。
 
-2. Registers the following service provider and command inside the `adonisrc.ts` file.
+2. 在 `adonisrc.ts` 文件中注册以下 service provider 和命令。
 
     ```ts
     {
       commands: [
-        // ...other commands
+        // ...其他命令
         () => import('@adonisjs/session/commands')
       ],
       providers: [
-        // ...other providers
+        // ...其他 providers
         () => import('@adonisjs/session/session_provider')
       ]
     }
     ```
 
-3. Create the `config/session.ts` file.
+3. 创建 `config/session.ts` 文件。
 
-4. Define the following environment variables and their validations. 
+4. 定义以下环境变量及其校验。
 
     ```dotenv
     SESSION_DRIVER=cookie
     ```
 
-5. Registers the following middleware inside the `start/kernel.ts` file.
+5. 在 `start/kernel.ts` 文件中注册以下中间件。
 
     ```ts
     router.use([
@@ -65,12 +65,13 @@ node ace add @adonisjs/session
     ])
     ```
 
-:::
+::::
 
-## Configuration
-The configuration for the session package is stored inside the `config/session.ts` file.
+## 配置
 
-See also: [Session config stub](https://github.com/adonisjs/session/blob/main/stubs/config/session.stub)
+session 包的配置存储在 `config/session.ts` 文件中。
+
+另请参阅：[Session 配置桩](https://github.com/adonisjs/session/blob/main/stubs/config/session.stub)
 
 ```ts
 import env from '#start/env'
@@ -107,7 +108,7 @@ export default defineConfig({
 
 <dd>
 
-Enable or disable the middleware temporarily without removing it from the middleware stack.
+在不从中间件栈中移除中间件的情况下，临时启用或禁用它。
 
 </dd>
 
@@ -120,7 +121,7 @@ Enable or disable the middleware temporarily without removing it from the middle
 
 <dd>
 
-The cookie name is used to store the session ID. Feel free to rename it.
+用于存储会话 ID 的 cookie 名称。欢迎随意重命名。
 
 </dd>
 
@@ -132,7 +133,7 @@ The cookie name is used to store the session ID. Feel free to rename it.
 
 <dd>
 
-When set to true, the session ID cookie will be removed after the user closes the browser window. This cookie is technically known as [session cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies#define_the_lifetime_of_a_cookie).
+设为 true 时，用户关闭浏览器窗口后会移除会话 ID cookie。这个 cookie 在技术上被称为 [会话 cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies#define_the_lifetime_of_a_cookie)。
 
 </dd>
 
@@ -144,7 +145,7 @@ When set to true, the session ID cookie will be removed after the user closes th
 
 <dd>
 
-The `age` property controls the validity of session data without user activity. After the given duration, the session data is considered expired.
+`age` 属性控制会话数据在没有用户活动的情况下的有效时长。超过给定时长后，会话数据被视为已过期。
 
 </dd>
 
@@ -156,19 +157,19 @@ The `age` property controls the validity of session data without user activity. 
 
 <dd>
 
-Control session ID cookie attributes. See also [cookie configuration](./cookies.md#configuration).
+控制会话 ID cookie 的属性。另请参阅 [cookie 配置](./cookies.md#configuration)。
 
 </dd>
 
 <dt>
 
-store
+  store
 
 </dt>
 
 <dd>
 
-Define the store you want to use to store the session data. It can be a fixed value or read from the environment variables.
+定义你用于存储会话数据的存储。它可以是一个固定值，也可以从环境变量读取。
 
 </dd>
 
@@ -180,9 +181,9 @@ Define the store you want to use to store the session data. It can be a fixed va
 
 <dd>
 
-The `stores` object is used to configure one or multiple backend stores. 
+`stores` 对象用于配置一个或多个后端存储。
 
-Most applications will use a single store. However, you can configure multiple stores and switch between them based on the environment in which your application is running.
+大多数应用会使用单个存储。不过，你可以配置多个存储，并根据应用运行的环境在它们之间切换。
 
 </dd>
 
@@ -190,8 +191,9 @@ Most applications will use a single store. However, you can configure multiple s
 
 ---
 
-### Stores configuration
-Following is the list of the backend stores bundled with the `@adonisjs/session` package.
+### 存储配置
+
+以下是 `@adonisjs/session` 包内置的后端存储列表。
 
 ```ts
 import app from '@adonisjs/core/services/app'
@@ -235,7 +237,7 @@ export default defineConfig({
 
 <dd>
 
-The `cookie` store encrypts and stores the session data inside a cookie.
+`cookie` 存储加密会话数据，并将其存储在 cookie 中。
 
 </dd>
 
@@ -248,7 +250,7 @@ The `cookie` store encrypts and stores the session data inside a cookie.
 
 <dd>
 
-Define the configuration for the `file` store. The method accepts the `location` path for storing the session files.
+定义 `file` 存储的配置。该方法接受用于存储会话文件的 `location` 路径。
 
 </dd>
 
@@ -261,9 +263,9 @@ Define the configuration for the `file` store. The method accepts the `location`
 
 <dd>
 
-Define the configuration for the `redis` store. The method accepts the `connection` name for storing the session data.
+定义 `redis` 存储的配置。该方法接受用于存储会话数据的 `connection` 名称。
 
-Make sure to first install and configure the [@adonisjs/redis](../database/redis.md) package before using the `redis` store.
+在使用 `redis` 存储之前，务必先安装并配置 [@adonisjs/redis](../database/redis.md) 包。
 
 </dd>
 
@@ -275,7 +277,7 @@ Make sure to first install and configure the [@adonisjs/redis](../database/redis
 
 <dd>
 
-Define the configuration for the `dynamodb` store. You may either pass the [DynamoDB config](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-dynamodb/Interface/DynamoDBClientConfig/) via the `clientConfig` property or pass an instance of the DynamoDB as the `client` property.
+定义 `dynamodb` 存储的配置。你可以通过 `clientConfig` 属性传入 [DynamoDB 配置](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-dynamodb/Interface/DynamoDBClientConfig/)，或者传入一个 DynamoDB 实例作为 `client` 属性。
 
 ```ts
 // title: With client config
@@ -301,7 +303,7 @@ stores.dynamodb({
 })
 ```
 
-Additionally, you may define a custom table name and key attribute name.
+此外，你可以定义一个自定义表名和键属性名。
 
 ```ts
 stores.dynamodb({
@@ -320,11 +322,11 @@ stores.dynamodb({
 
 <dd>
 
-Define the configuration for the `database` store. The method optionally accepts the `connectionName` to use and the `tableName` for storing session data.
+定义 `database` 存储的配置。该方法可选地接受要使用的 `connectionName` 和用于存储会话数据的 `tableName`。
 
-Make sure to first install and configure the [@adonisjs/lucid](../database/lucid.md) package before using the `database` store.
+在使用 `database` 存储之前，务必先安装并配置 [@adonisjs/lucid](../database/lucid.md) 包。
 
-You must also create the sessions table inside your database. You can use the following command to create the migration file.
+你还必须在数据库中创建 sessions 表。你可以使用以下命令创建迁移文件。
 
 ```sh
 node ace make:session-table
@@ -338,13 +340,13 @@ stores.database({
 })
 ```
 
-Unlike Redis which handles expiration automatically, SQL databases require manual cleanup of expired sessions. The database store implements a probabilistic garbage collection: on each request, there is a `gcProbability` percent chance (default: **2%**) that expired sessions will be deleted from the database.
+与使用 Redis（自动处理过期）不同，SQL 数据库需要手动清理过期的会话。database 存储实现了一种概率性垃圾回收：在每个请求上，有 `gcProbability` 百分比的概率（默认：**2%**）会从数据库中删除过期的会话。
 
-Set `gcProbability` to `0` to disable automatic garbage collection entirely. In this case, you should set up a scheduled task to periodically clean up expired sessions.
+将 `gcProbability` 设为 `0` 可完全禁用自动垃圾回收。在这种情况下，你应该设置一个定时任务来定期清理过期的会话。
 
-#### Adding tagging support to an existing database
+#### 为已有数据库添加标签支持
 
-If you have an existing sessions table and want to use [session tagging](#session-tagging), you need to add the `user_id` column. Create a new migration:
+如果你有一个已存在的 sessions 表，并想使用 [会话标签](#session-tagging)，你需要添加 `user_id` 列。创建一个新的迁移：
 
 ```sh
 node ace make:migration add_user_id_to_sessions
@@ -376,10 +378,11 @@ export default class extends BaseSchema {
 
 ---
 
-### Updating environment variables validation
-If you decide to use session stores other than the default one, make sure to also update the environment variables validation for the `SESSION_DRIVER` environment variable.
+### 更新环境变量校验
 
-We configure the `cookie`, the `redis`, and the `dynamodb` stores in the following example. Therefore, we should also allow the `SESSION_DRIVER` environment variable to be one of them.
+如果你决定使用除默认存储之外的会话存储，请确保同时更新 `SESSION_DRIVER` 环境变量的校验。
+
+在下面的示例中，我们配置了 `cookie`、`redis` 和 `dynamodb` 存储。因此，我们也应该允许 `SESSION_DRIVER` 环境变量是其中之一。
 
 ```ts
 import { defineConfig, stores } from '@adonisjs/session'
@@ -405,8 +408,9 @@ export default defineConfig({
 }
 ```
 
-## Basic example
-Once the session package has been registered, you can access the `session` property from the [HTTP Context](../concepts/http_context.md). The session property exposes the API for reading and writing data to the session store.
+## 基本示例
+
+一旦 session 包注册完成，你就可以从 [HTTP 上下文](../concepts/http_context.md) 访问 `session` 属性。session 属性暴露了用于向会话存储读写数据的 API。
 
 ```ts
 import router from '@adonisjs/core/services/router'
@@ -426,10 +430,11 @@ router.get('/', async ({ session }) => {
 })
 ```
 
-The session data is read from the session store at the start of the request and written back to the store at the end. Therefore, all changes are kept in memory until the request finishes.
+会话数据在请求开始时从会话存储读取，并在请求结束时写回存储。因此，所有更改都保存在内存中，直到请求结束。
 
-## Supported data types
-The session data is serialized to a string using `JSON.stringify`; therefore, you can use the following JavaScript data types as session values.
+## 支持的数据类型
+
+会话数据使用 `JSON.stringify` 序列化为字符串；因此，你可以使用以下 JavaScript 数据类型作为会话值。
 
 - string
 - number
@@ -440,47 +445,50 @@ The session data is serialized to a string using `JSON.stringify`; therefore, yo
 - array
 
 ```ts
-// Object
+// 对象
 session.put('user', {
   id: 1,
   fullName: 'virk',
 })
 
-// Array
+// 数组
 session.put('product_ids', [1, 2, 3, 4])
 
-// Boolean
+// 布尔值
 session.put('is_logged_in', true)
 
-// Number
+// 数字
 session.put('visits', 10)
 
 // BigInt
 session.put('visits', BigInt(10))
 
-// Data objects are converted to ISO string
+// 日期对象会被转换为 ISO 字符串
 session.put('visited_at', new Date())
 ```
 
-## Reading and writing data
-The following is the list of methods you can use to interact with the data from the `session` object.
+## 读写数据
+
+以下是你可以用于与 `session` 对象交互的方法列表。
 
 ### get
-Returns the value of a key from the store. You can use dot notation to read nested values.
+
+从存储中返回某个键的值。你可以使用点表示法读取嵌套值。
 
 ```ts
 session.get('key')
 session.get('user.email')
 ```
 
-You can also define a default value as the second parameter. The default value will be returned if the key does not exist in the store.
+你也可以将默认值定义为第二个参数。如果键在存储中不存在，则返回默认值。
 
 ```ts
 session.get('visits', 0)
 ```
 
 ### has
-Check if a key exists in the session store.
+
+检查存储中是否存在某个键。
 
 ```ts
 if (session.has('visits')) {
@@ -488,34 +496,38 @@ if (session.has('visits')) {
 ```
 
 ### all
-Returns all the data from the session store. The return value will always be an object.
+
+返回会话存储中的所有数据。返回值始终是一个对象。
 
 ```ts
 session.all()
 ```
 
 ### put
-Add a key-value pair to the session store. You can create objects with nested values using the dot notation.
+
+向会话存储添加一个键值对。你可以使用点表示法创建带有嵌套值的对象。
 
 ```ts
 session.put('user', { email: 'foo@bar.com' })
 
-// Same as above
+// 与上面相同
 session.put('user.email', 'foo@bar.com')
 ```
 
 ### forget
-Remove a key-value pair from the session store.
+
+从会话存储中移除一个键值对。
 
 ```ts
 session.forget('user')
 
-// Remove the email from the user object
+// 从 user 对象中移除 email
 session.forget('user.email')
 ```
 
 ### pull
-The `pull` method returns the value of a key and removes it from the store simultaneously.
+
+`pull` 方法返回某个键的值，并同时从存储中移除它。
 
 ```ts
 const user = session.pull('user')
@@ -523,68 +535,75 @@ session.has('user') // false
 ```
 
 ### increment
-The `increment` method increments the value of a key. A new key value is defined if it does not exist already.
+
+`increment` 方法递增某个键的值。如果它尚不存在，则定义一个新键值。
 
 ```ts
 session.increment('visits')
 
-// Increment by 4
+// 递增 4
 session.increment('visits', 4)
 ```
 
 ### decrement
-The `decrement` method decrements the value of a key. A new key value is defined if it does not exist already.
+
+`decrement` 方法递减某个键的值。如果它尚不存在，则定义一个新键值。
 
 ```ts
 session.decrement('visits')
 
-// Decrement by 4
+// 递减 4
 session.decrement('visits', 4)
 ```
 
 ### clear
-The `clear` method removes everything from the session store.
+
+`clear` 方法移除会话存储中的一切。
 
 ```ts
 session.clear()
 ```
 
-## Session lifecycle
-AdonisJS creates an empty session store and assigns it to a unique session ID on the first HTTP request, even if the request/response lifecycle doesn't interact with sessions.
+## 会话生命周期
 
-On every subsequent request, we update the `maxAge` property of the session ID cookie to ensure it doesn't expire. The session store is also notified about the changes (if any) to update and persist them.
+即使在请求/响应生命周期未与会话交互的情况下，AdonisJS 也会在第一个 HTTP 请求上创建一个空会话存储，并将其分配给一个唯一的会话 ID。
 
-You can access the unique session ID using the `sessionId` property. A visitor's session ID remains the same until it expires.
+在随后的每个请求上，我们会更新会话 ID cookie 的 `maxAge` 属性，以确保它不会过期。会话存储也会收到更改通知（如果有），以便更新并持久化它们。
+
+你可以使用 `sessionId` 属性访问唯一的会话 ID。访问者的会话 ID 在过期之前保持不变。
 
 ```ts
 console.log(session.sessionId)
 ```
 
-### Re-generating session id
-Re-generating session ID helps prevent a [session fixation](https://owasp.org/www-community/attacks/Session_fixation) attack in your application. You must re-generate the session ID when associating an anonymous session with a logged-in user.
+### 重新生成会话 ID
 
-The `@adonisjs/auth` package automatically re-generates the session ID, so you do not have to do it manually.
+重新生成会话 ID 有助于防止应用遭受[会话固定](https://owasp.org/www-community/attacks/Session_fixation) 攻击。在将匿名会话与已登录用户关联时，你必须重新生成会话 ID。
+
+`@adonisjs/auth` 包会自动重新生成会话 ID，因此你不必手动执行。
 
 ```ts
 /**
- * New session ID will be assigned at
- * the end of the request
+ * 新的会话 ID 将在
+ * 请求结束时被分配
  */
 session.regenerate()
 ```
 
-## Session tagging
-Session tagging allows you to link a session to a user ID. This is useful for implementing features like:
+## 会话标签
 
-- **Logout from all devices**: Destroy all sessions associated with a user.
-- **Active sessions list**: Display all active sessions to the user in their account settings.
+会话标签允许你将会话与用户 ID 关联。这对于实现以下功能很有用：
 
-:::note
-Session tagging is only supported by the `redis`, `database`, and `memory` stores. Attempting to use tagging with `cookie`, `file`, or `dynamodb` stores will throw an error.
-:::
+- **从所有设备登出**：销毁与用户关联的所有会话。
+- **活动会话列表**：在用户的账户设置中向用户展示所有活动会话。
 
-### Tagging the current session
-You can tag the current session with a user ID using the `session.tag` method. This is typically done after a user logs in.
+::::note
+会话标签仅受 `redis`、`database` 和 `memory` 存储支持。尝试对 `cookie`、`file` 或 `dynamodb` 存储使用标签会抛出错误。
+::::
+
+### 为当前会话打标签
+
+你可以使用 `session.tag` 方法用用户 ID 为当前会话打标签。这通常是在用户登录后完成的。
 
 ```ts
 import router from '@adonisjs/core/services/router'
@@ -593,17 +612,19 @@ router.post('/login', async ({ auth, session }) => {
   const user = await auth.use('web').login(email, password)
 
   // highlight-start
-  // Tag the session with the user ID
+  // 用用户 ID 为会话打标签
   await session.tag(String(user.id))
   // highlight-end
 })
 ```
 
 ## SessionCollection
-The `SessionCollection` class provides APIs for programmatic session management outside of an HTTP request context. It allows you to read, destroy, and tag sessions by their ID.
 
-### Creating an instance
-You must obtain the `SessionCollection` instance through the container to ensure proper configuration injection.
+`SessionCollection` 类提供了在 HTTP 请求上下文之外进行编程式会话管理的 API。它允许你按 ID 读取、销毁会话，并为其打标签。
+
+### 创建实例
+
+你必须通过容器获取 `SessionCollection` 实例，以确保正确的配置注入。
 
 ```ts
 import app from '@adonisjs/core/services/app'
@@ -612,28 +633,29 @@ import { SessionCollection } from '@adonisjs/session'
 const sessionCollection = await app.container.make(SessionCollection)
 ```
 
-### Available methods
+### 可用方法
 
 ```ts
-// Get session data by ID
+// 按 ID 获取会话数据
 const data = await sessionCollection.get(sessionId)
 
-// Destroy a session by ID
+// 按 ID 销毁会话
 await sessionCollection.destroy(sessionId)
 
-// Tag a session with a user ID
+// 用用户 ID 为会话打标签
 await sessionCollection.tag(sessionId, userId)
 
-// Get all sessions for a user
+// 获取用户的所有会话
 const sessions = await sessionCollection.tagged(userId)
-// Returns: Array<{ id: string, data: SessionData }>
+// 返回：Array<{ id: string, data: SessionData }>
 
-// Check if the current store supports tagging
+// 检查当前存储是否支持标签
 const supportsTagging = sessionCollection.supportsTagging()
 ```
 
-### List active sessions
-Here is an example of listing all active sessions for a user in their account settings page.
+### 列出活动会话
+
+以下是一个在用户账户设置页面列出其所有活动会话的示例。
 
 ```ts
 import app from '@adonisjs/core/services/app'
@@ -647,7 +669,7 @@ router.get('/account/sessions', async ({ auth, session, view }) => {
   // highlight-start
   const sessions = await sessionCollection.tagged(String(user.id))
 
-  // Mark the current session
+  // 标记当前会话
   const sessionsWithCurrent = sessions.map((tagged) => ({
     ...tagged,
     isCurrent: tagged.id === session.sessionId,
@@ -658,8 +680,9 @@ router.get('/account/sessions', async ({ auth, session, view }) => {
 })
 ```
 
-### Logout from all other devices
-Here is a complete example of implementing a "Logout from all other devices" feature.
+### 从所有其他设备登出
+
+以下是一个实现"从所有其他设备登出"功能的完整示例。
 
 ```ts
 import app from '@adonisjs/core/services/app'
@@ -684,17 +707,18 @@ router.post('/logout-other-devices', async ({ auth, session, response }) => {
 })
 ```
 
-## Flash messages
-Flash messages are used to pass data between two HTTP requests. They are commonly used to provide feedback to the user after a specific action. For example, showing the success message after the form submission or displaying the validation error messages.
+## Flash 消息
 
-In the following example, we define the routes for displaying the contact form and submitting the form details to the database. Post form submission, we redirect the user back to the form alongside a success notification using flash messages.
+Flash 消息用于在两个 HTTP 请求之间传递数据。它们通常用于在特定操作之后向用户提供反馈。例如，在表单提交后显示成功消息，或显示校验错误消息。
+
+在下面的示例中，我们定义了显示联系表单和将表单详情提交到数据库的路由。表单提交后，我们使用 flash 消息将用户重定向回表单，并显示一条成功通知。
 
 ```ts
 import router from '@adonisjs/core/services/router'
 
 router.post('/contact', ({ session, request, response }) => {
   const data = request.all()
-  // Save contact data
+  // 保存联系数据
   
   // highlight-start
   session.flash('notification', {
@@ -711,7 +735,7 @@ router.get('/contact', ({ view }) => {
 })
 ```
 
-You can access the flash messages inside the edge templates using the `flashMessage` tag or the `flashMessages` property.
+你可以在 edge 模板中使用 `flashMessage` 标签或 `flashMessages` 属性访问 flash 消息。
 
 ```edge
 @flashMessage('notification')
@@ -721,11 +745,11 @@ You can access the flash messages inside the edge templates using the `flashMess
 @end
 
 <form method="POST" action="/contact">
-  <!-- Rest of the form -->
+  <!-- 表单的其余部分 -->
 </form>
 ```
 
-You can access the flash messages inside controllers using the `session.flashMessages` property.
+你可以在控制器中使用 `session.flashMessages` 属性访问 flash 消息。
 
 ```ts
 router.get('/contact', ({ view, session }) => {
@@ -736,13 +760,14 @@ router.get('/contact', ({ view, session }) => {
 })
 ```
 
-### Validation errors and flash messages
-The Session middleware automatically captures the [validation exceptions](./validation.md#error-handling) and redirects the user back to the form. The validation errors and form input data are kept within flash messages, and you can access them inside Edge templates.
+### 校验错误与 flash 消息
 
-In the following example:
+Session 中间件会自动捕获[校验异常](./validation.md#error-handling)，并将用户重定向回表单。校验错误和表单输入数据保存在 flash 消息中，你可以在 Edge 模板中访问它们。
 
-- We access the value of the `title` input field using the [`old` method](../references/edge.md#old).
-- And access the error message using the [`@inputError` tag](../references/edge.md#inputerror).
+在下面的示例中：
+
+- 我们使用 [`old` 方法](../references/edge.md#old) 访问 `title` 输入字段的值。
+- 并使用 [`@inputError` 标签](../references/edge.md#inputerror) 访问错误消息。
 
 ```edge
 <form method="POST" action="/posts">
@@ -764,8 +789,9 @@ In the following example:
 </form>
 ```
 
-### Writing flash messages
-The following are the methods to write data to the flash messages store. The `session.flash` method accepts a key-value pair and writes it to the flash messages property inside the session store.
+### 写入 flash 消息
+
+以下是向 flash 消息存储写入数据的方法。`session.flash` 方法接受一个键值对，并将其写入会话存储内的 flash 消息属性中。
 
 ```ts
 session.flash('key', value)
@@ -774,18 +800,17 @@ session.flash({
 })
 ```
 
-Instead of manually reading the request data and storing it in the flash messages, you can use one of the following methods to flash form data.
+除了手动读取请求数据并将其存入 flash 消息外，你还可以使用以下方法之一来 flash 表单数据。
 
 ```ts
 // title: flashAll
 /**
- * Short hand for flashing request
- * data
+ * 用于 flash 请求数据的简写
  */
 session.flashAll()
 
 /**
- * Same as "flashAll"
+ * 与 "flashAll" 相同
  */
 session.flash(request.all())
 ```
@@ -793,13 +818,12 @@ session.flash(request.all())
 ```ts
 // title: flashOnly
 /**
- * Short hand for flashing selected 
- * properties from request data
+ * 用于 flash 请求数据中选定属性的简写
  */
 session.flashOnly(['username', 'email'])
 
 /**
- * Same as "flashOnly"
+ * 与 "flashOnly" 相同
  */
 session.flash(request.only(['username', 'email']))
 ```
@@ -807,18 +831,17 @@ session.flash(request.only(['username', 'email']))
 ```ts
 // title: flashExcept
 /**
- * Short hand for flashing selected 
- * properties from request data
+ * 用于 flash 请求数据中选定属性（取反）的简写
  */
 session.flashExcept(['password'])
 
 /**
- * Same as "flashExcept"
+ * 与 "flashExcept" 相同
  */
 session.flash(request.except(['password']))
 ```
 
-Finally, you can reflash the current flash messages using the `session.reflash` method.
+最后，你可以使用 `session.reflash` 方法重新 flash 当前的 flash 消息。
 
 ```ts
 session.reflash()
@@ -826,8 +849,9 @@ session.reflashOnly(['notification', 'errors'])
 session.reflashExcept(['errors'])
 ```
 
-### Reading flash messages
-The flash messages are only available in the subsequent request after the redirect. You can access them using the `session.flashMessages` property.
+### 读取 flash 消息
+
+flash 消息仅在重定向之后的后续请求中可用。你可以使用 `session.flashMessages` 属性访问它们。
 
 ```ts
 console.log(session.flashMessages.all())
@@ -835,9 +859,9 @@ console.log(session.flashMessages.get('key'))
 console.log(session.flashMessages.has('key'))
 ```
 
-The same `flashMessages` property is also shared with Edge templates, and you can access it as follows.
+同一个 `flashMessages` 属性也会与 Edge 模板共享，你可以像下面这样访问它。
 
-See also: [Edge helpers reference](../references/edge.md#flashmessages)
+另请参阅：[Edge 辅助方法参考](../references/edge.md#flashmessages)
 
 ```edge
 {{ flashMessages.all() }}
@@ -845,30 +869,32 @@ See also: [Edge helpers reference](../references/edge.md#flashmessages)
 {{ flashMessages.has('key') }}
 ```
 
-Finally, you can access a specific flash message or a validation error using the following Edge tags. 
+最后，你可以使用以下 Edge 标签访问特定的 flash 消息或校验错误。
 
 ```edge
-{{-- Read any flash message by key --}}
+{{-- 按 key 读取任意 flash 消息 --}}
 @flashMessage('key')
   {{ inspect($message) }}
 @end
 
-{{-- Read generic errors --}}
+{{-- 读取通用错误 --}}
 @error('key')
   {{ inspect($message) }}
 @end
 
-{{-- Read validation errors --}}
+{{-- 读取校验错误 --}}
 @inputError('key')
   {{ inspect($messages) }}
 @end
 ```
 
-## Events
-Please check the [events reference guide](../references/events.md#sessioninitiated) to view the list of events dispatched by the `@adonisjs/session` package.
+## 事件
 
-## Creating a custom session store
-Session stores must implement the [SessionStoreContract](https://github.com/adonisjs/session/blob/main/src/types.ts#L23C18-L23C38) interface and define the following methods.
+请查看 [事件参考指南](../references/events.md#sessioninitiated)，了解 `@adonisjs/session` 包分发的事件列表。
+
+## 创建自定义会话存储
+
+会话存储必须实现 [SessionStoreContract](https://github.com/adonisjs/session/blob/main/src/types.ts#L23C18-L23C38) 接口，并定义以下方法。
 
 ```ts
 import {
@@ -878,46 +904,46 @@ import {
 } from '@adonisjs/session/types'
 
 /**
- * The config you want to accept
+ * 你想接受的配置
  */
 export type MongoDBConfig = {}
 
 /**
- * Driver implementation
+ * 驱动实现
  */
 export class MongoDBStore implements SessionStoreContract {
   constructor(public config: MongoDBConfig) {
   }
 
   /**
-   * Returns the session data for a session ID. The method
-   * must return null or an object of a key-value pair
+   * 返回会话 ID 对应的会话数据。该方法
+   * 必须返回 null 或键值对对象
    */
   async read(sessionId: string): Promise<SessionData | null> {
   }
 
   /**
-   * Save the session data against the provided session ID
+   * 针对提供的会话 ID 保存会话数据
    */
   async write(sessionId: string, data: SessionData): Promise<void> {
   }
 
   /**
-   * Delete session data for the given session ID
+   * 删除给定会话 ID 的会话数据
    */
   async destroy(sessionId: string): Promise<void> {
   }
 
   /**
-   * Reset the session expiry
+   * 重置会话过期时间
    */
   async touch(sessionId: string): Promise<void> {
   }
 }
 
 /**
- * Factory function to reference the store
- * inside the config file.
+ * 用于在配置文件中引用该存储的
+ * 工厂函数。
  */
 export function mongoDbStore (config: MongoDbConfig): SessionStoreFactory {
   return (ctx, sessionConfig) => {
@@ -926,17 +952,17 @@ export function mongoDbStore (config: MongoDbConfig): SessionStoreFactory {
 }
 ```
 
-In the above code example, we export the following values.
+在上面的代码示例中，我们导出了以下值。
 
-- `MongoDBConfig`: TypeScript type for the configuration you want to accept.
+- `MongoDBConfig`：你想要接受的配置的 TypeScript 类型。
 
-- `MongoDBStore`: The store's implementation as a class. It must adhere to the `SessionStoreContract` interface.
+- `MongoDBStore`：作为类实现的存储。它必须遵守 `SessionStoreContract` 接口。
 
-- `mongoDbStore`: Finally, a factory function to create an instance of the store for every HTTP request.
+- `mongoDbStore`：最后，一个为每个 HTTP 请求创建存储实例的工厂函数。
 
-### Using the store
+### 使用该存储
 
-Once the store has been created, you can reference it inside the config file using the `mongoDbStore` factory function.
+存储创建完成后，你可以在配置文件中使用 `mongoDbStore` 工厂函数引用它。
 
 ```ts
 // title: config/session.ts
@@ -946,12 +972,12 @@ import { mongDbStore } from 'my-custom-package'
 export default defineConfig({
   stores: {
     mongodb: mongoDbStore({
-      // config goes here
+      // 配置写在这里
     })
   }
 })
 ```
 
-### A note on serializing data
+### 关于序列化数据的说明
 
-The `write` method receives the session data as an object, and you might have to convert it to a string before saving it. You can use any serialization package for the same or the [MessageBuilder](../references/helpers.md#message-builder) helper provided by the AdonisJS helpers module. For inspiration, please consult the official [session stores](https://github.com/adonisjs/session/blob/main/src/stores/redis.ts#L59).
+`write` 方法接收的会话数据是一个对象，在保存之前你可能需要将其转换为字符串。你可以使用任何序列化包来实现，也可以使用 AdonisJS helpers 模块提供的 [MessageBuilder](../references/helpers.md#message-builder) 辅助函数。作为参考，请查阅官方的 [session 存储](https://github.com/adonisjs/session/blob/main/src/stores/redis.ts#L59)。

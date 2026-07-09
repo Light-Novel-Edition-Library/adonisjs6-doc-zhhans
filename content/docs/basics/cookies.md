@@ -1,10 +1,10 @@
 ---
-summary: Learn how to read, write, and clear cookies in AdonisJS.
+summary: 学习如何在 AdonisJS 中读取、写入和清除 cookie。
 ---
 
 # Cookies
 
-The request cookies are parsed automatically during an HTTP request. You can read cookies using the [request](./request.md) object and set/clear cookies using the [response](./response.md) object.
+请求 cookie 会在 HTTP 请求期间自动解析。你可以使用 [request](./request.md) 对象读取 cookie，并使用 [response](./response.md) 对象设置/清除 cookie。
 
 ```ts
 // title: Read cookies
@@ -41,9 +41,9 @@ router.delete('cart', async ({ request, response }) => {
 })
 ```
 
-## Configuration
+## 配置
 
-The default configuration for setting cookies is defined inside the `config/app.ts` file. Feel free to tweak the options as per your application requirements.
+设置 cookie 的默认配置定义在 `config/app.ts` 文件中。欢迎根据你的应用需求调整这些选项。
 
 ```ts
 http: {
@@ -55,7 +55,7 @@ http: {
     secure: true,
     sameSite: 'lax',
     /**
-     * Experimental properties
+     * 实验性属性
      * https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#partitioned
      */
     partitioned: false,
@@ -64,9 +64,9 @@ http: {
 }
 ```
 
-The options are converted to [set-cookie attributes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#attributes). The `maxAge` property accepts a string-based time expression, and its value will be converted to seconds.
+这些选项会被转换为 [set-cookie 属性](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#attributes)。`maxAge` 属性接受基于字符串的时间表达式，其值会被转换为秒。
 
-The same set of options can be overridden when setting the cookies. 
+同一组选项可以在设置 cookie 时被覆盖。
 
 ```ts
 response.cookie('key', value, {
@@ -79,9 +79,9 @@ response.cookie('key', value, {
 })
 ```
 
-## Supported data types
+## 支持的数据类型
 
-The cookie values are serialized to a string using `JSON.stringify`; therefore, you can use the following JavaScript data types as cookie values.
+cookie 值使用 `JSON.stringify` 序列化为字符串；因此，你可以使用以下 JavaScript 数据类型作为 cookie 值。
 
 - string
 - number
@@ -92,96 +92,93 @@ The cookie values are serialized to a string using `JSON.stringify`; therefore, 
 - array 
 
 ```ts
-// Object
+// 对象
 response.cookie('user', {
   id: 1,
   fullName: 'virk',
 })
 
-// Array
+// 数组
 response.cookie('product_ids', [1, 2, 3, 4])
 
-// Boolean
+// 布尔值
 response.cookie('is_logged_in', true)
 
-// Number
+// 数字
 response.cookie('visits', 10)
 
 // BigInt
 response.cookie('visits', BigInt(10))
 
-// Data objects are converted to ISO string
+// 日期对象会被转换为 ISO 字符串
 response.cookie('visits', new Date())
 ```
 
-## Signed cookies
+## 签名 cookie
 
-The cookies set using the `response.cookie` method are signed. A signed cookie is tamper-proof, meaning changing its contents will invalidate its signature, and the cookie will be ignored.
+使用 `response.cookie` 方法设置的 cookie 是签名的。签名 cookie 是不可篡改的，意味着更改其内容会使签名失效，该 cookie 将被忽略。
 
-The cookies are signed using the `appKey` defined inside the `config/app.ts` file.
+cookie 使用定义在 `config/app.ts` 文件中的 `appKey` 进行签名。
 
+::::note
 
-:::note
+签名 cookie 仍然可以通过 Base64 解码来读取。如果你希望 cookie 值不可读，可以使用加密 cookie。
 
-The signed cookies are still readable by Base64 decoding them. You can use encrypted cookies if you want the cookie value to be unreadable.
-
-
-:::
-
+::::
 
 ```ts
 import router from '@adonisjs/core/services/router'
 
 router.get('/', async ({ request, response }) => {
-  // set signed cookie
+  // 设置签名 cookie
   response.cookie('user_id', 1)
 
-  // read signed cookie
+  // 读取签名 cookie
   request.cookie('user_id')
 })
 ```
 
-## Encrypted cookies
+## 加密 cookie
 
-Unlike signed cookies, the encrypted cookie value cannot be decoded to plain text. Therefore, you can use encrypted cookies for values containing sensitive information that should not be readable by anyone.
+与签名 cookie 不同，加密 cookie 的值无法被解码为纯文本。因此，你可以将加密 cookie 用于包含敏感信息、不应被任何人读取的值。
 
-Encrypted cookies are set using the `response.encryptedCookie` method and read using the `request.encryptedCookie` method. Under the hood, these methods use the [Encryption module](../security/encryption.md).
+加密 cookie 使用 `response.encryptedCookie` 方法设置，并使用 `request.encryptedCookie` 方法读取。底层，这些方法使用了 [Encryption 模块](../security/encryption.md)。
 
 ```ts
 import router from '@adonisjs/core/services/router'
 
 router.get('/', async ({ request, response }) => {
-  // set encrypted cookie
+  // 设置加密 cookie
   response.encryptedCookie('user_id', 1)
 
-  // read encrypted cookie
+  // 读取加密 cookie
   request.encryptedCookie('user_id')
 })
 ```
 
-## Plain cookies
+## 普通 cookie
 
-Plain cookies are meant to be used when you want the cookie to be accessed by your frontend code using the `document.cookie` value. 
+普通 cookie 用于当你希望前端代码通过 `document.cookie` 值访问该 cookie 时。
 
-By default, we call `JSON.stringify` on raw values and convert them to a base64 encoded string. It is done so that you can use `objects` and `arrays` for the cookie value. However, the encoding can be turned off.
+默认情况下，我们对原始值调用 `JSON.stringify` 并将其转换为 base64 编码的字符串。这样做是为了让你可以使用 `objects` 和 `arrays` 作为 cookie 值。不过，编码可以关闭。
 
-Plain cookies are defined using the `response.plainCookie` method and can be read using the `request.plainCookie` method.
+普通 cookie 使用 `response.plainCookie` 方法定义，可以使用 `request.plainCookie` 方法读取。
 
 ```ts
 import router from '@adonisjs/core/services/router'
 
 router.get('/', async ({ request, response }) => {
-  // set plain cookie
+  // 设置普通 cookie
   response.plainCookie('user', { id: 1 }, {
     httpOnly: true
   })
 
-  // read plain cookie
+  // 读取普通 cookie
   request.plainCookie('user')
 })
 ``` 
 
-To turn off encoding, set `encoding: false` in the options object.
+要关闭编码，在 options 对象中设置 `encoding: false`。
 
 ```ts
 response.plainCookie('token', tokenValue, {
@@ -189,14 +186,15 @@ response.plainCookie('token', tokenValue, {
   encode: false,
 })
 
-// Read plain cookie with encoding off
+// 关闭编码后读取普通 cookie
 request.plainCookie('token', {
   encoded: false
 })
 ```
 
-## Setting cookies during tests
-The following guides cover the usage of cookies when writing tests.
+## 在测试中设置 cookie
 
-- Defining cookies with [Japa API client](../testing/http_tests.md#readingwriting-cookies).
-- Defining cookie with [Japa browser client](../testing/browser_tests.md#readingwriting-cookies).
+以下指南涵盖了在编写测试时 cookie 的使用方法。
+
+- 使用 [Japa API 客户端](../testing/http_tests.md#readingwriting-cookies) 定义 cookie。
+- 使用 [Japa 浏览器客户端](../testing/browser_tests.md#readingwriting-cookies) 定义 cookie。

@@ -1,56 +1,59 @@
 ---
-summary: Learn how to validate user input in AdonisJS using VineJS.
+summary: 学习如何使用 VineJS 在 AdonisJS 中校验用户输入。
 ---
 
-# Validation
+# 校验
 
-The data validation in AdonisJS is usually performed at the controller level. This ensures you validate the user input as soon as your application handles the request and send errors in the response that can be displayed next to the form fields.
+AdonisJS 中的的数据校验通常在控制器层执行。这确保你在应用处理请求后立即校验用户输入，并能在响应中发送错误，这些错误可以显示在表单字段旁边。
 
-Once the validation is completed, you can use the trusted data to perform the rest of the operations, like database queries, scheduling queue jobs, sending emails, etc.
+校验完成后，你可以使用这些可信的数据来执行其余的操作，比如数据库查询、调度队列任务、发送邮件等。
 
-## Choosing the validation library
-The AdonisJS core team has created a framework agnostic data validation library called [VineJS](https://vinejs.dev/docs/introduction). Following are some of the reasons for using VineJS.
+## 选择校验库
 
-- It is **one of the fastest validation libraries** in the Node.js ecosystem.
+AdonisJS 核心团队创建了一个与框架无关的的数据校验库，名为 [VineJS](https://vinejs.dev/docs/introduction)。以下是使用 VineJS 的一些原因。
 
-- Provides **static type safety** alongside the runtime validations.
+- 它是 Node.js 生态中**速度最快的校验库之一**。
 
-- It comes pre-configured with the `web` and the `api` starter kits.
+- 在运行时校验的同时提供**静态类型安全**。
 
-- Official AdonisJS packages extend VineJS with custom rules. For example, Lucid contributes `unique` and `exists` rules to VineJS.
+- 它已预配置在 `web` 和 `api` 启动套件中。
 
-However, AdonisJS does not technically force you to use VineJS. You can use any validation library that fits great for you or your team. Just uninstall the `@vinejs/vine` package and install the package you want to use.
+- AdonisJS 官方包通过自定义规则扩展了 VineJS。例如，Lucid 为 VineJS 贡献了 `unique` 和 `exists` 规则。
 
-## Configuring VineJS
-Install and configure VineJS using the following command.
+不过，AdonisJS 在技术上并不强制你使用 VineJS。你可以使用任何适合你或你团队的校验库。只需卸载 `@vinejs/vine` 包并安装你想使用的包即可。
 
-See also: [VineJS documentation](https://vinejs.dev)
+## 配置 VineJS
+
+使用以下命令安装并配置 VineJS。
+
+另请参阅：[VineJS 文档](https://vinejs.dev)
 
 ```sh
 node ace add vinejs
 ```
 
-:::disclosure{title="See steps performed by the add command"}
+::::disclosure{title="查看 add 命令执行的步骤"}
 
-1. Installs the `@vinejs/vine` package using the detected package manager.
+1. 使用检测到的包管理器安装 `@vinejs/vine` 包。
 
-2. Registers the following service provider inside the `adonisrc.ts` file.
+2. 在 `adonisrc.ts` 文件中注册以下 service provider。
 
     ```ts
     {
       providers: [
-        // ...other providers
+        // ...其他 providers
         () => import('@adonisjs/core/providers/vinejs_provider')
       ]
     }
     ```
 
-:::
+::::
 
-## Using validators
-VineJS uses the concept of validators. You create one validator for each action your application can perform. For example: Define a validator for **creating a new post**, another for **updating the post**, and maybe a validator for **deleting a post**.
+## 使用校验器
 
-We will use a blog as an example and define validators to create/update a post. Let's start by registering a couple of routes and the `PostsController`.
+VineJS 使用了校验器（validator）的概念。你为应用能够执行的每个动作创建一个校验器。例如：为**创建新帖**定义一个校验器，为**更新帖子**定义另一个，可能还会为**删除帖子**定义一个校验器。
+
+我们将以一个博客为例，定义创建/更新帖子的校验器。让我们先注册几个路由和 `PostsController`。
 
 ```ts
 // title: Define routes
@@ -78,25 +81,25 @@ export default class PostsController {
 }
 ```
 
-### Creating validators
+### 创建校验器
 
-Once you have created the `PostsController` and defined the routes, you may use the following ace command to create a validator.
+一旦你创建了 `PostsController` 并定义了路由，就可以使用以下 ace 命令来创建校验器。
 
-See also: [Make validator command](../references/commands.md#makevalidator)
+另请参阅：[Make validator 命令](../references/commands.md#makevalidator)
 
 ```sh
 node ace make:validator post
 ```
 
-The validators are created inside the `app/validators` directory. The validator file is empty by default, and you can use it to export multiple validators from it. Each validator is a `const` variable holding the result of [`vine.compile`](https://vinejs.dev/docs/getting_started#pre-compiling-schema) method.
+校验器创建在 `app/validators` 目录中。校验器文件默认是空的，你可以用它导出多个校验器。每个校验器是一个 `const` 变量，持有 [`vine.compile`](https://vinejs.dev/docs/getting_started#pre-compiling-schema) 方法的结果。
 
-In the following example, we define `createPostValidator` and `updatePostValidator`. Both validators have a slight variation in their schemas. During creation, we allow the user to provide a custom slug for the post, whereas we disallow updating it.
+在下面的示例中，我们定义了 `createPostValidator` 和 `updatePostValidator`。两个校验器的 schema 略有不同。在创建时，我们允许用户为帖子提供自定义 slug，而在更新时我们禁止修改它。
 
-:::note
+::::note
 
-Do not worry too much about the duplication within the validator schemas. We recommend you opt for easy-to-understand schemas vs. avoiding duplication at all costs. The [wet codebase analogy](https://www.deconstructconf.com/2019/dan-abramov-the-wet-codebase) might help you embrace duplication.
+不必过于担心校验器 schema 中的重复。我们建议你选择易于理解的 schema，而不是不惜一切代价避免重复。[Wet 代码库类比](https://www.deconstructconf.com/2019/dan-abramov-the-wet-codebase) 或许能帮你接纳重复。
 
-:::
+::::
 
 ```ts
 // title: app/validators/post_validator.ts
@@ -124,8 +127,9 @@ export const updatePostValidator = vine.compile(
 )
 ```
 
-### Using validators inside controllers
-Let's go back to the `PostsController` and use the validators to validate the request body. You can access the request body using the `request.all()` method.
+### 在控制器中使用校验器
+
+让我们回到 `PostsController`，使用校验器来校验请求体。你可以使用 `request.all()` 方法访问请求体。
 
 ```ts
 import { HttpContext } from '@adonisjs/core/http'
@@ -155,31 +159,33 @@ export default class PostsController {
 }
 ```
 
-That is all! Validating the user input is two lines of code inside your controllers. The validated output has static-type information inferred from the schema.
+就是这样！校验用户输入在你的控制器里只需两行代码。校验后的输出具有从 schema 推断出的静态类型信息。
 
-Also, you do not have to wrap the `validate` method call inside a `try/catch`. Because in the case of an error, AdonisJS will automatically convert the error to an HTTP response.
+此外，你不必将 `validate` 方法调用包裹在 `try/catch` 中。因为在出错的情况下，AdonisJS 会自动将错误转换为 HTTP 响应。
 
-## Error handling
-The [HttpExceptionHandler](./exception_handling.md) will convert the validation errors to an HTTP response automatically. The exception handler uses content negotiation and returns a response based upon the [Accept](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept) header value.
+## 错误处理
 
-:::tip
+[HttpExceptionHandler](./exception_handling.md) 会自动将校验错误转换为 HTTP 响应。异常处理器使用内容协商，并根据 [Accept](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept) 头的值返回响应。
 
-You might want to peek through the [ExceptionHandler codebase](https://github.com/adonisjs/http-server/blob/main/src/exception_handler.ts#L343-L345) and see how the validation exceptions are converted to an HTTP response.
+::::tip
 
-Also, the session middleware [overwrites the `renderValidationErrorAsHTML` method](https://github.com/adonisjs/session/blob/main/src/session_middleware.ts#L30-L37) and uses flash messages to share the validation errors with the form.
+你可能想看看 [ExceptionHandler 代码库](https://github.com/adonisjs/http-server/blob/main/src/exception_handler.ts#L343-L345)，了解校验异常是如何转换为 HTTP 响应的。
 
-:::
+此外，session 中间件[覆盖了 `renderValidationErrorAsHTML` 方法](https://github.com/adonisjs/session/blob/main/src/session_middleware.ts#L30-L37)，并使用 flash 消息将校验错误分享给表单。
 
-- HTTP requests with `Accept=application/json` header will receive an array of error messages created using the [SimpleErrorReporter](https://github.com/vinejs/vine/blob/main/src/reporters/simple_error_reporter.ts).
+::::
 
-- HTTP requests with `Accept=application/vnd.api+json` header will receive an array of error messages formatted as per the [JSON API](https://jsonapi.org/format/#errors) spec.
+- 带有 `Accept=application/json` 头的 HTTP 请求会收到使用 [SimpleErrorReporter](https://github.com/vinejs/vine/blob/main/src/reporters/simple_error_reporter.ts) 创建的错误消息数组。
 
-- Server rendered forms using the [session package](./session.md) will receive the errors via [session flash messages](./session.md#validation-errors-and-flash-messages).
+- 带有 `Accept=application/vnd.api+json` 头的 HTTP 请求会收到按照 [JSON API](https://jsonapi.org/format/#errors) 规范格式化的错误消息数组。
 
-- All other requests will receive errors back as plain text.
+- 使用 [session 包](./session.md) 渲染的服务器端表单会通过 [session flash 消息](./session.md#validation-errors-and-flash-messages) 收到错误。
 
-## The request.validateUsing method
-The recommended way to perform validations inside controllers is to use the `request.validateUsing` method. When using `request.validateUsing` method, you do not have do define the validation data explicitly; the **request body**, **query string values**, and **the files** are merged together and passed as data to the validator.
+- 所有其他请求会以纯文本形式收到错误。
+
+## request.validateUsing 方法
+
+在控制器内执行校验的推荐方式是使用 `request.validateUsing` 方法。使用 `request.validateUsing` 方法时，你不必显式定义校验数据；**请求体**、**查询字符串值**以及**文件**会被合并在一起，作为数据传递给校验器。
 
 ```ts
 import { HttpContext } from '@adonisjs/core/http'
@@ -211,25 +217,26 @@ export default class PostsController {
 }
 ```
 
-### Validating cookies, headers and route params
-When using the `request.validateUsing` method you can validate cookies, headers and route params as follows.
+### 校验 cookie、请求头和路由参数
+
+使用 `request.validateUsing` 方法时，你可以像下面这样校验 cookie、请求头和路由参数。
 
 ```ts
 const validator = vine.compile(
   vine.object({
-    // Fields in request body
+    // 请求体中的字段
     username: vine.string(),
     password: vine.string(),
 
-    // Validate cookies
+    // 校验 cookie
     cookies: vine.object({
     }),
 
-    // Validate headers
+    // 校验请求头
     headers: vine.object({
     }),
 
-    // Validate route params
+    // 校验路由参数
     params: vine.object({
     }),
   })
@@ -238,12 +245,13 @@ const validator = vine.compile(
 await request.validateUsing(validator)
 ```
 
-## Passing metadata to validators
-Since validators are defined outside the request lifecycle, they do not have direct access to the request data. This is usually good because it makes validators reusable outside an HTTP request lifecycle.
+## 向校验器传递元数据
 
-However, if a validator needs access to some runtime data, you must pass it as metadata during the `validate` method call.
+由于校验器定义在请求生命周期之外，它们无法直接访问请求数据。这通常是有益的，因为它让校验器可以在 HTTP 请求生命周期之外复用。
 
-Let's take an example of the `unique` validation rule. We want to ensure the user email is unique in the database but skip the row for the currently logged-in user.
+不过，如果校验器需要访问某些运行时数据，你必须在 `validate` 方法调用期间将其作为元数据传入。
+
+让我们以 `unique` 校验规则为例。我们希望确保用户邮箱在数据库中是唯一的，但跳过当前登录用户对应的那一行。
 
 ```ts
 export const updateUserValidator = vine
@@ -263,7 +271,7 @@ export const updateUserValidator = vine
   )
 ```
 
-In the above example, we access the currently logged-in user via the `meta.userId` property. Let's see how we can pass the `userId` during an HTTP request.
+在上面的示例中，我们通过 `meta.userId` 属性访问当前登录的用户。让我们看看如何在 HTTP 请求期间传入 `userId`。
 
 ```ts
 async update({ request, auth }: HttpContext) {
@@ -278,10 +286,11 @@ async update({ request, auth }: HttpContext) {
 }
 ```
 
-### Making metadata type-safe
-In the previous example, we must remember to pass the `meta.userId` during the validation. It would be great if we could make TypeScript remind us of the same.
+### 让元数据类型安全
 
-In the following example, we use the `vine.withMetaData` function to define the static type of the metadata we expect to use in our schema.
+在前面的示例中，我们必须记得在校验时传入 `meta.userId`。如果我们能让 TypeScript 提醒我们这件事就太好了。
+
+在下面的示例中，我们使用 `vine.withMetaData` 函数来定义我们期望在 schema 中使用的元数据的静态类型。
 
 ```ts
 export const updateUserValidator = vine
@@ -302,39 +311,40 @@ export const updateUserValidator = vine
   )
 ```
 
-Do note, VineJS does not validate the metadata at runtime. However, if you want to do that, you can pass a callback to the `withMetaData` method and perform the validation manually.
+请注意，VineJS 在运行时不校验元数据。不过，如果你想要这样做，可以向 `withMetaData` 方法传入一个回调来手动执行校验。
 
 ```ts
 vine.withMetaData<{ userId: number }>((meta) => {
-  // validate metadata
+  // 校验元数据
 })
 ```
 
-## Configuring VineJS
-You may create a [preload file](../concepts/adonisrc_file.md#preloads) inside the `start` directory to configure VineJS with custom error messages or use a custom error reporter.
+## 配置 VineJS
+
+你可以在 `start` 目录内创建一个[预加载文件](../concepts/adonisrc_file.md#preloads) 来配置 VineJS，设置自定义错误消息，或使用自定义错误报告器。
 
 ```sh
 node ace make:preload validator
 ```
 
-In the following example, we [define custom error messages](https://vinejs.dev/docs/custom_error_messages).
+在下面的示例中，我们[定义自定义错误消息](https://vinejs.dev/docs/custom_error_messages)。
 
 ```ts
 // title: start/validator.ts
 import vine, { SimpleMessagesProvider } from '@vinejs/vine'
 
 vine.messagesProvider = new SimpleMessagesProvider({
-  // Applicable for all fields
+  // 适用于所有字段
   'required': 'The {{ field }} field is required',
   'string': 'The value of {{ field }} field must be a string',
   'email': 'The value is not a valid email address',
 
-  // Error message for the username field
+  // username 字段的错误消息
   'username.required': 'Please choose a username for your account',
 })
 ```
 
-In the following example, we [register a custom error reporter](https://vinejs.dev/docs/error_reporter).
+在下面的示例中，我们[注册一个自定义错误报告器](https://vinejs.dev/docs/error_reporter)。
 
 ```ts
 // title: start/validator.ts
@@ -344,14 +354,15 @@ import { JSONAPIErrorReporter } from '../app/validation_reporters.js'
 vine.errorReporter = () => new JSONAPIErrorReporter()
 ```
 
-## Rules contributed by AdonisJS
-Following is the list of VineJS rules contributed by AdonisJS.
+## AdonisJS 贡献的规则
 
-- The [`vine.file`](https://github.com/adonisjs/core/blob/main/providers/vinejs_provider.ts) schema type is added by the AdonisJS core package.
+以下是 AdonisJS 贡献的 VineJS 规则列表。
 
-## What's next?
+- [`vine.file`](https://github.com/adonisjs/core/blob/main/providers/vinejs_provider.ts) schema 类型由 AdonisJS 核心包添加。
 
-- Learn more about using [custom messages](https://vinejs.dev/docs/custom_error_messages) in VineJS.
-- Learn more about using [error reporters](https://vinejs.dev/docs/error_reporter) in VineJS.
-- Read the VineJS [schema API](https://vinejs.dev/docs/schema_101) documentation.
-- Use [i18n translations](../digging_deeper/i18n.md#translating-validation-messages) to define validation error messages.
+## 下一步
+
+- 了解更多关于在 VineJS 中使用[自定义消息](https://vinejs.dev/docs/custom_error_messages)。
+- 了解更多关于在 VineJS 中使用[错误报告器](https://vinejs.dev/docs/error_reporter)。
+- 阅读 VineJS 的 [schema API](https://vinejs.dev/docs/schema_101) 文档。
+- 使用 [i18n 翻译](../digging_deeper/i18n.md#translating-validation-messages) 来定义校验错误消息。

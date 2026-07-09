@@ -1,18 +1,18 @@
 ---
-summary: "Learn how to test code that interacts with your databases in AdonisJS: simple steps for setting up, resetting, and keeping databases clean during tests."
+summary: "学习如何在 AdonisJS 中测试与数据库交互的代码：在测试期间设置、重置以及保持数据库整洁的简单步骤。"
 ---
 
-# Database tests
+# 数据库测试
 
-Database tests refer to testing how your application interacts with the database. This includes testing what is written to the database, how to run migrations before the tests, and how to keep the database clean between tests.
+数据库测试指的是测试你的应用如何与数据库交互。这包括测试写入数据库的内容、如何在测试前运行迁移，以及如何在测试之间保持数据库整洁。
 
-## Migrating the database
+## 迁移数据库
 
-Before executing your tests that interact with the database, you would want to run your migrations first. We have two hooks available in the `testUtils` service for that, which you can configure inside the `tests/bootstrap.ts` file.
+在执行与数据库交互的测试之前，你会希望先运行迁移。为此，`testUtils` 服务中提供了两个钩子，你可以在 `tests/bootstrap.ts` 文件中配置它们。
 
-### Reset database after each run cycle
+### 每个运行周期后重置数据库
 
-The first option we have is `testUtils.db().migrate()`. This hook will first run all your migrations, and then rollback everything.
+我们的第一个选项是 `testUtils.db().migrate()`。这个钩子会先运行你所有的迁移，然后再全部回滚。
 
 ```ts
 // title: tests/bootstrap.ts
@@ -26,19 +26,18 @@ export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
 }
 ```
 
-By configuring the hook here, what will happen is:
+在这里配置这个钩子后，将会发生以下情况：
 
-- Before running our tests, the migrations will be executed.
-- At the end of our tests, the database will be rolled back.
+- 在运行测试之前，会执行迁移。
+- 在测试结束时，数据库将被回滚。
 
-So, each time we run our tests, we will have a fresh and empty database.
+因此，每次运行测试时，我们都将拥有一个全新且空的数据库。
 
-### Truncate tables after each run cycle
+### 每个运行周期后清空表
 
-Resetting the database after each run cycle is a good option, but it can be slow if you have a lot of migrations. Another option is to truncate the tables after each run cycle. This option will be faster, as the migrations will only be executed once : the very first time you run your tests on a fresh database.
+在每个运行周期后重置数据库是一个不错的选项，但如果你有大量迁移，它可能会很慢。另一个选项是在每个运行周期后清空表。这个选项会更快，因为迁移只会执行一次：也就是你在全新数据库上第一次运行测试的时候。
 
-
-At the end of each run cycle, the tables will just be truncated, but our schema will be kept. So, the next time we run our tests, we will have an empty database, but the schema will already be in place, so there's no need to run every migration again.
+在每个运行周期结束时，表只会被清空，但我们的 schema 会被保留。因此，下次运行测试时，我们将拥有一个空的数据库，但 schema 已经就位，无需再次运行所有迁移。
 
 ```ts
 // title: tests/bootstrap.ts
@@ -51,9 +50,9 @@ export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
 }
 ```
 
-## Seeding the database
+## 填充数据库种子
 
-If you need to seed your database, you can use the `testUtils.db().seed()` hook. This hook will run all your seeds before running your tests.
+如果你需要为数据库填充种子数据，可以使用 `testUtils.db().seed()` 钩子。这个钩子会在运行测试之前运行你所有的种子文件。
 
 ```ts
 // title: tests/bootstrap.ts
@@ -66,11 +65,11 @@ export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
 }
 ```
 
-## Keeping the database clean between tests
+## 在测试之间保持数据库整洁
 
-### Global transaction
+### 全局事务
 
-When running tests, you may want to keep your database clean between each test. For that, you can use the `testUtils.db().withGlobalTransaction()` hook. This hook will start a transaction before each test and roll it back at the end of the test.
+运行测试时，你可能希望在每个测试之间保持数据库整洁。为此，你可以使用 `testUtils.db().withGlobalTransaction()` 钩子。这个钩子会在每个测试之前开启一个事务，并在测试结束时将其回滚。
 
 ```ts
 // title: tests/unit/user.spec.ts
@@ -82,11 +81,11 @@ test.group('User', (group) => {
 })
 ```
 
-Note that if you are using any transactions in your tested code, this will not work as transactions cannot be nested. In this case, you can use the `testUtils.db().migrate()` or `testUtils.db().truncate()` hook instead.
+请注意，如果你在被测代码中使用了任何事务，这将不起作用，因为事务无法嵌套。在这种情况下，你可以改用 `testUtils.db().migrate()` 或 `testUtils.db().truncate()` 钩子。
 
-### Truncate tables
+### 清空表
 
-As mentioned above, the global transaction will not work if you are using transactions in your tested code. In this case, you can use the `testUtils.db().truncate()` hook. This hook will truncate all your tables after each test.
+如上所述，如果你在被测代码中使用了事务，全局事务将不起作用。在这种情况下，你可以使用 `testUtils.db().truncate()` 钩子。这个钩子会在每个测试之后清空你所有的表。
 
 ```ts
 // title: tests/unit/user.spec.ts

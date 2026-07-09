@@ -1,26 +1,26 @@
 ---
-summary: Manage user-uploaded files on local filesystem and cloud storage services like S3, GCS, R2 and DigitalOcean spaces. Without any vendor lock-in.
+summary: 在本地文件系统以及 S3、GCS、R2 和 DigitalOcean spaces 等云存储服务上管理用户上传的文件。无任何厂商锁定。
 ---
 
 # Drive
 
-AdonisJS Drive (`@adonisjs/drive`) is a lightweight wrapper on top of [flydrive.dev](https://flydrive.dev/). FlyDrive is a file storage library for Node.js. It provides a unified API to interact with the local file system and cloud storage solutions like S3, R2, and GCS.
+AdonisJS Drive（`@adonisjs/drive`）是一个构建于 [flydrive.dev](https://flydrive.dev/) 之上的轻量封装。FlyDrive 是一个用于 Node.js 的文件存储库。它提供了一个统一的 API，用于与本地文件系统以及 S3、R2、GCS 等云存储解决方案交互。
 
-Using FlyDrive, you can manage user-uploaded files on various cloud storage services (including the local filesystem) without changing a single line of code.
+使用 FlyDrive，你可以在各种云存储服务（包括本地文件系统）上管理用户上传的文件，而无需更改一行代码。
 
-## Installation
+## 安装
 
-Install and configure the `@adonisjs/drive` package using the following command:
+使用以下命令安装并配置 `@adonisjs/drive` 包：
 
 ```sh
 node ace add @adonisjs/drive
 ```
 
-:::disclosure{title="See steps performed by the add command"}
+::::disclosure{title="查看 add 命令执行的步骤"}
 
-1. Installs the `@adonisjs/drive` package using the detected package manager.
+1. 使用检测到的包管理器安装 `@adonisjs/drive` 包。
 
-2. Registers the following service provider inside the `adonisrc.ts` file.
+2. 在 `adonisrc.ts` 文件中注册以下服务提供者。
 
    ```ts
    {
@@ -31,19 +31,19 @@ node ace add @adonisjs/drive
    }
    ```
 
-3. Creates the `config/drive.ts` file.
+3. 创建 `config/drive.ts` 文件。
 
-4. Defines the environment variables for the selected storage services.
+4. 为所选的存储服务定义环境变量。
 
-5. Installs the required peer dependencies for the selected storage services.
+5. 为所选的存储服务安装所需的对等依赖（peer dependencies）。
 
-:::
+::::
 
-## Configuration
+## 配置
 
-The `@adonisjs/drive` package configuration is stored inside the `config/drive.ts` file. You can define config for multiple services within a single config file.
+`@adonisjs/drive` 包的配置存储在 `config/drive.ts` 文件中。你可以在单个配置文件中为多个服务定义配置。
 
-See also: [Config stub](https://github.com/adonisjs/drive/blob/3.x/stubs/config/drive.stub)
+另见：[配置 stub](https://github.com/adonisjs/drive/blob/3.x/stubs/config/drive.stub)
 
 ```ts
 import env from '#start/env'
@@ -83,21 +83,21 @@ const driveConfig = defineConfig({
 export default driveConfig
 ```
 
-### Environment variables
+### 环境变量
 
-The credentials/settings for the storage services are stored as environment variables within the `.env` file. Make sure to update the values before you can use Drive.
+存储服务的凭据/设置以环境变量的形式存储在 `.env` 文件中。在使用 Drive 之前，请务必更新这些值。
 
-Also, the `DRIVE_DISK` environment variable defines the default disk/service for managing files. For example, you may want to use the `fs` disk in development and the `spaces` disk in production.
+此外，`DRIVE_DISK` 环境变量定义了用于管理文件的默认磁盘/服务。例如，你可能希望在开发环境中使用 `fs` 磁盘，在生产环境中使用 `spaces` 磁盘。
 
-## Usage
+## 用法
 
-Once you have configured Drive, you can import the `drive` service to interact with its APIs. In the following example, we handle a file upload operation using Drive.
+配置好 Drive 后，你可以导入 `drive` 服务来与其 API 交互。在以下示例中，我们使用 Drive 处理一次文件上传操作。
 
-:::note
+::::note
 
-Since the AdonisJS integration is a thin wrapper on top of FlyDrive, you should read the [FlyDrive docs](https://flydrive.dev) to better understand its APIs.
+由于 AdonisJS 集成只是 FlyDrive 之上的一层薄封装，你应该阅读 [FlyDrive 文档](https://flydrive.dev)以更好地理解其 API。
 
-:::
+::::
 
 ```ts
 import { cuid } from '@adonisjs/core/helpers'
@@ -137,15 +137,15 @@ router.put('/me', async ({ request, response }) => {
 })
 ```
 
-- The Drive package adds the `moveToDisk` method to the [MultipartFile](https://github.com/adonisjs/drive/blob/develop/providers/drive_provider.ts#L110). This method moves the file from its `tmpPath` to the configured storage provider.
+- Drive 包为 [MultipartFile](https://github.com/adonisjs/drive/blob/develop/providers/drive_provider.ts#L110) 添加了 `moveToDisk` 方法。此方法将文件从其 `tmpPath` 移动到已配置的存储提供者。
 
-- After moving the file, the `meta.url` property will be set on the file object. This property contains the public URL of the file. If your files are private, then you must use the `drive.use().getSignedUrl()` method.
+- 移动文件后，文件对象上会设置 `meta.url` 属性。此属性包含文件的公开 URL。如果你的文件是私有的，那么你必须使用 `drive.use().getSignedUrl()` 方法。
 
-## Drive service
+## Drive 服务
 
-Drive service exported by the `@adonisjs/drive/services/main` path is a singleton instance of the [DriveManager](https://flydrive.dev/docs/drive_manager) class created using the config exported from the `config/drive.ts` file.
+由 `@adonisjs/drive/services/main` 路径导出的 Drive 服务是使用从 `config/drive.ts` 文件导出的配置创建的 [DriveManager](https://flydrive.dev/docs/drive_manager) 类的单例实例。
 
-You can import this service to interact with the DriveManager and the configured file storage services. For example:
+你可以导入此服务，以与 DriveManager 和已配置的文件存储服务交互。例如：
 
 ```ts
 import drive from '@adonisjs/drive/services/main'
@@ -168,9 +168,9 @@ const disk = drive.use('r2')
 const disk = drive.use('spaces')
 ```
 
-Once you have access to an instance of a Disk, you can use it to manage files.
+一旦你获得了某个 Disk 的实例，就可以用它来管理文件。
 
-See also: [Disk API](https://flydrive.dev/docs/disk_api)
+另见：[Disk API](https://flydrive.dev/docs/disk_api)
 
 ```ts
 await disk.put(key, value)
@@ -190,11 +190,11 @@ await disk.copyFromFs(source, destination)
 await disk.moveFromFs(source, destination)
 ```
 
-## Local filesystem driver
+## 本地文件系统驱动
 
-AdonisJS integration enhances the FlyDrive's local filesystem driver and adds support for URL generation and the ability to serve files using the AdonisJS HTTP server.
+AdonisJS 集成增强了 FlyDrive 的本地文件系统驱动，并添加了对 URL 生成以及使用 AdonisJS HTTP 服务器提供文件的支持。
 
-Following is the list of options you may use to configure the filesystem driver.
+以下是你可以用来配置文件系统驱动的选项列表。
 
 ```ts
 {
@@ -221,7 +221,7 @@ location
 
 <dd>
 
-The `location` property defines the store inside which the files should be stored. This directory should be added to `.gitignore` so that you do not push files uploaded during development to the production server.
+`location` 属性定义了文件应存储在其中的 store。该目录应添加到 `.gitignore` 中，这样你就不会将开发期间上传的文件推送到生产服务器。
 
 </dd>
 
@@ -233,7 +233,7 @@ visibility
 
 <dd>
 
-The `visibility` property is used to mark files public or private. Private files can only be accessed using signed URLs. [Learn more](https://flydrive.dev/docs/disk_api#getsignedurl)
+`visibility` 属性用于将文件标记为公开或私有。私有文件只能使用签名 URL 访问。[了解更多](https://flydrive.dev/docs/disk_api#getsignedurl)
 
 </dd>
 
@@ -245,7 +245,7 @@ serveFiles
 
 <dd>
 
-The `serveFiles` option auto registers a route to serve the files from the local filesystem. You can view this route using the [list\:routes](../references/commands.md#listroutes) ace command.
+`serveFiles` 选项会自动注册一个路由，用于从本地文件系统提供文件。你可以使用 [list\:routes](../references/commands.md#listroutes) ace 命令查看此路由。
 
 </dd>
 
@@ -257,7 +257,7 @@ routeBasePath
 
 <dd>
 
-The `routeBasePath` option defines the base prefix for the route to serve files. Make sure the base prefix is unique.
+`routeBasePath` 选项定义了用于提供文件的路由的基础前缀。请确保该基础前缀是唯一的。
 
 </dd>
 
@@ -269,15 +269,15 @@ appUrl
 
 <dd>
 
-You may optionally define the `appUrl` property to create URLs with the complete domain name of your application. Otherwise relative URLs will be created.
+你可以选择性地定义 `appUrl` 属性，以使用应用的完整域名创建 URL。否则将创建相对 URL。
 
 </dd>
 
 
 </dl>
 
-## Edge helpers
-Within the Edge templates, you may use one of the following helper methods to generate URLs. Both the methods are async, so make sure to `await` them.
+## Edge 辅助工具
+在 Edge 模板中，你可以使用以下辅助方法之一来生成 URL。这两个方法都是异步的，因此请务必 `await` 它们。
 
 ```edge
 <img src="{{ await driveUrl(user.avatar) }}" />
@@ -305,8 +305,8 @@ Within the Edge templates, you may use one of the following helper methods to ge
 </a>
 ```
 
-## MultipartFile helper
-Drive extends the Bodyparser [MultipartFile](https://github.com/adonisjs/drive/blob/develop/providers/drive_provider.ts#L110) class and adds the `moveToDisk` method. This method copies the file from its `tmpPath` to the configured storage provider.
+## MultipartFile 辅助方法
+Drive 扩展了 Bodyparser 的 [MultipartFile](https://github.com/adonisjs/drive/blob/develop/providers/drive_provider.ts#L110) 类，并添加了 `moveToDisk` 方法。此方法将文件从其 `tmpPath` 复制到已配置的存储提供者。
 
 ```ts
 const image = request.file('image')!
@@ -341,12 +341,12 @@ await image.moveToDisk(key, 's3', {
 })
 ```
 
-## Faking disks during tests
-The fakes API of Drive can be used during testing to prevent interacting with a remote storage. In the fakes mode, the `drive.use()` method will return a fake disk (backed by local filesystem) and all files will be written inside the `./tmp/drive-fakes` directory of your application root.
+## 在测试期间伪造磁盘
+Drive 的 fakes API 可在测试期间使用，以防止与远程存储交互。在 fakes 模式下，`drive.use()` 方法将返回一个伪造磁盘（由本地文件系统支持），所有文件都将被写入你应用根目录下的 `./tmp/drive-fakes` 目录中。
 
-These files are deleted automatically after you restore a fake using the `drive.restore` method.
+在你使用 `drive.restore` 方法恢复伪造后，这些文件会被自动删除。
 
-See also: [FlyDrive fakes documentation](https://flydrive.dev/docs/drive_manager#using-fakes)
+另见：[FlyDrive fakes 文档](https://flydrive.dev/docs/drive_manager#using-fakes)
 
 ```ts
 // title: tests/functional/users/update.spec.ts

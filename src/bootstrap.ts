@@ -14,6 +14,7 @@ import uiKit from 'edge-uikit'
 import collect from 'collect.js'
 import { dimer } from '@dimerapp/edge'
 import { readFile } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
 import { RenderingPipeline } from '@dimerapp/edge'
 import relativeTime from 'dayjs/plugin/relativeTime.js'
 import { Collection, Renderer } from '@dimerapp/content'
@@ -50,6 +51,52 @@ edge.global('getSponsors', async () =>
 edge.global('getReleases', async () =>
   JSON.parse(await readFile(new URL('../content/releases.json', import.meta.url), 'utf-8'))
 )
+
+/**
+ * Resolves a markdown image `src` to its built asset URL.
+ *
+ * - Absolute http(s) URLs are returned as-is.
+ * - Windows paths may arrive percent-encoded (`%5C`) or with backslashes; we
+ *   normalize them to forward slashes and slice the `content/...` portion that
+ *   matches a vite manifest key.
+ * - If the asset is missing from the manifest we fall back to the original src
+ *   instead of producing a broken `undefined` value.
+ */
+let manifestCache: Record<string, any> | null = null
+function loadManifest(): Record<string, any> {
+  if (manifestCache) return manifestCache
+  let parsed: Record<string, any>
+  try {
+    parsed = JSON.parse(
+      readFileSync(new URL('../public/assets/.vite/manifest.json', import.meta.url), 'utf-8')
+    )
+  } catch {
+    parsed = {}
+  }
+  manifestCache = parsed
+  return parsed
+}
+
+edge.global('assetUrl', (src?: string) => {
+  if (!src) return ''
+  if (src.startsWith('http://') || src.startsWith('https://')) return src
+
+  const decoded = src
+    .replaceAll('%5C', '/')
+    .replaceAll('%20', ' ')
+    .replaceAll('\\', '/')
+  const index = decoded.lastIndexOf('content/')
+  const key = index >= 0 ? decoded.slice(index) : decoded
+
+  const entry = loadManifest()[key]
+  if (entry && entry.file) {
+    // The manifest's `file` is relative to vite's output dir (public/assets),
+    // so it needs the `/assets/` prefix to resolve to a public URL.
+    return entry.file.startsWith('assets/') ? `/${entry.file}` : `/assets/${entry.file}`
+  }
+  return src
+})
+
 
 /**
  * Returns sections for a collection

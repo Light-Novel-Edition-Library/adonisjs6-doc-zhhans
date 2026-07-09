@@ -43,10 +43,12 @@ async function defineRoutes(app: ApplicationService) {
 
   server.use([() => import('@adonisjs/static/static_middleware')])
   const redirects = await readFile(app.publicPath('_redirects'), 'utf-8')
-  const redirectsCollection = redirects.split('\n').reduce(
+  const redirectsCollection = redirects.split(/\r?\n/).reduce(
     (result, line) => {
-      const [from, to] = line.split(' ')
-      result[from] = to
+      const [from, to] = line.split(' ').map((part) => part.trim())
+      if (from && to) {
+        result[from] = to
+      }
       return result
     },
     {} as Record<string, string>

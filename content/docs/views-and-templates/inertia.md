@@ -1,16 +1,16 @@
 ---
-summary: Learn how to use Inertia with AdonisJS to create server-rendered applications with your favorite frontend framework.
+summary: 了解如何在 AdonisJS 中使用 Inertia 与你喜欢的前端框架一起创建服务端渲染应用。
 ---
 
 # Inertia
 
-[Inertia](https://inertiajs.com/) is a framework-agnostic way to create single-page applications without much of the complexity of modern SPAs.
+[Inertia](https://inertiajs.com/) 是一种与框架无关的方式，可让你在无需现代 SPA 大部分复杂性的情况下创建单页应用。
 
-It is a great middle ground between traditional server-rendered applications (with templating engines) and modern SPAs (with client-side routing and state management).
+它是传统的服务端渲染应用（使用模板引擎）与现代 SPA（带有客户端路由和状态管理）之间的一个很好的中间方案。
 
-Using Inertia will allow you to create a SPA with your favorite frontend framework (Vue.js, React, Svelte or Solid.js) without creating a separate API.
+使用 Inertia 将允许你使用最喜欢的前端框架（Vue.js、React、Svelte 或 Solid.js）创建 SPA，而无需创建一个单独的 API。
 
-:::codegroup
+::::codegroup
 
 ```ts
 // title: app/controllers/users_controller.ts
@@ -48,35 +48,35 @@ defineProps<{
 </template>
 ```
 
-:::
+::::
 
 
-## Installation
+## 安装
 
-:::note
-Are you starting a new project and want to use Inertia? Check out the [Inertia starter kit](../getting_started/installation.md#inertia-starter-kit).
-:::
+::::note
+你正在启动一个新项目并想使用 Inertia 吗？请查看 [Inertia 启动套件](../getting_started/installation.md#inertia-starter-kit)。
+::::
 
-Install the package from the npm registry running:
+从 npm 仓库运行以下命令安装该包：
 
-:::codegroup
+::::codegroup
 
 ```sh
 // title: npm
 npm i @adonisjs/inertia
 ```
 
-:::
+::::
 
-Once done, run the following command to configure the package.
+完成后，运行以下命令配置该包。
 
 ```sh
 node ace configure @adonisjs/inertia
 ```
 
-:::disclosure{title="See steps performed by the configure command"}
+::::disclosure{title="See steps performed by the configure command"}
 
-1. Registers the following service provider and command inside the `adonisrc.ts` file.
+1. 在 `adonisrc.ts` 文件中注册以下服务提供者（service provider）和命令。
 
     ```ts
     {
@@ -86,53 +86,53 @@ node ace configure @adonisjs/inertia
       ]
     }
     ```
-2. Registers the following middleware inside the `start/kernel.ts` file 
+2. 在 `start/kernel.ts` 文件中注册以下中间件
 
    ```ts
    router.use([() => import('@adonisjs/inertia/inertia_middleware')])
    ```
 
-3. Create the `config/inertia.ts` file.
+3. 创建 `config/inertia.ts` 文件。
 
-4. Copy a few stubs into your application to help you start quickly. Each copied file is adapted to the frontend framework previously selected.
+4. 将一些桩（stub）文件复制到你的应用中以帮助你快速开始。每个复制的文件都会根据你之前选择的前端框架进行调整。
 
-  1. Create a `./resources/views/inertia_layout.edge` file that will be used to render the HTML page used to boot Inertia.
+  1. 创建一个 `./resources/views/inertia_layout.edge` 文件，用于渲染用于启动 Inertia 的 HTML 页面。
 
-  2. Create a `./inertia/css/app.css` file with the content needed to style the `inertia_layout.edge` view.
+  2. 创建一个 `./inertia/css/app.css` 文件，其中包含为 `inertia_layout.edge` 视图设置样式所需的内容。
 
-  3. Create a `./inertia/tsconfig.json` file to differentiate between the server and client-side TypeScript configuration.
+  3. 创建一个 `./inertia/tsconfig.json` 文件，以区分服务端和客户端侧的 TypeScript 配置。
 
-  4. Create a `./inertia/app/app.ts` for bootstrapping Inertia and your frontend framework.
+  4. 创建一个 `./inertia/app/app.ts` 文件用于启动 Inertia 和你选择的前端框架。
 
-  5. Create a `./inertia/pages/home.{tsx|vue|svelte}` file to render the home page of your application.
+  5. 创建一个 `./inertia/pages/home.{tsx|vue|svelte}` 文件来渲染应用的 home 页面。
 
-  6. Create a `./inertia/pages/server_error.{tsx|vue|svelte}` and `./inertia/pages/not_found.{tsx|vue|svelte}` files to render the error pages.
+  6. 创建 `./inertia/pages/server_error.{tsx|vue|svelte}` 和 `./inertia/pages/not_found.{tsx|vue|svelte}` 文件来渲染错误页面。
 
-  7. Add the correct vite plugin to compile your frontend framework in the `vite.config.ts` file.
+  7. 在 `vite.config.ts` 文件中添加正确的 vite 插件来编译你选择的前端框架。
 
-  8. Add a dumb route at `/` in your `start/routes.ts` file to render the home page with Inertia as an example.
+  8. 在 `start/routes.ts` 文件中添加一个位于 `/` 的哑路由，作为使用 Inertia 渲染 home 页面的示例。
  
-5. Install packages based on the selected frontend framework.
+5. 根据所选的前端框架安装包。
 
-:::
+::::
 
-Once done, you should be ready to use Inertia in your AdonisJS application. Start your development server, and visit `localhost:3333` to see the home page rendered using Inertia with your selected frontend framework.
+完成后，你应该可以在 AdonisJS 应用中使用 Inertia 了。启动你的开发服务器，访问 `localhost:3333` 即可看到使用你选择的前端框架通过 Inertia 渲染的 home 页面。
 
-:::note
-**Read the [Inertia official documentation](https://inertiajs.com/)**.
+::::note
+**阅读 [Inertia 官方文档](https://inertiajs.com/)**。
 
-Inertia is a backend-agnostic library. We just created an adapter to make it work with AdonisJS. You should be familiar with the Inertia concepts before reading this documentation.
+Inertia 是一个与后端无关的库。我们只是创建了一个适配器（adapter）让它能与 AdonisJS 一起工作。在阅读本文档之前，你应该熟悉 Inertia 的概念。
 
-**We will only cover AdonisJS's specific parts in this documentation.**
-:::
+**本文档中我们只会涵盖 AdonisJS 特有的部分。**
+::::
 
-## Client-side entrypoint
+## 客户端入口
 
-If you used the `configure` or `add` command, the package will have created an entrypoint file at `inertia/app/app.ts` so you can skip this step. 
+如果你使用了 `configure` 或 `add` 命令，该包会已经在 `inertia/app/app.ts` 创建了一个入口文件，因此你可以跳过这一步。
 
-Basically, this file will be the main entrypoint for your frontend application and will be used to bootstrap Inertia and your frontend framework. This file should be the entrypoint loaded by your root Edge template with the `@vite` tag.
+基本上，这个文件将是你前端应用的主入口，用于启动 Inertia 和你选择的前端框架。这个文件应该是被你根 Edge 模板通过 `@vite` 标签加载的入口。
 
-:::codegroup
+::::codegroup
 
 ```ts
 // title: Vue
@@ -236,15 +236,16 @@ createInertiaApp({
   },
 })
 ```
-:::
 
-The role of this file is to create an Inertia app and to resolve the page component. The page component you write when using `inertia.render` will be passed down the the `resolve` function and the role of this function is to return the component that need to be rendered.
+::::
 
-## Rendering pages
+这个文件的作用是创建一个 Inertia 应用并解析页面组件（page component）。你在使用 `inertia.render` 时编写的页面组件会被向下传递给 `resolve` 函数，该函数的作用就是返回需要渲染的组件。
 
-While configuring your package, a `inertia_middleware` has been registered inside the `start/kernel.ts` file. This middleware is responsible for setting up the `inertia` object on the [`HttpContext`](../concepts/http_context.md).
+## 渲染页面
 
-To render a view using Inertia, use the `inertia.render` method. The method accepts the view name and the data to be passed to the component as props.
+在配置你的包时，一个 `inertia_middleware` 已被注册在 `start/kernel.ts` 文件中。该中间件负责在 [`HttpContext`](../concepts/http_context.md) 上设置 `inertia` 对象。
+
+要使用 Inertia 渲染视图，请使用 `inertia.render` 方法。该方法接受视图名称以及要作为 props 传递给组件的数据。
 
 ```ts
 // title: app/controllers/home_controller.ts
@@ -257,11 +258,11 @@ export default class HomeController {
 }
 ```
 
-Do you see the `home` passed to the `inertia.render` method? It should be the path to the component file relative to the `inertia/pages` directory. We render the `inertia/pages/home.(vue,tsx)` file here.
+你看到传给 `inertia.render` 方法的 `home` 了吗？它应该是相对于 `inertia/pages` 目录的组件文件路径。我们在这里渲染的是 `inertia/pages/home.(vue,tsx)` 文件。
 
-Your frontend component will receive the `user` object as a prop : 
+你的前端组件将作为 prop 接收 `user` 对象：
 
-:::codegroup
+::::codegroup
 
 ```vue
 // title: Vue
@@ -301,19 +302,19 @@ export default function Home(props: { user: { name: string } }) {
 }
 ```
 
-:::
+::::
 
-As simple as that.
+就这么简单。
 
-:::warning
-While passing data to the frontend, everything is serialized to JSON. Do not expect to pass instances of models, dates, or other complex objects. 
-:::
+::::warning
+在将数据传递给前端时，所有内容都会被序列化为 JSON。不要指望能够传递模型实例、日期或其他复杂对象。
+::::
 
-### Root Edge template
+### 根 Edge 模板
 
-The Root template is a regular Edge template that will be loaded on the first-page visit of your application. It is the place where you should include your CSS and Javascript files and also where you should include the `@inertia` tag. A typical root template looks like this :
+根模板（Root template）是一个常规的 Edge 模板，会在你应用的首次页面访问时加载。你应该在这里包含你的 CSS 和 JavaScript 文件，以及 `@inertia` 标签。一个典型的根模板如下所示：
 
-:::codegroup
+::::codegroup
 
 ```edge
 // title: Vue
@@ -400,10 +401,9 @@ The Root template is a regular Edge template that will be loaded on the first-pa
 </html>
 ```
 
+::::
 
-:::
-
-You can configure the root template path in the `config/inertia.ts` file. By default, it assumes your template is at `resources/views/inertia_layout.edge`.
+你可以在 `config/inertia.ts` 文件中配置根模板路径。默认情况下，它假设你的模板位于 `resources/views/inertia_layout.edge`。
 
 ```ts
 import { defineConfig } from '@adonisjs/inertia'
@@ -415,7 +415,7 @@ export default defineConfig({
 })
 ```
 
-If needed, you can pass a function to the `rootView` prop to dynamically decide which root template should be used.
+如果需要，你可以将函数传递给 `rootView` 属性，以动态决定应该使用哪个根模板。
 
 ```ts
 import { defineConfig } from '@adonisjs/inertia'
@@ -432,9 +432,9 @@ export default defineConfig({
 })
 ```
 
-### Root template data
+### 根模板数据
 
-You may want to share data with your root Edge template. For example, for adding a meta title or open graph tags. You can do so by using the 3rd argument of the `inertia.render` method :
+你可能想要与你的根 Edge 模板共享数据。例如，用于添加 meta 标题或 open graph 标签。你可以通过使用 `inertia.render` 方法的第三个参数来做到这一点：
 
 ```ts
 // title: app/controllers/posts_controller.ts
@@ -450,7 +450,7 @@ export default class PostsController {
 }
 ```
 
-The `title` and `description` will now be available to the root Edge template : 
+`title` 和 `description` 现在将对根 Edge 模板可用：
 
 ```edge
 // title: resources/views/root.edge
@@ -464,9 +464,9 @@ The `title` and `description` will now be available to the root Edge template :
 </html
 ```
 
-## Redirects
+## 重定向
 
-It is how you should do it in AdonisJS : 
+在 AdonisJS 中你应该这样做：
 
 ```ts
 export default class UsersController {
@@ -484,15 +484,15 @@ export default class UsersController {
 }
 ```
 
-See the [official documentation](https://inertiajs.com/redirects) for more information.
+更多信息请参阅 [官方文档](https://inertiajs.com/redirects)。
 
-## Sharing data with all views
+## 与所有视图共享数据
 
-Sometimes, you may need to share the same data across multiple views. For instance, we are sharing the current user information with all views. Having to do this for every controller can become tedious. Fortunately, we have two solutions for this issue.
+有时，你可能需要跨多个视图共享相同的数据。例如，我们正在与所有视图共享当前用户信息。对每个控制器都这样做会变得很繁琐。幸运的是，我们有两个解决方案来解决这个问题。
 
-### `sharedData` 
+### `sharedData`
 
-In the `config/inertia.ts` file, you can define a `sharedData` object. This object allows you to define data that should be shared with all views.
+在 `config/inertia.ts` 文件中，你可以定义一个 `sharedData` 对象。该对象允许你定义要与所有视图共享的数据。
 
 ```ts
 import { defineConfig } from '@adonisjs/inertia'
@@ -505,9 +505,9 @@ export default defineConfig({
 })
 ```
 
-### Share from a middleware
+### 从中间件共享
 
-Sometimes, sharing data from a middleware rather than the `config/inertia.ts` file might be more convenient. You can do so by using the `inertia.share` method :
+有时，从中间件而不是 `config/inertia.ts` 文件共享数据可能更方便。你可以使用 `inertia.share` 方法来做到这一点：
 
 ```ts
 import type { HttpContext } from '@adonisjs/core/http'
@@ -523,11 +523,11 @@ export default class MyMiddleware {
 }
 ```
 
-## Partial reloads & Lazy data evaluation 
+## 部分重载与惰性数据求值
 
-First read the [official documentation](https://inertiajs.com/partial-reloads) to understand what partial reloads are and how they work.
+首先阅读 [官方文档](https://inertiajs.com/partial-reloads) 以了解什么是部分重载以及它们如何工作。
 
-About lazy data evaluation, here is how it works in AdonisJS :
+关于惰性数据求值，它在 AdonisJS 中的工作方式如下：
 
 ```ts
 export default class UsersController {
@@ -552,11 +552,11 @@ export default class UsersController {
 }
 ```
 
-## Types sharing
+## 类型共享
 
-Usually, you will want to share the types of the data you are passing to your frontend pages components. A simple way to do this is to use the `InferPageProps` type.
+通常，你会想要共享传递给前端页面组件的数据类型。一个简单的做法就是使用 `InferPageProps` 类型。
 
-:::codegroup
+::::codegroup
 
 ```ts
 // title: app/controllers/users_controller.ts
@@ -590,9 +590,9 @@ export function UsersPage(
 }
 ```
 
-:::
+::::
 
-If you're using Vue, you'll have to manually define each property in your `defineProps`. This is an annoying limitation of Vue, see [this issue](https://github.com/vitejs/vite-plugin-vue/issues/167) for more information.
+如果你使用的是 Vue，你将不得不手动在 `defineProps` 中定义每个属性。这是 Vue 的一个令人讨厌的限制，请参阅 [此 issue](https://github.com/vitejs/vite-plugin-vue/issues/167) 了解更多信息。
 
 ```vue
 <script setup lang="ts">
@@ -608,19 +608,19 @@ defineProps<{
 ```
 
 
-### Reference Directives
+### 引用指令（Reference Directives）
 
-Since your Inertia Application is a separate TypeScript project (with its own `tsconfig.json`), you will need to help TypeScript understand some types. Many of our official packages use [module augmentation](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation) to add certain types to your AdonisJS project.
+由于你的 Inertia 应用是一个独立的 TypeScript 项目（带有自己的 `tsconfig.json`），你将需要帮助 TypeScript 理解某些类型。我们的许多官方包使用 [模块扩充（module augmentation）](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation) 来向你的 AdonisJS 项目添加某些类型。
 
-For example, the `auth` property on the `HttpContext` and its typing will only be available when you import `@adonisjs/auth/initialize_auth_middleware` into your project. Now, the issue is that we don't import this module in our Inertia project, so if you try to infer the page props from a controller that uses `auth`, then you will likely receive a TypeScript error or an invalid type.
+例如，`HttpContext` 上的 `auth` 属性及其类型，只有当你将 `@adonisjs/auth/initialize_auth_middleware` 导入到你的项目中时才可用。现在的问题是，我们在 Inertia 项目中并没有导入这个模块，所以如果你尝试从使用了 `auth` 的控制器推断页面 props，那么你很可能会收到 TypeScript 错误或无效的类型。
 
-To resolve this issue, you can use [reference directives](https://www.typescriptlang.org/docs/handbook/triple-slash-directives.html#-reference-path-) to help TypeScript understand certain types. To do this, you need to add the following line in your `inertia/app/app.ts` file:
+为了解决这个问题，你可以使用 [引用指令（reference directives）](https://www.typescriptlang.org/docs/handbook/triple-slash-directives.html#-reference-path-) 来帮助 TypeScript 理解某些类型。为此，你需要在 `inertia/app/app.ts` 文件中添加以下行：
 
 ```ts
 /// <reference path="../../adonisrc.ts" />
 ```
 
-Depending on the types you use, you may need to add other reference directives, such as references to certain configuration files that also use module augmentation.
+根据你使用的类型，你可能需要添加其他引用指令，例如对同样使用模块扩充的某些配置文件的引用。
 
 ```ts
 /// <reference path="../../adonisrc.ts" />
@@ -628,11 +628,11 @@ Depending on the types you use, you may need to add other reference directives, 
 /// <reference path="../../config/auth.ts" />
 ```
 
-### Type-level Serialization
+### 类型级别序列化
 
-An important thing to know about `InferPageProps` is that it will "serialize at the type level" the data you pass. For example, if you pass a `Date` object to `inertia.render`, the resulting type from `InferPageProps` will be `string`:
+关于 `InferPageProps` 需要知道的一件重要事情是，它会在类型级别"序列化"你传递的数据。例如，如果你将一个 `Date` 对象传递给 `inertia.render`，那么 `InferPageProps` 得到的类型将是 `string`：
 
-:::codegroup
+::::codegroup
 
 ```ts
 // title: app/controllers/users_controller.ts
@@ -659,18 +659,18 @@ export function UsersPage(
 }
 ```
 
-:::
+::::
 
-This makes total sense, as dates are serialized to string when they are passed over the network in JSON.
+这完全说得通，因为当日期通过 JSON 在网络上传递时会被序列化为字符串。
 
-### Model Serialization
+### 模型序列化
 
-Keeping the last point in mind, another important thing to know is that if you pass an AdonisJS model to `inertia.render`, then the resulting type from `InferPageProps` will be a `ModelObject`: a type that contains almost no information. This can be problematic. To solve this issue, you have several options:
+记住上一点，另一件需要知道的重要事情是，如果你将一个 AdonisJS 模型传递给 `inertia.render`，那么 `InferPageProps` 得到的类型将是一个 `ModelObject`：一个几乎不包含任何信息的类型。这可能会是个问题。要解决这个问题，你有几个选项：
 
-- Cast your model to a simple object before passing it to `inertia.render`:
-- Use a DTO (Data Transfer Object) system to transform your models into simple objects before passing them to `inertia.render`.
+- 在将模型传递给 `inertia.render` 之前，将其转换为简单的对象：
+- 使用 DTO（Data Transfer Object，数据传输对象）系统，在将模型传递给 `inertia.render` 之前将其转换为简单对象。
 
-:::codegroup
+::::codegroup
 
 ```ts
 // title: Casting
@@ -707,13 +707,13 @@ class UsersController {
 }
 ```
 
-:::
+::::
 
-You will now have accurate types in your frontend component.
+你将在前端组件中获得准确的类型。
 
-### Shared Props
+### 共享 Props
 
-To have the types of your [shared data](#sharing-data-with-all-views) in your components, ensure you have performed module augmentation in your `config/inertia.ts` file as follows:
+要在你的组件中获得[共享数据](#sharing-data-with-all-views)的类型，请确保你已在 `config/inertia.ts` 文件中执行了如下的模块扩充：
 
 ```ts
 // file: config/inertia.ts
@@ -734,13 +734,13 @@ declare module '@adonisjs/inertia/types' {
 }
 ```
 
-Also, make sure to add this [reference directive](#reference-directives) in your `inertia/app/app.ts` file:
+另外，请确保在你的 `inertia/app/app.ts` 文件中添加此[引用指令](#reference-directives)：
 
 ```ts
 /// <reference path="../../config/inertia.ts" />
 ```
 
-Once this is done, you will have access to your shared props in your components via `InferPageProps`. `InferPageProps` will contain the types of your shared props and the props passed by `inertia.render`:
+完成后，你就可以通过 `InferPageProps` 在组件中访问你的共享 props 了。`InferPageProps` 将包含你的共享 props 的类型，以及由 `inertia.render` 传递的 props 类型：
 
 ```tsx
 // file: inertia/pages/users/index.tsx
@@ -757,7 +757,7 @@ export function UsersPage(
 }
 ```
 
-If needed, you can access only the types of your shared props via the `SharedProps` type:
+如果需要，你可以通过 `SharedProps` 类型只访问共享 props 的类型：
 
 ```tsx
 import type { SharedProps } from '@adonisjs/inertia/types'
@@ -765,21 +765,21 @@ import type { SharedProps } from '@adonisjs/inertia/types'
 const page = usePage<SharedProps>()
 ```
 
-## CSRF 
+## CSRF
 
-If you enabled [CSRF protection](../security/securing_ssr_applications.md#csrf-protection) for your application, enable the `enableXsrfCookie` option in the `config/shield.ts` file.
+如果你为应用启用了 [CSRF 保护](../security/securing_ssr_applications.md#csrf-protection)，请在 `config/shield.ts` 文件中启用 `enableXsrfCookie` 选项。
 
-Enabling this option will ensure that the `XSRF-TOKEN` cookie is set on the client side and sent back to the server with every request.
+启用此选项将确保 `XSRF-TOKEN` cookie 在客户端设置，并随每个请求发送回服务器。
 
-No additional configuration is needed to make Inertia work with CSRF protection.
+要使 Inertia 与 CSRF 保护一起工作，无需额外配置。
 
-## Asset versioning
+## 资源版本控制
 
-When re-deploying your application, your users should always get the latest version of your client-side assets. It is something supported out-of-the-box by the Inertia protocol and AdonisJS.
+在重新部署应用时，你的用户应该始终获得客户端资源的最新版本。这是 Inertia 协议和 AdonisJS 开箱即支持的功能。
 
-By default, the `@adonisjs/inertia` package will compute a hash for the `public/assets/manifest.json` file and use it as the version of your assets.
+默认情况下，`@adonisjs/inertia` 包会为 `public/assets/manifest.json` 文件计算一个哈希，并将其用作你的资源版本。
 
-If you want to tweak this behavior, you can edit the `config/inertia.ts` file. The `assetsVersion` prop defines the version of your assets and can be a string or a function.
+如果你想调整此行为，可以编辑 `config/inertia.ts` 文件。`assetsVersion` 属性定义了你的资源版本，可以是一个字符串或一个函数。
 
 ```ts
 import { defineConfig } from '@adonisjs/inertia'
@@ -789,23 +789,23 @@ export default defineConfig({
 })
 ```
 
-Read the [official documentation](https://inertiajs.com/asset-versioning) for more information.
+更多信息请阅读 [官方文档](https://inertiajs.com/asset-versioning)。
 
 ## SSR
 
-### Enabling SSR
+### 启用 SSR
 
-[Inertia Starter Kit](../getting_started/installation.md#starter-kits) comes with server-side rendering (SSR) support out of the box. So make sure to use it if you want to enable SSR for your application. 
+[Inertia 启动套件](../getting_started/installation.md#starter-kits) 开箱即带有服务端渲染（SSR）支持。所以如果你想为应用启用 SSR，请确保使用它。
 
-If you started your application without enabling SSR, you can always enable it later by following the following steps : 
+如果你在启动时没有启用 SSR，你随时可以按照以下步骤在以后启用它：
 
-#### Adding a server entrypoint
+#### 添加服务端入口
 
-We need to add a server entrypoint that looks super similar to the client entrypoint. This entrypoint will render the first-page visit on the server and not on the browser.
+我们需要添加一个与服务端入口非常相似的服务端入口。这个入口将在服务端而不是浏览器上渲染首次页面访问。
 
-You must create a `inertia/app/ssr.ts` that default export a function like this :
+你必须创建一个 `inertia/app/ssr.ts`，其默认导出一个如下的函数：
 
-:::codegroup
+::::codegroup
 
 ```ts
 // title: Vue 
@@ -881,11 +881,12 @@ export default function render(page: any) {
   })
 }
 ```
-:::
 
-#### Update the config file
+::::
 
-Head over to the `config/inertia.ts` file and update the `ssr` prop to enable it. Also, point to your server entrypoint if you use a different path.
+#### 更新配置文件
+
+前往 `config/inertia.ts` 文件并更新 `ssr` 属性以启用它。此外，如果你使用了不同的路径，请指向你的服务端入口。
 
 ```ts
 import { defineConfig } from '@adonisjs/inertia'
@@ -899,9 +900,9 @@ export default defineConfig({
 })
 ```
 
-#### Update the Vite config
+#### 更新 Vite 配置
 
-First, make sure you have registered the `inertia` vite plugin. Once done, you should update the path to the server entrypoint in the `vite.config.ts` file if you use a different path.
+首先，确保你已经注册了 `inertia` vite 插件。完成后，如果你使用了不同的路径，你应该在 `vite.config.ts` 文件中更新服务端入口的路径。
 
 ```ts
 import { defineConfig } from 'vite'
@@ -919,13 +920,13 @@ export default defineConfig({
 })
 ```
 
-You should now be able to render the first-page visit on the server and then continue with the client-side rendering.
+你现在应该能够在服务端渲染首次页面访问，然后继续客户端渲染。
 
-### SSR Allowlist
+### SSR 允许列表
 
-When using SSR, you may want to not server-side render all your components. For example, you are building an admin dashboard gated by authentication, so these routes have no reason to be rendered on the server. But on the same application, you may have a landing page that could benefit from SSR to improve SEO.
+使用 SSR 时，你可能不想服务端渲染所有的组件。例如，你正在构建受身份认证保护的管理后台，因此这些路由没有理由在服务端渲染。但在同一个应用中，你可能有一个落地页，可以从 SSR 中受益以改善 SEO。
 
-So, you can add the pages that should be rendered on the server in the `config/inertia.ts` file.
+所以，你可以在 `config/inertia.ts` 文件中添加应该在服务端渲染的页面。
 
 ```ts
 import { defineConfig } from '@adonisjs/inertia'
@@ -938,7 +939,7 @@ export default defineConfig({
 })
 ```
 
-You can also pass a function to the `pages` prop to dynamically decide which pages should be rendered on the server.
+你也可以将函数传递给 `pages` 属性，以动态决定哪些页面应该在服务端渲染。
 
 ```ts
 import { defineConfig } from '@adonisjs/inertia'
@@ -951,16 +952,16 @@ export default defineConfig({
 })
 ```
 
-## Testing
+## 测试
 
-There are several ways to test your frontend code:
+有几种方法可以测试你的前端代码：
 
-- End-to-end testing. You can use the [Browser Client](./browser-tests), a seamless integration between Japa and Playwright.
-- Unit testing. We recommend using testing tools adapted for the frontend ecosystem, particularly [Vitest](https://vitest.dev).
+- 端到端测试。你可以使用 [Browser Client](./browser-tests)，它是 Japa 和 Playwright 之间无缝的集成。
+- 单元测试。我们建议使用适配前端生态的测试工具，特别是 [Vitest](https://vitest.dev)。
 
-And finally, you can also test your Inertia endpoints to ensure they return the correct data. For that, we have a few test helpers available in Japa.
+最后，你也可以测试你的 Inertia 端点，以确保它们返回正确的数据。为此，我们在 Japa 中有一些测试辅助函数可用。
 
-First, make sure to configure the `inertiaApiClient` and `apiClient` plugins in your `test/bootsrap.ts` file if you haven't already done so:
+首先，如果你还没有在 `test/bootsrap.ts` 文件中配置 `inertiaApiClient` 和 `apiClient` 插件，请确保配置它们：
 
 ```ts
 // title: tests/bootstrap.ts
@@ -982,7 +983,7 @@ export const plugins: Config['plugins'] = [
 ]
 ```
 
-Next, we can request our Inertia endpoint using `withInertia()` to ensure the data is correctly returned in JSON format.
+接下来，我们可以使用 `withInertia()` 请求我们的 Inertia 端点，以确保数据以 JSON 格式正确返回。
 
 ```ts
 test('returns correct data', async ({ client }) => {
@@ -994,15 +995,15 @@ test('returns correct data', async ({ client }) => {
 })
 ```
 
-Let's take a look at the various assertions available to test your endpoints: 
+让我们来看看可用于测试端点的各种断言：
 
 ### `withInertia()`
 
-Adds the `X-Inertia` header to the request. It ensures that data is correctly returned in JSON format.
+为请求添加 `X-Inertia` 头。它确保数据以 JSON 格式正确返回。
 
 ### `assertInertiaComponent()`
 
-Checks that the component returned by the server is the one expected.
+检查服务器返回的组件是否为预期的组件。
 
 ```ts
 test('returns correct data', async ({ client }) => {
@@ -1014,7 +1015,7 @@ test('returns correct data', async ({ client }) => {
 
 ### `assertInertiaProps()`
 
-Checks that the props returned by the server are exactly those passed as parameters.
+检查服务器返回的 props 是否正是作为参数传递的那些。
 
 ```ts
 test('returns correct data', async ({ client }) => {
@@ -1026,7 +1027,7 @@ test('returns correct data', async ({ client }) => {
 
 ### `assertInertiaPropsContains()`
 
-Checks that the props returned by the server contain some of the props passed as parameters. It uses [`containsSubset`](https://japa.dev/docs/plugins/assert#containssubset) under the hood.
+检查服务器返回的 props 是否包含作为参数传递的某些 props。它在底层使用了 [`containsSubset`](https://japa.dev/docs/plugins/assert#containssubset)。
 
 ```ts
 test('returns correct data', async ({ client }) => {
@@ -1036,9 +1037,9 @@ test('returns correct data', async ({ client }) => {
 })
 ```
 
-### Additional properties
+### 附加属性
 
-In addition to this, you can access the following properties on `ApiResponse` :
+除此之外，你还可以在 `ApiResponse` 上访问以下属性：
 
 ```ts
 test('returns correct data', async ({ client }) => {
@@ -1054,11 +1055,11 @@ test('returns correct data', async ({ client }) => {
 
 ## FAQ
 
-### Why my server is constantly reloading when updating my frontend code?
+### 为什么我在更新前端代码时服务器一直在重新加载？
 
-Let's say you are using React. Every time you update your frontend code, the server will reload and the browser will refresh. You are not benefiting from the hot module replacement (HMR) feature. 
+假设你正在使用 React。每次更新前端代码，服务器都会重新加载，浏览器也会刷新。你没有享受到热模块替换（HMR）特性。
 
-You need to exclude `inertia/**/*` from your root `tsconfig.json` file to make it work. 
+你需要从根 `tsconfig.json` 文件中排除 `inertia/**/*` 才能使其工作。
 
 ```jsonc
 {
@@ -1069,17 +1070,17 @@ You need to exclude `inertia/**/*` from your root `tsconfig.json` file to make i
 }
 ```
 
-Because, the AdonisJS process that is responsible for restarting the server is watching files included in the `tsconfig.json` file.
+因为，负责重启服务器的 AdonisJS 进程正在监视包含在 `tsconfig.json` 文件中的文件。
 
-### Why my production build is not working ?
+### 为什么我的生产构建不工作？
 
-If you are facing an error like this one:
+如果你遇到如下错误：
 
 ```
 X [ERROR] Failed to load url inertia/app/ssr.ts (resolved id: inertia/app/ssr.ts). Does the file exist?
 ```
 
-A common issue is that you just forgot to set `NODE_ENV=production` when running your production build.
+一个常见的问题是你在运行生产构建时忘记设置 `NODE_ENV=production`。
 
 ```shell
 NODE_ENV=production node build/server.js
@@ -1087,7 +1088,7 @@ NODE_ENV=production node build/server.js
 
 ### `Top-level await is not available...`
 
-If you are facing an error like this one:
+如果你遇到如下错误：
 
 ```
 X [ERROR] Top-level await is not available in the configured target environment ("chrome87", "edge88", "es2020", "firefox78", "safari14" + 2 overrides)
@@ -1097,9 +1098,9 @@ X [ERROR] Top-level await is not available in the configured target environment 
          ╵ ~~~~~
 ```
 
-Then it's highly likely that you're importing backend code into your frontend. Taking a closer look at the error, which is generated by Vite, we see that it's trying to compile code from `node_modules/@adonisjs/core`. So, this means our backend code will end up in the frontend bundle. That's probably not what you want.
+那么极有可能是你正在将后端代码导入到前端。仔细查看由 Vite 生成的错误，我们看到它正在尝试编译来自 `node_modules/@adonisjs/core` 的代码。所以，这意味着我们的后端代码最终会出现在前端包中。那可能不是你想要的。
 
-Generally, this error occurs when you try to share a type with your frontend. If this what you are trying to achieve, make sure to always import this type only via `import type` rather than `import`:
+通常，当你尝试与前端共享类型时会发生此错误。如果这是你试图实现的目标，请确保始终只通过 `import type` 而不是 `import` 导入该类型：
 
 ```ts
 // ✅ Correct
@@ -1107,4 +1108,4 @@ import type { User } from '#models/user'
 
 // ❌ Incorrect
 import { User } from '#models/user'
-``
+```

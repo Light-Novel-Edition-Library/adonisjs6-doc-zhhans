@@ -1,108 +1,108 @@
 ---
-summary: Governance model for the AdonisJS project.
+summary: AdonisJS 项目的治理模型。
 ---
 
-# Governance
+# 治理
 
-## Roles and responsibilities
+## 角色与职责
 
-### Authors
+### 作者
 
-Harminder Virk (the creator of AdonisJS) serves as the Project Author. The project author is responsible for the project's governance, standards, and direction. To summarize:
+Harminder Virk（AdonisJS 的创建者）担任项目作者（Project Author）。项目作者负责项目的治理、标准与发展方向。概括来说：
 
-- The project author decides which new projects should live under the AdonisJS umbrella.
-- The project author is responsible for assigning leads to projects and transferring projects to a new lead when an existing lead steps down.
-- It is the author's responsibility to share/document the framework's vision and keep project leads in sync with the same.
+- 项目作者决定哪些新项目应当纳入 AdonisJS 旗下。
+- 项目作者负责为各项目指派负责人，并在现任负责人卸任时将项目移交给新负责人。
+- 作者有责任分享/记录框架的愿景，并让各项目负责人与之保持同步。
 
-### Project Leads
+### 项目负责人
 
-AdonisJS is a combination of several packages created and managed by the core team. All of these packages are led by a project lead selected by the project Author.
+AdonisJS 是多个由核心团队创建和管理的软件包的组合。所有这些软件包都由项目作者选定的项目负责人（Project Lead）来领导。
 
-In almost every case, the creator of the package serves as the project lead since they are the ones who have put the initial efforts into bringing the idea to life.
+在几乎所有情况下，软件包的创建者会担任项目负责人，因为他们是为此想法付诸最初努力的人。
 
-The project lead has the final say in all aspects of decision-making within the project. However, because the community always has the ability to fork, this person is fully answerable to the community. It is the project lead's responsibility to set the strategic objectives of the project and communicate these clearly to the community. They also have to understand the community as a whole and strive to satisfy as many conflicting needs as possible while ensuring that the project survives in the long term.
+项目负责人对项目各方面决策拥有最终决定权。然而，由于社区始终拥有 fork（分叉）的能力，此人对社区完全负责。项目负责人的责任是制定项目的战略目标，并向社区清晰地传达这些目标。同时，他们还必须整体理解社区，在满足众多相互冲突需求的同时，尽可能确保项目能够长期存续。
 
-In many ways, the role of the project lead is about diplomacy. The key is to ensure that, as the project expands, the right people are given influence over it, and the community rallies behind the vision of the project lead. The lead's job is then to ensure that the core team members (see below) make the right decisions on behalf of the project. Generally speaking, as long as the core team members are aligned with the project's strategy, the project lead will allow them to proceed as desired.
+在许多方面，项目负责人的角色关乎外交。关键在于确保随着项目扩张，正确的人能够对其施加影响，并且社区能够团结在项目负责人愿景的周围。随后，负责人的工作是确保核心团队成员（见下文）代表项目做出正确的决策。一般而言，只要核心团队成员与项目战略保持一致，项目负责人就会允许他们按自己的意愿推进。
 
-:::note
-A project lead cannot archive or decide to remove the project from the AdonisJS umbrella. They can decide to stop working on the project, and in that case, we will find a new project lead.
-:::
+::::note
+项目负责人不能存档或决定将项目从 AdonisJS 旗下移除。他们可以决定停止该项目的工作，在这种情况下，我们会寻找新的项目负责人。
+::::
 
-### Core team
+### 核心团队
 
-Members of the core team are contributors who have made multiple valuable contributions to the project and are now relied upon to both write code directly to the repository and screen the contributions of others. In many cases, they are programmers, but it is also possible that they contribute in a different role, for example, community engagement. Typically, a core team member will focus on a specific aspect of the project and will bring a level of expertise and understanding that earns them the respect of the community and the project lead. The role of core team member is not an official one, it is simply a position that influential members of the community will find themselves in as the project lead looks to them for guidance and support.
+核心团队成员是指那些已经为项目做出过多次有价值贡献，并且现在被信赖来直接编写代码到仓库中、同时审查他人贡献的贡献者。在很多情况下，他们是程序员，但也可能以其他角色贡献，例如社区运营。通常，一名核心团队成员会专注于项目的某个特定方面，并带来一定的专业知识和理解，从而赢得社区和项目负责人的尊重。核心团队成员并非一个正式职位，它只是有影响力的社区成员在项目负责人向他们寻求指导和帮助时会自然处于的位置。
 
-Core team members have no authority over the overall direction of the project. However, they do have the ear of the project lead. It is a core team member's job to ensure that the lead is aware of the community's needs and collective objectives, and to help develop or elicit appropriate contributions to the project. Often, core team members are given informal control over their specific areas of responsibility, and are assigned rights to directly modify certain areas of the source code. That is, although core team members do not have explicit decision-making authority, they will often find that their actions are synonymous with the decisions made by the lead.
+核心团队成员对项目的总体方向没有决策权。不过，他们能够影响项目负责人。核心团队成员的职责是确保负责人了解社区的需求和集体目标，并帮助开发或引导对项目适当的贡献。通常，核心团队成员会被非正式地赋予其特定责任领域的控制权，并被授予直接修改源代码某些区域的权限。也就是说，尽管核心团队成员没有明确决策权，但他们往往会发现自己的行动与负责人做出的决策如出一辙。
 
-#### Active Core Team Members
+#### 活跃核心团队成员
 
-Active Core Team Members contribute to the project on a regular basis. An active core team member usually has one or more focus areas - in the most common cases, they will be responsible for the regular issue triaging, bug fixing, documentation improvements or feature development in a subproject repository.
+活跃核心团队成员会定期为项目做出贡献。一名活跃核心团队成员通常有一个或多个专注领域——最常见的情况下，他们会负责某个子项目仓库中常规的 issue 分类、缺陷修复、文档改进或功能开发。
 
-#### Core Team Emeriti
+#### 荣誉核心团队成员
 
-Some core team members who have made valuable contributions in the past may no longer be able to commit to the same level of participation today due to various reasons. That is perfectly normal, and any past contributions to the project are still highly appreciated. These core team members are honored for their contributions as Core Team Emeriti, and are welcome to resume active participation at any time.
+一些过去做出过宝贵贡献的核心成员，如今可能由于各种原因无法维持同等程度的参与。这完全正常，任何过去的贡献依然备受感激。这些核心成员作为荣誉核心成员（Core Team Emeriti）受到表彰，并随时欢迎恢复活跃参与。
 
-### Contributors
+### 贡献者
 
-Contributors are community members who either have no desire to become core team members, or have not yet been given the opportunity by the project lead. They make valuable contributions, such as those outlined in the list below, but generally do not have the authority to make direct changes to the project code. Contributors engage with the project through communication tools, such as the RFC discussions, GitHub issues and pull requests, Discord chatroom, and the forum.
+贡献者是指那些要么无意成为核心团队成员，要么尚未获得项目负责人机会的社区成员。他们做出有价值的贡献，例如下面列出的那些，但通常无权直接修改项目代码。贡献者通过沟通工具参与项目，例如 RFC 讨论、GitHub issue 与 pull request、Discord 聊天室以及论坛。
 
-Anyone can become a contributor. There is no expectation of commitment to the project, no specific skill requirements and no selection process. To become a contributor, a community member simply has to perform one or more actions that are beneficial to the project.
+任何人都可以成为贡献者。对项目没有参与义务的期望，没有特定的技能要求，也没有选拔流程。要成为贡献者，社区成员只需执行一个或多个对项目有益的操作。
 
-Some contributors will already be engaging with the project as users, but will also find themselves doing one or more of the following:
+一些贡献者已经以用户的身份参与项目，同时也会发现自己正在做以下一项或多项事情：
 
-- Supporting new users (current users often provide the most effective new user support)
-- Reporting bugs
-- Identifying requirements
-- Programming
-- Assisting with project infrastructure
-- Fixing bugs
-- Adding features
+- 支持新用户（现有用户通常能提供最有效的新用户支持）
+- 报告缺陷
+- 识别需求
+- 编程
+- 协助项目基础设施
+- 修复缺陷
+- 添加功能
 
-As contributors gain experience and familiarity with the project, they may find that the project lead starts relying on them more and more. When this begins to happen, they gradually adopt the role of core team member, as described above.
+随着贡献者积累经验和熟悉度，他们可能会发现项目负责人开始越来越依赖他们。当这种情况发生时，他们会逐渐承担核心团队成员的角色，如上所述。
 
-### Users
+### 用户
 
-Users are community members who have a need for the project. They are the most important members of the community: without them, the project would have no purpose. Anyone can be a user; there are no specific requirements.
+用户是指有项目需求的社区成员。他们是社区中最重要的成员：没有他们，项目将毫无意义。任何人都可以成为用户；没有特定要求。
 
-Users should be encouraged to participate in the life of the project and the community as much as possible. User contributions enable the project team to ensure that they are satisfying the needs of those users. Common user activities include (but are not limited to):
+应当鼓励用户尽可能多地参与项目和社区的生活。用户的贡献使项目团队能够确保满足这些用户的需求。常见的用户活动包括（但不限于）：
 
-- Evangelizing about the project.
-- Informing developers of project strengths and weaknesses from a new user's perspective.
-- Providing moral support (a 'thank you' goes a long way).
-- Providing financial support through GitHub Sponsors.
+- 宣传推广项目。
+- 从新用户的角度向开发者反馈项目的优势与不足。
+- 提供精神支持（一句"谢谢"意义非凡）。
+- 通过 GitHub Sponsors 提供财务支持。
 
-Users who continue to engage with the project and its community will often find themselves becoming more and more involved. Such users may then go on to become contributors, as described above.
+持续参与项目和社区的用户，往往会发现自己越来越投入其中。这样的用户随后可能会如上所述成为贡献者。
 
-## Support
+## 支持
 
-All participants in the community are encouraged to provide support for new users within the project management infrastructure. This support is provided as a way of growing the community. Those seeking support should recognize that all support activity within the project is voluntary and is therefore provided as and when time allows. A user requiring guaranteed response times or results should therefore seek to purchase a support contract. However, for those willing to engage with the project on its terms, and willing to help support other users, the community support channels are ideal.
+我们鼓励社区的所有参与者在项目管理的框架内为新用户提供支持。提供这种支持是为了壮大社区。寻求帮助的人应当认识到，项目内的所有支持活动都是自愿的，因此是在时间允许的情况下提供的。因此，需要保证响应时间或结果的使用者应当考虑购买支持合同。不过，对于那些愿意按项目的规则参与、并愿意帮助其他用户的社区成员来说，社区支持渠道是理想的选择。
 
-### Monetary Donations
+### 资金捐赠
 
-For an open development project, money is less important than active contribution. However, some people or organizations are cash-rich and time-poor and would prefer to make their contribution in the form of cash. If you want to make a significant donation, you may be able to sponsor us to implement a new feature or fix some bugs. The project website provides clear guidance on how to go about donating.
+对于一个开放开发的项目而言，资金不如积极的贡献重要。然而，有些个人或组织资金充裕但时间紧张，更愿意以现金形式做出贡献。如果你想进行重大捐赠，或许可以赞助我们实现某个新功能或修复一些缺陷。项目网站提供了关于如何进行捐赠的明确指引。
 
-If you run a business using the project as a revenue-generating product, it makes business sense to sponsor its development. It ensures the project that your product relies on stays healthy and actively maintained. It can also improve exposure in our community and make it easier to attract new developers.
+如果你运营一个将本项目作为创收产品的业务，赞助其开发在商业上是合理的。它能确保你产品所依赖的项目保持健康并处于积极维护之中。它还能提升我们在社区中的曝光度，并更容易吸引新的开发者。
 
-## Branding and Ownership
+## 品牌与所有权
 
-AdonisJS (spelled with "JS" at the end) is a registered trademark of Harminder Virk.
+AdonisJS（末尾拼写为"JS"）是 Harminder Virk 的注册商标。
 
-Only the projects under the `@adonisjs` npm scope and the AdonisJS GitHub organization are managed and officially supported by the core team.
+只有 `@adonisjs` npm scope 下以及 AdonisJS GitHub 组织下的项目，才由核心团队管理并提供官方支持。
 
-Also, you must not use the AdonisJS name or logos in a way that could mistakenly imply any official connection with or endorsement of AdonisJS. Any use of the AdonisJS name or logos in a manner that could cause customer confusion is not permitted.
+此外，你不得以可能造成与 AdonisJS 存在任何官方关联或背书误解的方式使用 AdonisJS 名称或标志。任何可能引起客户混淆的 AdonisJS 名称或标志的使用都是不被允许的。
 
-This includes naming a product or service in a way that emphasizes the AdonisJS brand, like "AdonisJS UIKit" or "AdonisJS Studio", as well as in domain names like "adonisjs-studio.com".
+这包括以强调 AdonisJS 品牌的方式为产品或服务命名，例如 "AdonisJS UIKit" 或 "AdonisJS Studio"，以及使用类似 "adonisjs-studio.com" 的域名。
 
-Instead, you must use your own brand name in a way that clearly distinguishes it from AdonisJS.
+相反，你必须使用自己的品牌名称，并以能够明显区别于 AdonisJS 的方式使用。
 
-Additionally, you may not use our trademarks for t-shirts, stickers, or other merchandise without explicit written consent.
+此外，未经明确书面同意，你不得将我们的商标用于 T 恤、贴纸或其他周边商品。
 
-## Projects under AdonisJS umbrella
+## AdonisJS 旗下的项目
 
-Projects under the AdonisJS umbrella are the intellectual property of the Project Author. Once a project created by a project lead becomes part of the "AdonisJS GitHub organization," or if it is published under the `@adonisjs` npm scope, the project leads cannot delete or abandon the project.
+AdonisJS 旗下的项目是项目作者的知识产权。一旦由项目负责人创建的项目成为"AdonisJS GitHub 组织"的一部分，或者发布在 `@adonisjs` npm scope 下，项目负责人便不能删除或放弃该项目。
 
 ---
 
-:::note
-This governance document is based upon the [Benevolent Dictator Governance Model](http://oss-watch.ac.uk/resources/benevolentdictatorgovernancemodel) by Ross Gardler and Gabriel Hanganu, licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/). This document itself is also licensed under the same license.
-:::
+::::note
+本治理文档基于 Ross Gardler 和 Gabriel Hanganu 撰写的[仁慈独裁者治理模型（Benevolent Dictator Governance Model）](http://oss-watch.ac.uk/resources/benevolentdictatorgovernancemodel)，采用[知识共享署名-相同方式共享 4.0 国际许可协议（Creative Commons Attribution-ShareAlike 4.0 International License）](https://creativecommons.org/licenses/by-sa/4.0/)授权。本文档本身也同样采用该许可协议授权。
+::::

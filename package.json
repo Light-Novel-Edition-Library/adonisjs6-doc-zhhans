@@ -5,12 +5,13 @@
   "type": "module",
   "license": "UNLICENSED",
   "scripts": {
-    "export": "vite build && npm run download:sponsors && node --import=ts-node-maintained/register/esm bin/build.ts",
+    "export": "vite build && npm run download:sponsors && node --import=ts-node-maintained/register/esm bin/build.ts && pagefind --site dist --output-path public/pagefind && node bin/fix_pagefind_urls.cjs",
     "build": "npm run export",
     "postexport": "copyfiles -u 1 public/* public/**/* dist",
     "download:sponsors": "node --import=ts-node-maintained/register/esm bin/download_sponsors.ts",
     "serve": "node --import=ts-node-maintained/register/esm bin/serve.ts",
     "dev": "vite build && npm run serve",
+    "search:index": "node --import=ts-node-maintained/register/esm bin/build.ts && pagefind --site dist --output-path public/pagefind && node bin/fix_pagefind_urls.cjs",
     "test": "node ace test"
   },
   "imports": {
@@ -28,8 +29,7 @@
     "@dimerapp/docs-theme": "^6.1.2",
     "@dimerapp/edge": "^5.0.0",
     "@dimerapp/markdown": "^8.0.1",
-    "@docsearch/css": "^3.6.1",
-    "@docsearch/js": "^3.6.1",
+    "@pagefind/default-ui": "^1.5.2",
     "@swc/core": "^1.7.10",
     "@types/node": "^22.2.0",
     "alpinejs": "^3.14.1",
@@ -38,6 +38,7 @@
     "copyfiles": "^2.4.1",
     "eslint": "^8.57.0",
     "medium-zoom": "^1.1.0",
+    "pagefind": "^1.5.2",
     "pino-pretty": "^11.2.2",
     "prettier": "^3.3.3",
     "reflect-metadata": "^0.2.2",

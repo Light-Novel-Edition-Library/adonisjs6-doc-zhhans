@@ -1,7 +1,6 @@
 <figure x-data="zoom">
-  @if(node.properties.src.startsWith('http://') || node.properties.src.startsWith('https://'))
-    <img src="{{ node.properties.src }}" />
+  @if(!node.properties.src)
   @else
-    <img src="{{ vite.assetPath(app.relativePath(node.properties.src)) }}" />
+    <img src="{{ assetUrl(node.properties.src) }}" />
   @end
 </figure>

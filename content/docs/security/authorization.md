@@ -1,36 +1,36 @@
 ---
-summary: Learn how to write authorization checks in your AdonisJS application using the `@adonisjs/bouncer` package.
+summary: 了解如何使用 `@adonisjs/bouncer` 包在 AdonisJS 应用中编写授权检查。
 ---
 
-# Authorization
+# 授权
 
-You can write authorization checks in your AdonisJS application using the `@adonisjs/bouncer` package. Bouncer provides a JavaScript first API for writing authorization checks as **abilities** and **policies**.
+你可以使用 `@adonisjs/bouncer` 包在 AdonisJS 应用中编写授权检查。Bouncer 提供了一个以 JavaScript 为先的 API，用于将授权检查编写为 **abilities（能力）** 和 **policies（策略）**。
 
-The goal of abilities and policies is to abstract the logic of authorizing an action to a single place and reuse it across the rest of the codebase.
+abilities 和 policies 的目标是将授权某个动作的逻辑抽象到单一位置，并在代码库其余部分复用。
 
-- [Abilities](#defining-abilities) are defined as functions and can be a great fit if your application has fewer and simpler authorization checks.
+- [Abilities](#defining-abilities) 定义为函数，如果你的应用的授权检查较少且较简单，它们会非常合适。
 
-- [Policies](#defining-policies) are defined as classes, and you must create one policy for every resource in your application. Policies can also benefit from [automatic dependency injection](#dependency-injection).
+- [Policies](#defining-policies) 定义为类，你必须为应用中的每个资源创建一个策略。Policies 还可以受益于[自动依赖注入](#dependency-injection)。
 
-:::note
+::::note
 
-Bouncer is not an implementation of RBAC or ACL. Instead, it provides a low-level API with fine-grained control to authorize actions in your AdonisJS applications.
+Bouncer 不是 RBAC 或 ACL 的实现。相反，它提供了一个细粒度控制的底层 API，用于在 AdonisJS 应用中授权动作。
 
-:::
+::::
 
-## Installation
+## 安装
 
-Install and configure the package using the following command:
+使用以下命令安装并配置该包：
 
 ```sh
 node ace add @adonisjs/bouncer
 ```
 
-:::disclosure{title="See steps performed by the add command"}
+::::disclosure{title="See steps performed by the add command"}
 
-1. Installs the `@adonisjs/bouncer` package using the detected package manager.
+1. 使用检测到的包管理器安装 `@adonisjs/bouncer` 包。
 
-2. Registers the following service provider and command inside the `adonisrc.ts` file.
+2. 在 `adonisrc.ts` 文件中注册以下服务提供者（service provider）和命令。
 
     ```ts
     {
@@ -45,13 +45,13 @@ node ace add @adonisjs/bouncer
     }
     ```
 
-3. Creates the `app/abilities/main.ts` file to define and export abilities.
+3. 创建 `app/abilities/main.ts` 文件，用于定义并导出 abilities。
 
-4. Creates the `app/policies/main.ts` file to export all policies as a collection.
+4. 创建 `app/policies/main.ts` 文件，用于将所有的策略作为一个集合导出。
 
-5. Creates `initialize_bouncer_middleware` inside the `middleware` directory.
+5. 在 `middleware` 目录中创建 `initialize_bouncer_middleware`。
 
-6. Register the following middleware inside the `start/kernel.ts` file.
+6. 在 `start/kernel.ts` 文件中注册以下中间件。
 
     ```ts
     router.use([
@@ -59,22 +59,23 @@ node ace add @adonisjs/bouncer
     ])
     ```
 
-:::
+::::
 
-:::tip
-**Are you more of a visual learner?** - Checkout the [AdonisJS Bouncer ](https://adocasts.com/series/adonisjs-bouncer) free screencasts series from our friends at Adocasts.
-:::
+::::tip
+**你更喜欢看视频学习？** - 欢迎观看我们来自 Adocasts 的朋友制作的免费 screencast 系列 [AdonisJS Bouncer ](https://adocasts.com/series/adonisjs-bouncer)。
+::::
 
-##  The Initialize bouncer middleware
-During setup, we create and register the `#middleware/initialize_bouncer_middleware` middleware within your application. The initialize middleware is responsible for creating an instance of the [Bouncer](https://github.com/adonisjs/bouncer/blob/main/src/bouncer.ts) class for the currently authenticated user and shares it via the `ctx.bouncer` property with the rest of the request.
+##  Initialize bouncer 中间件
 
-Also, we share the same Bouncer instance with Edge templates using the `ctx.view.share` method. Feel free to remove the following lines of code from the middleware if you are not using Edge inside your application.
+在配置过程中，我们会创建并在应用中注册 `#middleware/initialize_bouncer_middleware` 中间件。该初始化中间件负责为当前已身份认证的用户创建一个 [Bouncer](https://github.com/adonisjs/bouncer/blob/main/src/bouncer.ts) 类的实例，并通过 `ctx.bouncer` 属性将其与请求的其余部分共享。
 
-:::note
+此外，我们使用 `ctx.view.share` 方法将同一个 Bouncer 实例共享给 Edge 模板。如果你的应用中没有使用 Edge，可以随意从中间件中移除以下代码行。
 
-You own your application's source code, including the files created during the initial setup. So, do not hesitate to change them and make them work with your application environment.
+::::note
 
-:::
+你拥有应用的源代码，包括初始设置期间创建的文件。因此，不要犹豫去修改它们，使其适配你的应用环境。
+
+::::
 
 ```ts
 async handle(ctx: HttpContext, next: NextFn) {
@@ -97,17 +98,17 @@ async handle(ctx: HttpContext, next: NextFn) {
 }
 ```
 
-## Defining abilities
+## 定义 abilities
 
-Abilities are JavaScript functions usually written inside the `./app/abilities/main.ts` file. You may export multiple abilities from this file.
+Abilities 是通常写在 `./app/abilities/main.ts` 文件中的 JavaScript 函数。你可以从该文件导出多个 abilities。
 
-In the following example, we define an ability called `editPost` using the `Bouncer.ability` method. The implementation callback must return `true` to authorize the user and return `false` to deny access.
+在下面的示例中，我们使用 `Bouncer.ability` 方法定义了一个名为 `editPost` 的 ability。实现回调函数必须返回 `true` 以授权用户，返回 `false` 以拒绝访问。
 
-:::note
+::::note
 
-An ability should always accept the `User` as the first parameter, followed by additional parameters needed for the authorization check.
+Ability 应当始终以 `User` 作为第一个参数，后面跟随授权检查所需的其他参数。
 
-:::
+::::
 
 ```ts
 // title: app/abilities/main.ts
@@ -120,10 +121,11 @@ export const editPost = Bouncer.ability((user: User, post: Post) => {
 })
 ```
 
-### Performing authorization
-Once you have defined an ability, you may perform an authorization check using the `ctx.bouncer.allows` method. 
+### 执行授权
 
-Bouncer will automatically pass the currently logged-in user to the ability callback as the first parameter, and you must supply the rest of the parameters manually. 
+一旦定义了 ability，你就可以使用 `ctx.bouncer.allows` 方法执行授权检查。
+
+Bouncer 会自动将当前登录的用户作为第一个参数传递给 ability 回调函数，而你必须手动提供其余参数。
 
 ```ts
 import Post from '#models/post'
@@ -153,7 +155,7 @@ router.put('posts/:id', async ({ bouncer, params, response }) => {
 })
 ```
 
-The opposite of `bouncer.allows` method is the `bouncer.denies` method. You may prefer this method instead of writing an `if not` statement.
+`bouncer.allows` 方法的对立面是 `bouncer.denies` 方法。相比编写 `if not` 语句，你可能更喜欢使用这个方法。
 
 ```ts
 if (await bouncer.denies(editPost, post)) {
@@ -161,12 +163,13 @@ if (await bouncer.denies(editPost, post)) {
 }
 ```
 
-### Allowing guest users
-By default, Bouncer denies authorization checks for non-logged-in users without invoking the ability callback. 
+### 允许访客用户
 
-However, you may want to define certain abilities that can work with a guest user. For example, allow guests to view published posts but allow the creator of the post to view drafts as well.
+默认情况下，Bouncer 会拒绝未登录用户的授权检查，且不会调用 ability 回调函数。
 
-You may define an ability that allows guest users using the `allowGuest` option. In this case, the options will be defined as the first parameter, and callback will be the second parameter.
+但是，你可能希望定义某些可以与访客用户一起工作的 abilities。例如，允许访客查看已发布的文章，但允许文章的创建者查看草稿。
+
+你可以使用 `allowGuest` 选项定义一个允许访客用户的 ability。在这种情况下，选项将作为第一个参数定义，回调函数作为第二个参数。
 
 ```ts
 export const viewPost = Bouncer.ability(
@@ -197,8 +200,9 @@ export const viewPost = Bouncer.ability(
 )
 ```
 
-### Authorizing users other than the logged-in user
-If you want to authorize a user other than the logged-in user, you may use the `Bouncer` constructor to create a new bouncer instance for a given user.
+### 授权除登录用户以外的用户
+
+如果你想授权除登录用户以外的用户，可以使用 `Bouncer` 构造函数为给定用户创建一个新的 bouncer 实例。
 
 ```ts
 import User from '#models/user'
@@ -213,18 +217,19 @@ if (await bouncer.allows(editPost, post)) {
 }
 ```
 
-## Defining policies
-Policies offer an abstraction layer to organize the authorization checks as classes. It is recommended to create one policy per resource. For example, if your application has a Post model, you must create a `PostPolicy` class to authorize actions such as creating or updating posts.
+## 定义 policies
 
-The policies are stored inside the `./app/policies` directory, and each file represents a single policy. You may create a new policy by running the following command.
+Policies 提供了一个抽象层，用于将授权检查组织为类。建议为每个资源创建一个策略。例如，如果你的应用有一个 Post 模型，你必须创建一个 `PostPolicy` 类来授权诸如创建或更新文章等动作。
 
-See also: [Make policy command](../references/commands.md#makepolicy)
+Policies 存储在 `./app/policies` 目录中，每个文件代表一个策略。你可以通过运行以下命令创建一个新的策略。
+
+另请参阅：[Make policy 命令](../references/commands.md#makepolicy)
 
 ```sh
 node ace make:policy post
 ```
 
-The policy class extends the [BasePolicy](https://github.com/adonisjs/bouncer/blob/main/src/base_policy.ts) class, and you may implement methods for the authorization checks you want to perform. In the following example, we define authorization checks to `create`, `edit`, and `delete` a post.
+策略类继承自 [BasePolicy](https://github.com/adonisjs/bouncer/blob/main/src/base_policy.ts) 类，你可以为实现想要执行的授权检查编写方法。在下面的示例中，我们定义了对文章的 `create`、`edit` 和 `delete` 授权检查。
 
 ```ts
 // title: app/policies/post_policy.ts
@@ -257,14 +262,15 @@ export default class PostPolicy extends BasePolicy {
 }
 ```
 
-### Performing authorization
-Once you have created a policy, you may use the `bouncer.with` method to specify the policy you want to use for authorization and then chain the `bouncer.allows` or `bouncer.denies` methods to perform the authorization check.
+### 执行授权
 
-:::note
+一旦创建了策略，你可以使用 `bouncer.with` 方法指定要用于授权的策略，然后链式调用 `bouncer.allows` 或 `bouncer.denies` 方法来执行授权检查。
 
-The `allows` and `denies` methods chained after the `bouncer.with` methods are type-safe and will show a list of completions based on the methods you have defined on the policy class.
+::::note
 
-:::
+链式调用在 `bouncer.with` 方法之后的 `allows` 和 `denies` 方法是类型安全的，并会根据你在策略类上定义的方法显示补全列表。
+
+::::
 
 ```ts
 import Post from '#models/post'
@@ -308,8 +314,9 @@ export default class PostsController {
 }
 ```
 
-### Allowing guest users
-[Similar to abilities](#allowing-guest-users), policies can also define authorization checks for guest users using the `@allowGuest` decorator. For example:
+### 允许访客用户
+
+[与 abilities 类似](#allowing-guest-users)，policies 也可以使用 `@allowGuest` 装饰器为访客用户定义授权检查。例如：
 
 ```ts
 import User from '#models/user'
@@ -343,20 +350,21 @@ export default class PostPolicy extends BasePolicy {
 }
 ```
 
-### Policy hooks
-You may define the `before` and the `after` template methods on a policy class to run actions around an authorization check. A common use case is always allowing or denying access to a certain user.
+### 策略钩子
 
-:::note
+你可以在策略类上定义 `before` 和 `after` 模板方法，以在授权检查前后运行动作。一个常见的用例是始终允许或拒绝某个特定用户的访问。
 
-The `before` and the `after` methods are always invoked, regardless of a logged-in user. So make sure to handle the case where the value of `user` will be `null`.
+::::note
 
-:::
+`before` 和 `after` 方法总是会被调用，不管是否有登录用户。因此请确保处理 `user` 的值为 `null` 的情况。
 
-The response from the `before` is interpreted as follows.
+::::
 
-- The `true` value will be considered successful authorization, and the action method will not be called.
-- The `false` value will be considered access denied, and the action method will not be called.
-- With an `undefined` return value, the bouncer will execute the action method to perform the authorization check.
+`before` 的响应解释如下。
+
+- `true` 值将被视为授权成功，动作方法不会被调用。
+- `false` 值将被视为拒绝访问，动作方法不会被调用。
+- 返回 `undefined` 时，bouncer 将执行动作方法来进行授权检查。
 
 ```ts
 export default class PostPolicy extends BasePolicy {
@@ -371,11 +379,11 @@ export default class PostPolicy extends BasePolicy {
 }
 ```
 
-The `after` method receives the raw response from the action method and can override the previous response by returning a new value. The response from the `after` is interpreted as follows.
+`after` 方法接收来自动作方法的原始响应，并可以通过返回新值来覆盖之前响应。`after` 的响应解释如下。
 
-- The `true` value will be considered successful authorization, and the old response will be discarded.
-- The `false` value will be considered access denied, and the old response will be discarded.
-- With an `undefined` return value, the bouncer will continue to use the old response.
+- `true` 值将被视为授权成功，旧响应将被丢弃。
+- `false` 值将被视为拒绝访问，旧响应将被丢弃。
+- 返回 `undefined` 时，bouncer 将继续使用旧响应。
 
 ```ts
 import { AuthorizerResponse } from '@adonisjs/bouncer/types'
@@ -394,8 +402,9 @@ export default class PostPolicy extends BasePolicy {
 }
 ```
 
-### Dependency injection
-The policy classes are created using the [IoC container](../concepts/dependency_injection.md); therefore, you can type-hint and inject dependencies inside the policy constructor using the `@inject` decorator.
+### 依赖注入
+
+策略类是使用 [IoC 容器](../concepts/dependency_injection.md)创建的；因此，你可以使用 `@inject` 装饰器在策略构造函数中类型提示并注入依赖。
 
 ```ts
 import { inject } from '@adonisjs/core'
@@ -415,7 +424,7 @@ export class PostPolicy extends BasePolicy {
 }
 ```
 
-If a Policy class is created during an HTTP request, you may also inject an instance of [HttpContext](../concepts/http_context.md) inside it.
+如果在 HTTP 请求期间创建了一个策略类，你也可以在其中注入 [HttpContext](../concepts/http_context.md) 的实例。
 
 ```ts
 // highlight-start
@@ -433,8 +442,9 @@ export class PostPolicy extends BasePolicy {
 }
 ```
 
-## Throwing AuthorizationException
-Alongside the `allows` and the `denies` methods, you may use the `bouncer.authorize` method to perform the authorization check. This method will throw the [AuthorizationException](../references/exceptions.md#e_authorization_failure) when the check fails.
+## 抛出 AuthorizationException
+
+除了 `allows` 和 `denies` 方法外，你还可以使用 `bouncer.authorize` 方法来执行授权检查。当检查失败时，该方法会抛出 [AuthorizationException](../references/exceptions.md#e_authorization_failure)。
 
 ```ts
 router.put('posts/:id', async ({ bouncer, params }) => {
@@ -450,15 +460,15 @@ router.put('posts/:id', async ({ bouncer, params }) => {
 })
 ```
 
-AdonisJS will convert the `AuthorizationException` to a `403 - Forbidden` HTTP response using the following content negotiation rules.
+AdonisJS 会使用以下内容协商规则将 `AuthorizationException` 转换为 `403 - Forbidden` HTTP 响应。
 
-- HTTP requests with the `Accept=application/json` header will receive an array of error messages. Each array element will be an object with the `message` property.
+- 带有 `Accept=application/json` 头的 HTTP 请求将收到一个错误消息数组。每个数组元素都是一个带有 `message` 属性的对象。
 
-- HTTP requests with `Accept=application/vnd.api+json` header will receive an array of error messages formatted as per the [JSON API](https://jsonapi.org/format/#errors) spec.
+- 带有 `Accept=application/vnd.api+json` 头的 HTTP 请求将收到按照 [JSON API](https://jsonapi.org/format/#errors) 规范格式化的错误消息数组。
 
-- All other requests will receive a plain text response message. However, you may use [status pages](../basics/exception_handling.md#status-pages) to show a custom error page for authorization errors.
+- 所有其他请求将收到一个纯文本响应消息。不过，你可以使用[状态页面](../basics/exception_handling.md#status-pages)为授权错误显示自定义错误页面。
 
-You may also self-handle `AuthorizationException` errors within the [global exception handler](../basics/exception_handling.md).
+你也可以在[全局异常处理程序](../basics/exception_handling.md)中自行处理 `AuthorizationException` 错误。
 
 ```ts
 import app from '@adonisjs/core/services/app'
@@ -484,10 +494,11 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 }
 ```
 
-## Customizing Authorization response
-Instead of returning a boolean value from abilities and policies, you may construct an error response using the [AuthorizationResponse](https://github.com/adonisjs/bouncer/blob/main/src/response.ts) class. 
+## 自定义授权响应
 
-The `AuthorizationResponse` class gives you fine grained control to define a custom HTTP status code and the error message.
+除了从 abilities 和 policies 返回布尔值之外，你还可以使用 [AuthorizationResponse](https://github.com/adonisjs/bouncer/blob/main/src/response.ts) 类构造一个错误响应。
+
+`AuthorizationResponse` 类让你可以细粒度地控制定义自定义 HTTP 状态码和错误消息。
 
 ```ts
 import User from '#models/user'
@@ -505,7 +516,7 @@ export const editPost = Bouncer.ability((user: User, post: Post) => {
 })
 ```
 
-If you are using the [@adonisjs/i18n](../digging_deeper/i18n.md) package, you may return a localized response using the `.t` method. The translation message will be used over the default message during an HTTP request based on the user's language.
+如果你正在使用 [@adonisjs/i18n](../digging_deeper/i18n.md) 包，你可以使用 `.t` 方法返回本地化响应。在基于用户语言的 HTTP 请求期间，翻译消息将优先于默认消息使用。
 
 ```ts
 export const editPost = Bouncer.ability((user: User, post: Post) => {
@@ -521,11 +532,11 @@ export const editPost = Bouncer.ability((user: User, post: Post) => {
 })
 ```
 
-### Using a custom response builder
+### 使用自定义响应构建器
 
-The flexibility to define custom error messages for individual authorization checks is great. However, if you always want to return the same response, it might be cumbersome to repeat the same code every time.
+为单个授权检查定义自定义错误消息的灵活性很好。但是，如果你总是想返回相同的响应，每次重复相同的代码可能会很麻烦。
 
-Therefore, you can override the default response builder for Bouncer as follows.
+因此，你可以像下面这样覆盖 Bouncer 的默认响应构建器。
 
 ```ts
 import { Bouncer, AuthorizationResponse } from '@adonisjs/bouncer'
@@ -545,16 +556,17 @@ Bouncer.responseBuilder = (response: boolean | AuthorizationResponse) => {
 }
 ```
 
-## Pre-registering abilities and policies
-So far, in this guide, we explicitly import an ability or a policy whenever we want to use it. However, once you pre-register them, you can reference an ability or a policy by its name as a string.
+## 预注册 abilities 和 policies
 
-Pre-registering abilities and policies might be less useful within your TypeScript codebase than just cleaning up the imports. However, they offer far better DX within Edge templates.
+到目前为止，在本指南中，我们每次想要使用 ability 或 policy 时都显式地导入它。但是，一旦你预注册它们，就可以通过字符串形式的名称来引用 ability 或 policy。
 
-Look at the following code examples of Edge templates with and without pre-registering a policy.
+在你的 TypeScript 代码库中，预注册 abilities 和 policies 可能不如仅仅清理导入那么有用。不过，它们在 Edge 模板中提供了更好的开发体验（DX）。
 
-:::caption{for="error"}
-**Without pre-registering. No, not super clean**
-:::
+看看下面有无预注册策略的 Edge 模板代码示例。
+
+::::caption{for="error"}
+**未预注册。不，并不是很干净**
+::::
 
 ```edge
 {{-- First import the ability --}}
@@ -565,9 +577,9 @@ Look at the following code examples of Edge templates with and without pre-regis
 @end
 ```
 
-:::caption{for="success"}
-**With pre-registering**
-:::
+::::caption{for="success"}
+**已预注册**
+::::
 
 ```edge
 {{-- Reference ability name as a string --}}
@@ -576,7 +588,7 @@ Look at the following code examples of Edge templates with and without pre-regis
 @end
 ```
 
-If you open the `initialize_bouncer_middleware.ts` file, you will find us already importing and pre-registering abilities and policies when creating the Bouncer instance.
+如果你打开 `initialize_bouncer_middleware.ts` 文件，你会发现我们在创建 Bouncer 实例时已经导入并预注册了 abilities 和 policies。
 
 ```ts
 // highlight-start
@@ -599,11 +611,11 @@ export default class InitializeBouncerMiddleware {
 }
 ```
 
-### Points to note
+### 注意事项
 
-- If you decide to define abilities in other parts of your codebase, then make sure to import and pre-register them inside the middleware.
+- 如果你决定在代码库的其他位置定义 abilities，请确保导入并在中间件中预注册它们。
 
-- In the case of policies, every time you run the `make:policy` command, make sure to accept the prompt to register the policy inside the policies collection. The policies collection is defined inside the `./app/policies/main.ts` file.
+- 对于 policies，每次运行 `make:policy` 命令时，请确保接受在 policies 集合中注册该策略的提示。policies 集合定义在 `./app/policies/main.ts` 文件中。
 
   ```ts
   // title: app/policies/main.ts
@@ -613,8 +625,9 @@ export default class InitializeBouncerMiddleware {
   }
   ```
 
-### Referencing pre-registered abilities and policies
-In the following example, we get rid of the imports and reference abilities and policies by their name. Do note **the string-based API is also type-safe**, but your code editor's "Go to Definition" feature may not work.
+### 引用预注册的 abilities 和 policies
+
+在下面的示例中，我们去掉了导入，改为通过名称引用 abilities 和 policies。请注意**基于字符串的 API 也是类型安全的**，但你的代码编辑器的"跳转到定义"功能可能无法工作。
 
 ```ts
 // title: Ability usage example
@@ -658,10 +671,11 @@ export default class PostsController {
 }
 ```
 
-## Authorization checks inside Edge templates
-Before you can perform authorization checks inside Edge templates, make sure to [pre-register abilities and policies](#pre-registering-abilities-and-policies). Once done, you may use the `@can` and `@cannot` tags to perform the authorization checks.
+## Edge 模板中的授权检查
 
-These tags accept the `ability` name or the `policy.method` name as the first parameter, followed by the rest of the parameters accepted by the ability or a policy.
+在 Edge 模板中执行授权检查之前，请确保[预注册 abilities 和 policies](#pre-registering-abilities-and-policies)。完成后，你可以使用 `@can` 和 `@cannot` 标签来执行授权检查。
+
+这些标签接受 `ability` 名称或 `policy.method` 名称作为第一个参数，后面跟随 ability 或 policy 接受的其余参数。
 
 ```edge
 // title: Usage with ability
@@ -685,5 +699,6 @@ These tags accept the `ability` name or the `policy.method` name as the first pa
 @end
 ```
 
-## Events
-Please check the [events reference guide](../references/events.md#authorizationfinished) to view the list of events dispatched by the `@adonisjs/bouncer` package.
+## 事件
+
+请查看[事件参考指南](../references/events.md#authorizationfinished)以查看 `@adonisjs/bouncer` 包分发的事件列表。

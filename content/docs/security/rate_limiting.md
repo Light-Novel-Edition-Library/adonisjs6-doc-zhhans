@@ -1,26 +1,26 @@
 ---
-summary: Protect your web application or API server from abuse by implementing rate limits using the @adonisjs/limiter package.
+summary: 通过使用 @adonisjs/limiter 包实现速率限制，保护你的 Web 应用或 API 服务器免受滥用。
 ---
 
-# Rate limiting
+# 速率限制
 
-AdonisJS provides a first-party package for implementing rate limits in your web application or the API server. The rate limiter provides `redis`, `mysql`, `postgresql`, `sqlite` and `memory` as the storage options, with the ability to [create custom storage providers](#creating-a-custom-storage-provider).
+AdonisJS 提供了一个官方包，用于在 Web 应用或 API 服务器中实现速率限制。该速率限制器提供 `redis`、`mysql`、`postgresql`、`sqlite` 和 `memory` 作为存储选项，并具备[创建自定义存储提供者](#creating-a-custom-storage-provider)的能力。
 
-The `@adonisjs/limiter` package is built on top of the [node-rate-limiter-flexible](https://github.com/animir/node-rate-limiter-flexible) package, which provides one of the fastest rate-limiting API and uses atomic increments to avoid race conditions.
+`@adonisjs/limiter` 包构建在 [node-rate-limiter-flexible](https://github.com/animir/node-rate-limiter-flexible) 包之上，它提供了最快的速率限制 API 之一，并使用原子递增来避免竞态条件。
 
-## Installation
+## 安装
 
-Install and configure the package using the following command :
+使用以下命令安装并配置该包：
 
 ```sh
 node ace add @adonisjs/limiter
 ```
 
-:::disclosure{title="See steps performed by the add command"}
+::::disclosure{title="See steps performed by the add command"}
 
-1. Installs the `@adonisjs/limiter` package using the detected package manager.
+1. 使用检测到的包管理器安装 `@adonisjs/limiter` 包。
 
-2. Registers the following service provider inside the `adonisrc.ts` file.
+2. 在 `adonisrc.ts` 文件中注册以下服务提供者。
     ```ts
     {
       providers: [
@@ -30,23 +30,24 @@ node ace add @adonisjs/limiter
     }
     ```
 
-3. Create the `config/limiter.ts` file.
+3. 创建 `config/limiter.ts` 文件。
 
-4. Create the `start/limiter.ts` file. This file is used to define HTTP throttle middleware.
+4. 创建 `start/limiter.ts` 文件。该文件用于定义 HTTP 节流中间件。
 
-5. Define the following environment variable alongside its validation inside the `start/env.ts` file.
+5. 在 `start/env.ts` 文件中定义以下环境变量及其校验。
    ```ts
    LIMITER_STORE=redis
    ```
 
-6. Optionally, create the database migration for the `rate_limits` table if using the `database` store.
+6. 可选地，如果使用的是 `database` 存储，则为 `rate_limits` 表创建数据库迁移。
 
-:::
+::::
 
-## Configuration
-The configuration for the rate limiter is stored within the `config/limiter.ts` file.
+## 配置
 
-See also: [Rate limiter config stub](https://github.com/adonisjs/limiter/blob/2.x/stubs/config/limiter.stub)
+速率限制器的配置存储在 `config/limiter.ts` 文件中。
+
+另请参阅：[速率限制器配置桩（stub）](https://github.com/adonisjs/limiter/blob/2.x/stubs/config/limiter.stub)
 
 ```ts
 import env from '#start/env'
@@ -83,7 +84,7 @@ default
 
 <dd>
 
-The `default` store to use for applying rate limits. The store is defined within the same config file under the `stores` object.
+用于应用速率限制的 `default` 存储。该存储在同一配置文件的 `stores` 对象中定义。
 
 </dd>
 
@@ -95,7 +96,7 @@ stores
 
 <dd>
 
-A collection of stores you plan to use within your application. We recommend always configuring the `memory` store that could be used during testing.
+你计划在应用中使用的一组存储。我们建议始终配置 `memory` 存储，它可以在测试期间使用。
 
 </dd>
 
@@ -103,10 +104,11 @@ A collection of stores you plan to use within your application. We recommend alw
 
 ---
 
-### Environment variables
-The default limiter is defined using the `LIMITER_STORE` environment variable, and therefore, you can switch between different stores in different environments. For example, use the `memory` store during testing and the `redis` store for development and production.
+### 环境变量
 
-Also, the environment variable must be validated to allow one of the pre-configured stores. The validation is defined inside the `start/env.ts` file using the `Env.schema.enum` rule.
+默认的速率限制器使用 `LIMITER_STORE` 环境变量定义，因此你可以在不同环境之间切换不同的存储。例如，在测试期间使用 `memory` 存储，在开发和生产环境中使用 `redis` 存储。
+
+此外，必须对环境变量进行校验，以允许其中一个预配置的存储。校验使用 `Env.schema.enum` 规则定义在 `start/env.ts` 文件中。
 
 ```ts
 {
@@ -114,8 +116,9 @@ Also, the environment variable must be validated to allow one of the pre-configu
 }
 ```
 
-### Shared options
-Following is the list of options shared by all the bundled stores.
+### 共享选项
+
+以下是所有内置存储共享的选项列表。
 
 <dl>
 
@@ -128,7 +131,7 @@ keyPrefix
 
 <dd>
 
-Define the prefix for the keys stored inside the database store. The database store ignores the `keyPrefix` since different database tables can be used to isolate data.
+定义存储在数据库存储中的键的前缀。数据库存储会忽略 `keyPrefix`，因为可以使用不同的数据库表来隔离数据。
 
 </dd>
 
@@ -140,9 +143,9 @@ execEvenly
 
 <dd>
 
-The `execEvenly` option adds a delay when throttling the requests so that all requests are exhausted at the end of the provided duration.
+`execEvenly` 选项会在节流请求时添加一个延迟，以便所有请求在给定的时间段结束时被耗尽。
 
-For example, if you allow a user to make **10 requests/min**, all requests will have an artificial delay, so the tenth request finishes at the end of the 1 minute. Read the [smooth out traffic peaks](https://github.com/animir/node-rate-limiter-flexible/wiki/Smooth-out-traffic-peaks) article on `rate-limiter-flexible` repo to learn more about the `execEvenly` option.
+例如，如果你允许用户 **每分钟 10 个请求**，所有请求都会有人工延迟，因此第 10 个请求会在 1 分钟结束时完成。阅读 `rate-limiter-flexible` 仓库上的 [平滑流量峰值](https://github.com/animir/node-rate-limiter-flexible/wiki/Smooth-out-traffic-peaks) 文章以了解更多关于 `execEvenly` 选项的信息。
 
 </dd>
 
@@ -154,11 +157,11 @@ inMemoryBlockOnConsumed
 
 <dd>
 
-Define the number of requests after which the key should be blocked within memory. For example, you allow a user to make **10 requests/min**, and they have consumed all the requests within the first 10 seconds.
+定义在内存中阻塞该键之前应消耗的请求数。例如，你允许用户 **每分钟 10 个请求**，而他们在前 10 秒内就已经消耗了所有请求。
 
-However, they continue to make requests to the server, and therefore, the rate limiter has to check with the database before denying the request.
+然而，他们继续向服务器发出请求，因此速率限制器必须先查询数据库，然后才能拒绝该请求。
 
-To reduce the load on the database, you can define the number of requests, after which we should stop querying the database and block the key within the memory.
+为了减少数据库负载，你可以定义在消耗多少个请求之后，我们应该停止查询数据库并在内存中阻塞该键。
 
 ```ts
 {
@@ -183,7 +186,7 @@ inMemoryBlockDuration
 
 <dd>
 
-The duration for which to block the key within memory. This option will reduce the load on the database since the backend stores will first check within memory to see if a key is blocked.
+在内存中阻塞该键的持续时间。该选项会减少数据库负载，因为后端存储会先在内存中检查某个键是否被阻塞。
 
 ```ts
 {
@@ -198,10 +201,11 @@ The duration for which to block the key within memory. This option will reduce t
 ---
 
 
-### Redis store
-The `redis` store has a peer dependency on the `@adonisjs/redis` package; therefore, you must configure this package before using the redis store.
+### Redis 存储
 
-Following is the list of options the redis store accepts (alongside the shared options).
+`redis` 存储对 `@adonisjs/redis` 包有对等依赖（peer dependency）；因此，在使用 redis 存储之前，你必须配置该包。
+
+以下是 redis 存储接受的选项列表（连同共享选项）。
 
 ```ts
 {
@@ -222,7 +226,7 @@ connectionName
 
 <dd>
 
-The `connectionName` property refers to a connection defined within the `config/redis.ts` file. We recommend using a separate redis database for the limiter.
+`connectionName` 属性引用在 `config/redis.ts` 文件中定义的连接。我们建议使用一个单独的 redis 数据库用于速率限制器。
 
 </dd>
 
@@ -234,7 +238,7 @@ rejectIfRedisNotReady
 
 <dd>
 
-Reject the rate-limiting requests when the status of the Redis connection is not `ready.`
+当 Redis 连接的状态不是 `ready` 时，拒绝速率限制请求。
 
 </dd>
 
@@ -242,16 +246,17 @@ Reject the rate-limiting requests when the status of the Redis connection is not
 
 ---
 
-### Database store
-The `database` store has a peer dependency on the `@adonisjs/lucid` package, and therefore, you must configure this package before using the Database store.
+### 数据库存储
 
-Following is the list of options the database store accepts (alongside the shared options).
+`database` 存储对 `@adonisjs/lucid` 包有对等依赖（peer dependency），因此在使用数据库存储之前，你必须配置该包。
 
-:::note
+以下是数据库存储接受的选项列表（连同共享选项）。
 
-Only MySQL, PostgreSQL, and SQLite databases can be used with the database store.
+::::note
 
-:::
+只有 MySQL、PostgreSQL 和 SQLite 数据库可以与数据库存储一起使用。
+
+::::
 
 ```ts
 {
@@ -275,7 +280,7 @@ connectionName
 
 <dd>
 
-Reference to the database connection defined within the `config/database.ts` file. If not defined, we will use the default database connection.
+对 `config/database.ts` 文件中定义的数据库连接引用。如果未定义，我们将使用默认的数据库连接。
 
 </dd>
 
@@ -287,7 +292,7 @@ dbName
 
 <dd>
 
-The database to use for making SQL queries. We try to infer the value of `dbName` from the connection config defined within the `config/database.ts` file. However, if using a connection string, you must supply the database name via this property.
+用于执行 SQL 查询的数据库。我们尝试从 `config/database.ts` 文件中定义的连接配置推断 `dbName` 的值。但是，如果使用连接字符串，则必须通过此属性提供数据库名称。
 
 </dd>
 
@@ -299,7 +304,7 @@ tableName
 
 <dd>
 
-The database table to use to store rate limits.
+用于存储速率限制的数据库表。
 
 </dd>
 
@@ -311,7 +316,7 @@ schemaName
 
 <dd>
 
-The schema to use for making SQL queries (PostgreSQL only).
+用于执行 SQL 查询的 schema（仅限 PostgreSQL）。
 
 </dd>
 
@@ -323,19 +328,20 @@ clearExpiredByTimeout
 
 <dd>
 
-When enabled, the database store will clear expired keys every 5 minutes. Do note that only keys that have been expired for more than 1 hour will be cleared.
+启用后，数据库存储将每 5 分钟清除一次过期的键。请注意，只会清除过期超过 1 小时的键。
 
 </dd>
 
 </dl>
 
 
-## Throttling HTTP requests
-Once the limiter has been configured, you may create HTTP throttle middleware using the `limiter.define` method. The `limiter` service is a singleton instance of the [LimiterManager](https://github.com/adonisjs/limiter/blob/2.x/src/limiter_manager.ts) class created using the config defined within the `config/limiter.ts` file.
+## 限制 HTTP 请求
 
-If you open the `start/limiter.ts` file, you will find a pre-defined global throttle middleware you can apply on a route or a group of routes. Similarly, you can create as many throttle middleware as you need in your application.
+配置好速率限制器后，你可以使用 `limiter.define` 方法创建 HTTP 节流中间件。`limiter` 服务是一个使用 `config/limiter.ts` 文件中定义的配置创建的 [LimiterManager](https://github.com/adonisjs/limiter/blob/2.x/src/limiter_manager.ts) 类的单例实例。
 
-In the following example, the global throttle middleware allows users to make **10 requests/min** based on their IP address.
+如果你打开 `start/limiter.ts` 文件，你会发现一个预定义的全局节流中间件，可以应用在单个路由或一组路由上。类似地，你可以在应用中根据需要创建任意数量的节流中间件。
+
+在下面的示例中，全局节流中间件基于用户的 IP 地址允许用户 **每分钟 10 个请求**。
 
 ```ts
 // title: start/limiter.ts
@@ -346,7 +352,7 @@ export const throttle = limiter.define('global', () => {
 })
 ```
 
-You can apply the `throttle` middleware to a route as follows.
+你可以像下面这样将 `throttle` 中间件应用到路由上。
 
 ```ts
 // title: start/routes.ts
@@ -362,9 +368,9 @@ router
   // highlight-end
 ```
 
-### Dynamic rate limiting
+### 动态速率限制
 
-Let's create another middleware to protect an API endpoint. This time, we will apply dynamic rate limits based on the authentication status of a request.
+让我们创建另一个中间件来保护 API 端点。这一次，我们将根据请求的认证状态应用动态速率限制。
 
 ```ts
 // title: start/limiter.ts
@@ -399,8 +405,9 @@ router
   .use(apiThrottle)
 ```
 
-### Switching the backend store
-You can use a specific backend store with throttle middleware using the `store` method. For example:
+### 切换后端存储
+
+你可以使用 `store` 方法为节流中间件指定一个特定的后端存储。例如：
 
 ```ts
 limiter
@@ -411,9 +418,9 @@ limiter
   // highlight-end
 ```
 
+### 使用自定义键
 
-### Using a custom key
-By default, the requests are rate-limited by the user's IP Address. However, you can specify a custom key using the `usingKey` method.
+默认情况下，请求按用户的 IP 地址进行速率限制。但是，你可以使用 `usingKey` 方法指定一个自定义键。
 
 ```ts
 limiter
@@ -424,8 +431,9 @@ limiter
   // highlight-end
 ```
 
-### Blocking user
-You may block a user for a specified duration if they continue to make requests even after exhausting their quota using the `blockFor` method. The method accepts the duration in seconds or the time expression.
+### 封锁用户
+
+如果用户即使在耗尽配额后仍继续发出请求，你可以使用 `blockFor` 方法将他们封锁一段指定的时长。该方法接受以秒为单位的时间段或时间表达式。
 
 ```ts
 limiter
@@ -440,16 +448,17 @@ limiter
   // highlight-end
 ```
 
-## Handling ThrottleException
-The throttle middleware throws the [E_TOO_MANY_REQUESTS](../references/exceptions.md#e_too_many_requests) exception when the user has exhausted all the requests within the specified timeframe. The exception will be automatically converted to an HTTP response using the following content negotiation rules.
+## 处理 ThrottleException
 
-- HTTP requests with the `Accept=application/json` header will receive an array of error messages. Each array element will be an object with the message property.
+当用户在指定时间范围内耗尽所有请求时，节流中间件会抛出 [E_TOO_MANY_REQUESTS](../references/exceptions.md#e_too_many_requests) 异常。该异常将使用以下内容协商规则自动转换为 HTTP 响应。
 
-- HTTP requests with the `Accept=application/vnd.api+json` header will receive an array of error messages formatted per the JSON API spec.
+- 带有 `Accept=application/json` 头的 HTTP 请求将收到一个错误消息数组。每个数组元素都是一个带有 message 属性的对象。
 
-- All other requests will receive a plain text response message. However, you may use [status pages](../basics/exception_handling.md#status-pages) to show a custom error page for limiter errors.
+- 带有 `Accept=application/vnd.api+json` 头的 HTTP 请求将收到按照 JSON API 规范格式化的错误消息数组。
 
-You may also self-handle the error within the [global exception handler](../basics/exception_handling.md#handling-exceptions).
+- 所有其他请求将收到一个纯文本响应消息。但是，你可以使用[状态页面](../basics/exception_handling.md#status-pages)为速率限制器错误显示自定义错误页面。
+
+你也可以在[全局异常处理程序](../basics/exception_handling.md#handling-exceptions)中自行处理该错误。
 
 ```ts
 import { errors } from '@adonisjs/limiter'
@@ -478,8 +487,9 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 }
 ```
 
-### Customizing the error message
-Instead of handling the exception globally, you may customize the error message, status, and response headers using the `limitExceeded` hook.
+### 自定义错误消息
+
+除了全局处理异常之外，你还可以使用 `limitExceeded` 钩子自定义错误消息、状态码和响应头。
 
 ```ts
 import limiter from '@adonisjs/limiter/services/main'
@@ -498,8 +508,9 @@ export const throttle = limiter.define('global', () => {
 })
 ```
 
-### Using translations for the error message
-If you have configured the [@adonisjs/i18n](../digging_deeper/i18n.md) package, you may define the translation for the error message using the `errors.E_TOO_MANY_REQUESTS` key. For example:
+### 为错误消息使用翻译
+
+如果你已经配置了 [@adonisjs/i18n](../digging_deeper/i18n.md) 包，你可以使用 `errors.E_TOO_MANY_REQUESTS` 键为错误消息定义翻译。例如：
 
 ```json
 // title: resources/lang/fr/errors.json
@@ -508,7 +519,7 @@ If you have configured the [@adonisjs/i18n](../digging_deeper/i18n.md) package, 
 }
 ```
 
-Finally, you can define a custom translation key using the `error.t` method.
+最后，你可以使用 `error.t` 方法定义自定义翻译键。
 
 ```ts
 limitExceeded((error) => {
@@ -519,18 +530,19 @@ limitExceeded((error) => {
 })
 ```
 
-## Direct usage
-Alongside throttling HTTP requests, you may also use the limiter to apply rate limits in other parts of your application. For example, block a user during login if they provide invalid credentials multiple times. Or limit the number of concurrent jobs a user can run.
+## 直接使用
 
-### Creating limiter
+除了限制 HTTP 请求之外，你还可以使用速率限制器在应用的其他部分应用速率限制。例如，如果在登录时多次提供无效凭据，则封锁某个用户。或者限制用户可以运行的并发任务数量。
 
-Before you can apply rate limiting on an action, you must get an instance of the [Limiter](https://github.com/adonisjs/limiter/blob/2.x/src/limiter.ts) class using the `limiter.use` method. The `use` method accepts the name of the backend store and the following rate-limiting options.
+### 创建速率限制器
 
-- `requests`: The number of requests to allow for a given duration.
-- `duration`: The duration in seconds or a [time expression](../references/helpers.md#seconds) string.
-- `block (optional)`: The duration for which to block the key after all the requests have been exhausted.
-- `inMemoryBlockOnConsumed (optional)`: See [shared options](#shared-options)
-- `inMemoryBlockDuration (optional)`: See [shared options](#shared-options)
+在对某个动作应用速率限制之前，你必须使用 `limiter.use` 方法获取一个 [Limiter](https://github.com/adonisjs/limiter/blob/2.x/src/limiter.ts) 类的实例。该 `use` 方法接受后端存储的名称以及以下速率限制选项。
+
+- `requests`：在给定时间段内允许的请求数。
+- `duration`：以秒为单位的时间段，或一个[时间表达式](../references/helpers.md#seconds)字符串。
+- `block（可选）`：在耗尽所有请求后封锁该键的时长。
+- `inMemoryBlockOnConsumed（可选）`：参见[共享选项](#shared-options)
+- `inMemoryBlockDuration（可选）`：参见[共享选项](#shared-options)
 
 ```ts
 import limiter from '@adonisjs/limiter/services/main'
@@ -541,7 +553,7 @@ const reportsLimiter = limiter.use('redis', {
 })
 ```
 
-Omit the first parameter if you want to use the default store. For example:
+如果你想使用默认存储，请省略第一个参数。例如：
 
 ```ts
 const reportsLimiter = limiter.use({
@@ -550,15 +562,15 @@ const reportsLimiter = limiter.use({
 })
 ```
 
-### Applying rate limit on an action
+### 对动作应用速率限制
 
-Once you have created a limiter instance, you can use the `attempt` method to apply rate limiting on an action.
-The method accepts the following parameters.
+一旦你创建了速率限制器实例，就可以使用 `attempt` 方法对某个动作应用速率限制。
+该方法接受以下参数。
 
-- A unique key to use for rate limiting.
-- The callback function to be executed until all the attempts have been exhausted.
+- 用于速率限制的唯一键。
+- 在耗尽所有尝试之前要执行的回调函数。
 
-The `attempt` method returns the result of the callback function (if it is executed). Otherwise, it returns `undefined`.
+`attempt` 方法返回回调函数的结果（如果它被执行）。否则，它返回 `undefined`。
 
 ```ts
 const key = 'user_1_reports'
@@ -584,17 +596,18 @@ if (!executed) {
 return 'Report generated'
 ```
 
-### Preventing too many login failures
-Another example of direct usage could be to disallow an IP Address from making multiple invalid attempts on a login form.
+### 防止过多的登录失败
 
-In the following example, we use the `limiter.penalize` method to consume one request whenever the user provides invalid credentials and block them for 20 minutes after all the attempts have been exhausted.
+直接使用的另一个例子是，当某个 IP 地址在登录表单上多次尝试无效时，禁止其再次尝试。
 
-The `limiter.penalize` method accepts the following arguments.
+在下面的示例中，我们使用 `limiter.penalize` 方法，在用户提供无效凭据时消耗一个请求，并在耗尽所有尝试后将其封锁 20 分钟。
 
-- A unique key to use for rate limiting.
-- The callback function to be executed. One request will be consumed if the function throws an error.
+`limiter.penalize` 方法接受以下参数。
 
-The `penalize` method returns the result of the callback function or an instance of the `ThrottleException`. You can use the exception to find the duration remaining till the next attempt.
+- 用于速率限制的唯一键。
+- 要执行的回调函数。如果该函数抛出错误，将消耗一个请求。
+
+`penalize` 方法返回回调函数的结果，或 `ThrottleException` 的实例。你可以使用该异常来查找距离下一次尝试剩余的时长。
 
 ```ts
 import User from '#models/user'
@@ -650,10 +663,11 @@ export default class SessionController {
 }
 ```
 
-## Manually consuming requests
-Alongside the `attempt` and the `penalize` methods, you may interact with the limiter directly to check the remaining requests and manually consume them.
+## 手动消耗请求
 
-In the following example, we use the `remaining` method to check if a given key has consumed all the requests. Otherwise, use the `increment` method to consume one request.
+除了 `attempt` 和 `penalize` 方法之外，你还可以直接与速率限制器交互，以检查剩余请求数并手动消耗它们。
+
+在下面的示例中，我们使用 `remaining` 方法检查给定键是否已消耗所有请求。否则，使用 `increment` 方法消耗一个请求。
 
 ```ts
 import limiter from '@adonisjs/limiter/services/main'
@@ -673,7 +687,7 @@ if (await requestsLimiter.remaining('unique_key') > 0) {
 // highlight-end
 ```
 
-You might run into a race condition in the above example between calling the `remaining` and the `increment` methods. Therefore, you may want to use the `consume` method instead. The `consume` method will increment the requests count and throw an exception if all the requests have been consumed.
+在上面的示例中，`remaining` 和 `increment` 方法之间的调用可能会遇到竞态条件。因此，你可能需要改用 `consume` 方法。`consume` 方法会递增请求计数，并在所有请求都被消耗时抛出异常。
 
 ```ts
 import { errors } from '@adonisjs/limiter'
@@ -688,10 +702,11 @@ try {
 }
 ```
 
-## Blocking keys
-Alongside consuming requests, you may block a key for longer if a user continues to make requests after exhausting all the attempts.
+## 封锁键
 
-The blocking is performed by the `consume`, `attempt`, and the `penalize` methods automatically when you create a limiter instance with `blockDuration` option. For example:
+除了消耗请求之外，如果用户在耗尽所有尝试后继续发出请求，你可以将其键封锁更长时间。
+
+封锁是由 `consume`、`attempt` 和 `penalize` 方法在创建了带有 `blockDuration` 选项的速率限制器实例时自动执行的。例如：
 
 ```ts
 import limiter from '@adonisjs/limiter/services/main'
@@ -724,7 +739,7 @@ await requestLimiter.penalize('a_unique_key', () => {
 })
 ```
 
-Finally, you may use the `block` method to block a key for a given duration.
+最后，你可以使用 `block` 方法将某个键封锁一段给定的时长。
 
 ```ts
 const requestsLimiter = limiter.use({
@@ -735,10 +750,11 @@ const requestsLimiter = limiter.use({
 await requestsLimiter.block('a_unique_key', '30 mins')
 ```
 
-## Resetting attempts
-You may use one of the following methods to decrease the number of requests or delete the entire key from the storage.
+## 重置尝试次数
 
-The `decrement` method reduces the request count by 1, and the `delete` method deletes the key. Note that the `decrement` method is not atomic and might set the requests count to `-1` when concurrency is too high.
+你可以使用以下方法之一来减少请求数或从存储中删除整个键。
+
+`decrement` 方法将请求数减 1，`delete` 方法删除该键。请注意，`decrement` 方法不是原子的，在并发过高时可能会将请求数设置为 `-1`。
 
 ```ts
 // title: Decrement requests count
@@ -775,17 +791,18 @@ const requestsLimiter = limiter.use({
 await requestsLimiter.delete('unique_key')
 ```
 
-## Testing
-If you use a single (i.e., default) store for rate limiting, you may want to switch to the `memory` store during testing by defining the `LIMITER_STORE` environment variable inside the `.env.test` file.
+## 测试
+
+如果你使用单一（即默认）存储进行速率限制，你可能希望通过在 `.env.test` 文件中定义 `LIMITER_STORE` 环境变量，在测试期间切换到 `memory` 存储。
 
 ```dotenv
 // title: .env.test
 LIMITER_STORE=memory
 ```
 
-You may clear the rate-limiting storage between tests using the `limiter.clear` method. The `clear` method accepts an array of store names and flushes the database.
+你可以使用 `limiter.clear` 方法在测试之间清除速率限制存储。`clear` 方法接受一组存储名称，并清空数据库。
 
-When using Redis, it is recommended to use a separate database for the rate limiter. Otherwise, the `clear` method will flush the entire DB, and this might impact other parts of the applications.
+使用 Redis 时，建议为速率限制器使用一个单独的数据库。否则，`clear` 方法会清空整个数据库，这可能会影响应用的其他部分。
 
 ```ts
 import limiter from '@adonisjs/limiter/services/main'
@@ -799,7 +816,7 @@ test.group('Reports', (group) => {
 })
 ```
 
-Alternatively, you can call the `clear` method without any arguments, and all configured stores will be cleared.
+或者，你可以不带任何参数地调用 `clear` 方法，这样所有已配置的存储都会被清除。
 
 ```ts
 test.group('Reports', (group) => {
@@ -811,10 +828,11 @@ test.group('Reports', (group) => {
 })
 ```
 
-## Creating a custom storage provider
-A custom storage provider must implement the [LimiterStoreContract](https://github.com/adonisjs/limiter/blob/2.x/src/types.ts#L163) interface and define the following properties/methods.
+## 创建自定义存储提供者
 
-You may write the implementation inside any file/folder. A service provider is not needed to create a custom store.
+自定义存储提供者必须实现 [LimiterStoreContract](https://github.com/adonisjs/limiter/blob/2.x/src/types.ts#L163) 接口，并定义以下属性/方法。
+
+你可以将实现写在任意文件/文件夹中。创建自定义存储不需要服务提供者。
 
 ```ts
 import string from '@adonisjs/core/helpers/string'
@@ -900,11 +918,11 @@ export class MongoDbLimiterStore implements LimiterStoreContract {
 }
 ```
 
-### Defining the config helper
+### 定义配置辅助函数
 
-Once you have written the implementation, you must create a config helper to use the provider inside the `config/limiter.ts` file. The config helper should return a `LimiterManagerStoreFactory` function.
+完成实现后，你必须创建一个配置辅助函数，以便在 `config/limiter.ts` 文件中使用该提供者。配置辅助函数应返回一个 `LimiterManagerStoreFactory` 函数。
 
-You may write the following function within the same file as the `MongoDbLimiterStore` implementation.
+你可以将以下函数写在 `MongoDbLimiterStore` 实现的同一个文件中。
 
 ```ts
 import { LimiterManagerStoreFactory } from '@adonisjs/limiter/types'
@@ -923,9 +941,9 @@ export function mongoDbStore(config: MongoDbLimiterConfig) {
 }
 ```
 
-### Using the config helper
+### 使用配置辅助函数
 
-Once done, you may use the `mongoDbStore` helper as follows.
+完成后，你可以像下面这样使用 `mongoDbStore` 辅助函数。
 
 ```ts
 // title: config/limiter.ts
@@ -948,10 +966,11 @@ const limiterConfig = defineConfig({
 })
 ```
 
-### Wrapping rate-limiter-flexible drivers
-If you are planning to wrap an existing driver from the [node-rate-limiter-flexible](https://github.com/animir/node-rate-limiter-flexible?tab=readme-ov-file#docs-and-examples) package, then you may use the [RateLimiterBridge](https://github.com/adonisjs/limiter/blob/2.x/src/stores/bridge.ts) for the implementation.
+### 封装 rate-limiter-flexible 驱动
 
-Let's re-implement the same `MongoDbLimiterStore` using the bridge this time.
+如果你打算封装 [node-rate-limiter-flexible](https://github.com/animir/node-rate-limiter-flexible?tab=readme-ov-file#docs-and-examples) 包中的现有驱动，那么你可以使用 [RateLimiterBridge](https://github.com/adonisjs/limiter/blob/2.x/src/stores/bridge.ts) 来实现。
+
+让我们这次使用桥接器重新实现相同的 `MongoDbLimiterStore`。
 
 ```ts
 import { RateLimiterBridge } from '@adonisjs/limiter'

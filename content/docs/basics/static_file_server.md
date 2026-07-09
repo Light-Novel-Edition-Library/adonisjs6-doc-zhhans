@@ -1,40 +1,39 @@
 ---
-summary: Serve static files from a given directory using the @adonisjs/static package.
+summary: 使用 @adonisjs/static 包从给定目录提供静态文件。
 ---
 
-# Static files server
+# 静态文件服务器
 
-You can serve static files from a given directory using the `@adonisjs/static` package. The package ships with a middleware that you must register in the [server middleware stack](./middleware.md#server-middleware-stack) to intercept the HTTP requests and serve files.
+你可以使用 `@adonisjs/static` 包从给定目录提供静态文件。该包附带一个中间件，你必须将其注册到[服务端中间件栈](./middleware.md#server-middleware-stack) 中以拦截 HTTP 请求并提供文件。
 
-## Installation
+## 安装
 
-The package comes pre-configured with the `web` starter kit. However, you can install and configure it as follows with other starter kits.
+该包已预配置在 `web` 启动套件中。不过，你可以像下面这样在其他启动套件中安装并配置它。
 
-
-Install and configure the package using the following command :
+使用以下命令安装并配置该包：
 
 ```sh
 node ace add @adonisjs/static
 ```
 
-:::disclosure{title="See steps performed by the add command"}
+::::disclosure{title="查看 add 命令执行的步骤"}
 
-1. Installs the `@adonisjs/static` package using the detected package manager.
+1. 使用检测到的包管理器安装 `@adonisjs/static` 包。
 
-2. Registers the following service provider inside the `adonisrc.ts` file.
+2. 在 `adonisrc.ts` 文件中注册以下 service provider。
 
     ```ts
     {
       providers: [
-        // ...other providers
+        // ...其他 providers
         () => import('@adonisjs/static/static_provider')
       ]
     }
     ```
 
-3. Create the `config/static.ts` file.
+3. 创建 `config/static.ts` 文件。
 
-4. Registers the following middleware inside the `start/kernel.ts` file.
+4. 在 `start/kernel.ts` 文件中注册以下中间件。
 
     ```ts
     server.use([
@@ -42,11 +41,11 @@ node ace add @adonisjs/static
     ])
     ```
 
-:::
+::::
 
-## Configuration
+## 配置
 
-The configuration for the static middleware is stored inside the `config/static.ts` file.
+静态中间件的配置存储在 `config/static.ts` 文件中。
 
 ```ts
 import { defineConfig } from '@adonisjs/static'
@@ -71,7 +70,7 @@ export default staticServerConfig
 
 <dd>
 
-Enable or disable the middleware temporarily without removing it from the middleware stack.
+在不从中间件栈中移除中间件的情况下，临时启用或禁用它。
 
 </dd>
 
@@ -83,9 +82,9 @@ Enable or disable the middleware temporarily without removing it from the middle
 
 <dd>
 
-The `Accept-Range` header allows browsers to resume an interrupted file download instead of trying to restart the download. You can disable resumable downloads by setting `acceptsRanges` to `false`.
+`Accept-Range` 头允许浏览器恢复被中断的文件下载，而不是尝试重新下载。你可以通过将 `acceptsRanges` 设为 `false` 来禁用可恢复下载。
 
-Defaults to `true`.
+默认为 `true`。
 
 </dd>
 
@@ -97,14 +96,14 @@ Defaults to `true`.
 
 <dd>
 
-Enable or disable the [Cache-Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) header. The `immutable` and `maxAge` properties will be ignored when `cacheControl` is disabled.
-
+启用或禁用 [Cache-Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) 头。当 `cacheControl` 被禁用时，`immutable` 和 `maxAge` 属性将被忽略。
 
 ```ts
 {
   cacheControl: true
 }
 ```
+
 </dd>
 
 
@@ -116,11 +115,11 @@ Enable or disable the [Cache-Control](https://developer.mozilla.org/en-US/docs/W
 
 <dd>
 
-Define how to treat requests for dot files inside the `public` directory. You can set one of the following options.
+定义如何处理对 `public` 目录中点文件（dot file）的请求。你可以设置以下选项之一。
 
-- `allow`: Serve the dot-file same as the other files.
-- `deny`: Deny the request with the `403` status code.
-- `ignore`: Pretend the file does not exist and respond with a `404` status code.
+- `allow`：像其他文件一样提供点文件。
+- `deny`：以 `403` 状态码拒绝请求。
+- `ignore`：假装文件不存在，并以 `404` 状态码响应。
 
 ```ts
 {
@@ -139,8 +138,7 @@ Define how to treat requests for dot files inside the `public` directory. You ca
 
 <dd>
 
-
-Enable or disable [etag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) generation.
+启用或禁用 [etag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag) 的生成。
 
 ```ts
 {
@@ -158,8 +156,7 @@ Enable or disable [etag](https://developer.mozilla.org/en-US/docs/Web/HTTP/Heade
 
 <dd>
 
-
-Enable or disable the [Last-Modified](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Last-Modified) header. The file [stat.mtime](https://nodejs.org/api/fs.html#statsmtime) property is used as the value for the header.
+启用或禁用 [Last-Modified](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Last-Modified) 头。文件的 [stat.mtime](https://nodejs.org/api/fs.html#statsmtime) 属性被用作该头的值。
 
 ```ts
 {
@@ -178,10 +175,9 @@ Enable or disable the [Last-Modified](https://developer.mozilla.org/en-US/docs/W
 
 <dd>
 
+为 `Cache-Control` 头启用或禁用 [immutable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control#immutable) 指令。默认情况下，`immutable` 属性是禁用的。
 
-Enable or disable the [immutable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control#immutable) directive for the `Cache-Control` header. By default, the `immutable` property is disabled.
-
-If the `immutable` property is enabled, you must define the `maxAge` property to enable caching.
+如果启用了 `immutable` 属性，你必须定义 `maxAge` 属性才能启用缓存。
 
 ```ts
 {
@@ -199,7 +195,7 @@ If the `immutable` property is enabled, you must define the `maxAge` property to
 
 <dd>
 
-Define the [max-age](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control#max-age) directive for the `Cache-Control` header. The value should be either in milliseconds or a time expression string.
+定义 `Cache-Control` 头的 [max-age](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control#max-age) 指令。该值应以毫秒为单位，或是一个时间表达式字符串。
 
 ```ts
 {
@@ -217,7 +213,7 @@ Define the [max-age](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/C
 
 <dd>
 
-A function that returns an object of headers to set on the response. The function receives the file path as the first argument and the [file stats](https://nodejs.org/api/fs.html#class-fsstats) object as the second argument.
+一个返回要在响应上设置的头对象的函数。该函数接收文件路径作为第一个参数，[文件状态](https://nodejs.org/api/fs.html#class-fsstats) 对象作为第二个参数。
 
 ```ts
 {
@@ -236,16 +232,17 @@ A function that returns an object of headers to set on the response. The functio
 
 </dl>
 
-## Serving static files
+## 提供静态文件
 
-Once the middleware is registered, you may create files inside the `public` directory and access them in the browser using the file path. For example, the `./public/css/style.css` file can be accessed using the `http://localhost:3333/css/style.css` URL.
+一旦中间件被注册，你就可以在 `public` 目录内创建文件，并通过文件路径在浏览器中访问它们。例如，`public/css/style.css` 文件可以使用 `http://localhost:3333/css/style.css` 这个 URL 访问。
 
-The files in the `public` directory are not compiled or built using an assets bundler. If you want to compile frontend assets, you must place them inside the `resources` directory and use the [assets bundler](../basics/vite.md).
+`public` 目录中的文件不会使用资源打包器编译或构建。如果你想编译前端资源，必须将它们放在 `resources` 目录中，并使用[资源打包器](../basics/vite.md)。
 
-## Copying static files to production build
-The static files stored inside the `/public` directory are automatically copied to the `build` folder when you run `node ace build` command.
+## 将静态文件复制到生产构建
 
-The rule for copying public files is defined inside the `adonisrc.ts` file.
+存储在 `/public` 目录中的静态文件会在你运行 `node ace build` 命令时自动复制到 `build` 文件夹。
+
+复制公共文件的规则定义在 `adonisrc.ts` 文件中。
 
 ```ts
 {

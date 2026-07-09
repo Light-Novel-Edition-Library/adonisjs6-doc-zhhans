@@ -1,30 +1,30 @@
 ---
-summary: Learn how to write and run tests in AdonisJS using Japa, our in-built testing framework.
+summary: 学习如何在 AdonisJS 中使用我们内置的测试框架 Japa 编写和运行测试。
 ---
 
-# Testing
+# 测试
 
-AdonisJS has in-built support for writing tests. You do not have to install additional packages or wire up your application to be ready for testing - All the hard work has already been done.
+AdonisJS 内置了对编写测试的支持。你无需安装额外的软件包，也无需为应用做额外的接线配置以支持测试——所有繁重的工作都已经为你完成。
 
-You can run the application tests using the following ace command.
+你可以使用以下 ace 命令运行应用的测试。
 
 ```sh
 node ace test
 ```
 
-The tests are stored inside the `tests` directory and we further organize tests by their type. For example, the functional tests are stored inside the `tests/functional` directory, and the unit tests are stored inside the `tests/unit` directory.
+测试文件存放在 `tests` 目录中，我们进一步按类型来组织测试。例如，功能测试存放在 `tests/functional` 目录中，单元测试存放在 `tests/unit` 目录中。
 
-Functional tests refer to outside-in testing in which you will make real HTTP requests to your application to test the functionality of a given flow or an endpoint. For example, you may have a collection of functional tests for creating a user.
+功能测试指的是由外而内的测试，你会向应用发起真实的 HTTP 请求，以测试某个流程或端点的功能。例如，你可能有一组用于创建用户的功能测试。
 
-Some communities might refer to functional tests as feature tests or end-to-end tests. AdonisJS is flexible about what you call them. We decided to settle on the term **functional tests**.
+某些社区可能把功能测试称为特性测试（feature tests）或端到端测试（end-to-end tests）。AdonisJS 对你如何称呼它们持灵活态度。我们决定采用 **功能测试** 这一术语。
 
-## Configuring the tests runner
+## 配置测试运行器
 
-AdonisJS uses [Japa](https://japa.dev/docs) for writing and running tests. Therefore, we recommend reading the Japa documentation to understand its APIs and configuration options better.
+AdonisJS 使用 [Japa](https://japa.dev/docs) 来编写和运行测试。因此，我们建议阅读 Japa 文档，以便更好地理解它的 API 和配置选项。
 
-### Suites
+### 测试套件（Suites）
 
-The test suites are defined inside the `adonisrc.ts` file. By default, we register the `functional` and the `unit` test suites. If needed, you can remove the existing suites and start from scratch.
+测试套件定义在 `adonisrc.ts` 文件中。默认情况下，我们注册了 `functional` 和 `unit` 两个测试套件。如有需要，你可以移除现有套件并从头开始。
 
 ```ts
 {
@@ -43,10 +43,10 @@ The test suites are defined inside the `adonisrc.ts` file. By default, we regist
 }
 ```
 
-- A suite combines the suite's unique name and the file's glob pattern.
-- When you run tests for a specific suite, files only related to that suite are imported.
+- 一个套件由该套件的唯一名称和文件的 glob 匹配模式组合而成。
+- 当你为特定套件运行测试时，只会导入与该套件相关的文件。
 
-You can configure a suite at runtime using the `configureSuite` hook defined inside the `tests/bootstrap.ts` file. For example, when running functional tests, you can register suite-level hooks to start the HTTP server.
+你可以在运行时使用定义在 `tests/bootstrap.ts` 文件中的 `configureSuite` 钩子来配置套件。例如，在运行功能测试时，你可以注册套件级别的钩子来启动 HTTP 服务器。
 
 ```ts
 export const configureSuite: Config['configureSuite'] = (suite) => {
@@ -56,9 +56,9 @@ export const configureSuite: Config['configureSuite'] = (suite) => {
 }
 ```
 
-### Runner hooks
+### 运行器钩子（Runner hooks）
 
-Runner hooks are global actions you can run before and after all the tests. The hooks are defined using the `runnerHooks` property inside the `tests/boostrap.ts` file.
+运行器钩子是可以在所有测试之前和之后运行的全局动作。这些钩子使用 `tests/boostrap.ts` 文件中的 `runnerHooks` 属性来定义。
 
 ```ts
 export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
@@ -75,11 +75,11 @@ export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
 }
 ```
 
-### Plugins
+### 插件（Plugins）
 
-Japa has a plugin system you can use to extend its functionality. Plugins are registered inside the `tests/bootstrap.ts` file.
+Japa 拥有一个插件系统，你可以用它来扩展其功能。插件注册在 `tests/bootstrap.ts` 文件中。
 
-See also: [Creating Japa plugins](https://japa.dev/docs/creating-plugins)
+另见：[创建 Japa 插件](https://japa.dev/docs/creating-plugins)
 
 ```ts
 export const plugins: Config['plugins'] = [
@@ -88,11 +88,11 @@ export const plugins: Config['plugins'] = [
 ]
 ```
 
-### Reporters
+### 报告器（Reporters）
 
-Reporters are used for reporting/displaying the progress of tests as they run. The reporters are registered inside the `tests/bootstrap.ts` file.
+报告器用于在测试运行时报告/展示测试进度。报告器注册在 `tests/bootstrap.ts` 文件中。
 
-See also: [Creating Japa reporters](https://japa.dev/docs/creating-reporters)
+另见：[创建 Japa 报告器](https://japa.dev/docs/creating-reporters)
 
 ```ts
 export const reporters: Config['reporters'] = {
@@ -100,23 +100,23 @@ export const reporters: Config['reporters'] = {
 }
 ```
 
-## Creating tests
+## 创建测试
 
-You may create a new test using the `make:test` command. The command needs the suite's name to create the test file.
+你可以使用 `make:test` 命令创建一个新测试。该命令需要套件的名称来创建测试文件。
 
-See also: [Make test command](../references/commands.md#maketest)
+另见：[make test 命令](../references/commands.md#maketest)
 
 ```sh
 node ace make:test posts/create --suite=functional
 ```
 
-The file will be created inside the directory configured using the `files` glob property.
+文件将被创建在通过 `files` glob 属性配置的目录中。
 
-## Writing tests
+## 编写测试
 
-The tests are defined using the `test` method imported from the `@japa/runner` package. A test accepts a title as the first parameter and the implementation callback as the second parameter.
+测试使用从 `@japa/runner` 包导入的 `test` 方法来定义。一个测试接受标题作为第一个参数，实现回调作为第二个参数。
 
-In the following example, we create a new user account and use the [`assert`](https://japa.dev/docs/plugins/assert) object to ensure the password hashed correctly.
+在以下示例中，我们创建一个新的用户账户，并使用 [`assert`](https://japa.dev/docs/plugins/assert) 对象来确保密码被正确哈希。
 
 ```ts
 import { test } from '@japa/runner'
@@ -135,11 +135,11 @@ test('hashes user password when creating a new user', async ({ assert }) => {
 })
 ```
 
-### Using test groups
+### 使用测试分组
 
-Test groups are created using the `test.group` method. Groups add structure to your tests and allow you to run [lifecycle hooks](https://japa.dev/docs/lifecycle-hooks) around your tests.
+测试分组使用 `test.group` 方法创建。分组为你的测试增加结构，并允许你在测试周围运行[生命周期钩子](https://japa.dev/docs/lifecycle-hooks)。
 
-Continuing the previous example, let's move the password hashing test inside a group. 
+延续前面的示例，让我们把密码哈希测试移入一个分组中。
 
 ```ts
 import { test } from '@japa/runner'
@@ -164,13 +164,13 @@ test.group('creating user', () => {
 // highlight-end
 ```
 
-If you have noticed, we remove the **"when creating a new user"** fragment from our test title. This is because the group title clarifies that all tests under this group are scoped to **creating a new user**.
+如果你注意到了，我们从测试标题中移除了 **"when creating a new user"** 这一片段。这是因为分组标题已经清楚地表明，该分组下的所有测试都限定在 **创建新用户** 的范畴内。
 
-### Lifecycle hooks
+### 生命周期钩子
 
-Lifecycle hooks are used to perform actions around tests. You can define hooks using the `group` object.
+生命周期钩子用于在测试周围执行动作。你可以使用 `group` 对象来定义钩子。
 
-See also - [Japa docs for Lifecycle hooks](https://japa.dev/docs/lifecycle-hooks)
+另见 - [Japa 生命周期钩子文档](https://japa.dev/docs/lifecycle-hooks)
 
 ```ts
 test.group('creating user', (group) => {
@@ -204,17 +204,17 @@ test.group('creating user', (group) => {
 })
 ```
 
-### Next steps
+### 后续步骤
 
-Now that you know the basics of creating and writing tests. We recommend you explore the following topics in the Japa documentation.
+现在你已经了解了创建和编写测试的基础知识。我们建议你在 Japa 文档中探索以下主题。
 
-- [Explore the `test` function API](https://japa.dev/docs/underlying-test-class)
-- [Learn how to test asynchronous code effectively](https://japa.dev/docs/testing-async-code)
-- [Using datasets to avoid repetitive tests](https://japa.dev/docs/datasets)
+- [探索 `test` 函数 API](https://japa.dev/docs/underlying-test-class)
+- [学习如何高效测试异步代码](https://japa.dev/docs/testing-async-code)
+- [使用数据集避免重复测试](https://japa.dev/docs/datasets)
 
-## Running tests
+## 运行测试
 
-You may run tests using the `test` command. By default, the tests for all the suites are executed. However, you can run tests for a specific suite by passing the name.
+你可以使用 `test` 命令运行测试。默认情况下，会执行所有套件的测试。不过，你也可以通过传递名称来运行特定套件的测试。
 
 ```sh
 node ace test
@@ -225,61 +225,61 @@ node ace test functional
 node ace test unit
 ```
 
-### Watching for file changes and re-running tests
+### 监听文件变化并重新运行测试
 
-You may use the `--watch` command to watch the file system and re-run tests. If a test file is changed, then tests inside the changed file will run. Otherwise, all tests will be re-run.
+你可以使用 `--watch` 命令来监听文件系统并重新运行测试。如果某个测试文件发生更改，则会运行该更改文件内的测试。否则，将重新运行所有测试。
 
 ```sh
 node ace test --watch
 ```
 
-### Filtering tests
+### 过滤测试
 
-You can apply filters using the command-line flags when running the tests. Following is the list of available options.
+运行测试时，你可以使用命令行标志来应用过滤器。以下是可用选项的列表。
 
-See also: [Japa filtering tests guide](https://japa.dev/docs/filtering-tests)
+另见：[Japa 测试过滤指南](https://japa.dev/docs/filtering-tests)
 
-:::tip
+::::tip
 
-**Using VSCode?** Use the [Japa extension](https://marketplace.visualstudio.com/items?itemName=jripouteau.japa-vscode) to run selected tests within your code editor using keyboard shortcuts or the activity sidebar.
+**使用 VSCode？** 使用 [Japa 扩展](https://marketplace.visualstudio.com/items?itemName=jripouteau.japa-vscode)，即可通过键盘快捷键或活动侧边栏在代码编辑器中运行选中的测试。
 
-:::
+::::
 
-| Flag         | Description                                                                                                                                                                                            |
+| 标志         | 描述                                                                                                                                                                                                     |
 |--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--tests`    | Filter test by the test title. This filter matches against the exact test title.                                                                                                                       |
-| `--files`    | Filter tests by subset of test file name. The match is performed against the end of the filename without `.spec.ts`. You can run tests for a complete folder using the wildcard expression. `folder/*` |
-| `--groups`   | Filter test by group name. This filter matches against the exact group name.                                                                                                                           |
-| `--tags`     | Filter tests by tags. You can prefix the tag name with tilde `~` to ignore tests with the given tag                                                                                                    |
-| `--matchAll` | By default, Japa will run tests that matches any of the mentioned tags. If you want all tags to match, then use the `--matchAll` flag                                                                  |
+| `--tests`    | 按测试标题过滤测试。该过滤器针对完全一致的测试标题进行匹配。                                                                                                                                              |
+| `--files`    | 按测试文件名的子集过滤测试。匹配针对去掉 `.spec.ts` 后的文件名末尾进行。你可以使用通配符表达式运行整个文件夹的测试。`folder/*`                                                                            |
+| `--groups`   | 按分组名称过滤测试。该过滤器针对完全一致的分组名称进行匹配。                                                                                                                                              |
+| `--tags`     | 按标签过滤测试。你可以在标签名前加上波浪号 `~` 来忽略带有给定标签的测试。                                                                                                                                 |
+| `--matchAll` | 默认情况下，Japa 会运行匹配所提及任一标签的测试。如果你希望所有标签都匹配，则使用 `--matchAll` 标志。                                                                                                     |
 
-### Force exiting tests
+### 强制退出测试
 
-Japa waits for the process to gracefully shut down after completing all the tests. The graceful shutdown process means exiting all long-lived connections and emptying the Node.js event loop.
+Japa 会在所有测试完成后等待进程优雅关闭。优雅关闭过程意味着退出所有长连接并清空 Node.js 事件循环。
 
-If needed, you can force Japa to exit the process and not wait for a graceful shutdown using the `--force-exit` flag.
+如有需要，你可以使用 `--force-exit` 标志强制 Japa 退出进程，而不等待优雅关闭。
 
 ```sh
 node ace test --force-exit
 ```
 
-### Retrying tests
-You can retry failing tests for multiple times using the `--retries` flag. The flag will be applied to all the tests without an explicit retries count defined at the test level.
+### 重试测试
+你可以使用 `--retries` 标志多次重试失败的测试。该标志将应用于所有未在测试级别显式定义重试次数的测试。
 
 ```sh
 # Retry failing tests 2 times
 node ace test --retries=2
 ```
 
-### Running failed tests from the last run
-You can re-run tests failed from the last run using the `--failed` commandline flag.
+### 运行上次运行中失败的测试
+你可以使用 `--failed` 命令行标志重新运行上次运行中失败的测试。
 
 ```sh
 node ace test --failed
 ```
 
-### Switching between reporters
-Japa allows you register multiple test reporters inside the config file, but does not activate them by default. You can activate reporters either inside the config file, or using the `--reporter` commandline flag.
+### 在报告器之间切换
+Japa 允许你在配置文件中注册多个测试报告器，但默认不会激活它们。你可以在配置文件中激活报告器，或使用 `--reporter` 命令行标志。
 
 ```sh
 # Activate spec reporter
@@ -289,7 +289,7 @@ node ace test --reporter=spec
 node ace test --reporter=spec,json
 ```
 
-You may also activate reporters inside the config file.
+你也可以在配置文件中激活报告器。
 
 ```ts
 export const reporters: Config['reporters'] = {
@@ -297,18 +297,18 @@ export const reporters: Config['reporters'] = {
 }
 ```
 
-### Passing options to the Node.js commandline
-The `test` command runs tests `(bin/test.ts file)` as a child process. If you want to pass [node arguments](https://nodejs.org/api/cli.html#options) to the child process, you can define them before the command name.
+### 向 Node.js 命令行传递选项
+`test` 命令会以子进程的方式运行测试 `(bin/test.ts file)`。如果你想向子进程传递 [node 参数](https://nodejs.org/api/cli.html#options)，可以在命令名之前定义它们。
 
 ```sh
 node ace --no-warnings --trace-exit test
 ```
 
-## Environment variables
+## 环境变量
 
-You may use the `.env.test` file to define the environment variables required during testing. The values inside the `.env.test` takes precedence over those inside the `.env` file.
+你可以使用 `.env.test` 文件来定义测试期间所需的环境变量。`.env.test` 中的值优先于 `.env` 文件中的值。
 
-The `SESSION_DRIVER` during testing must be set to `memory`.
+测试期间的 `SESSION_DRIVER` 必须设置为 `memory`。
 
 ```dotenv
 // title: .env.test

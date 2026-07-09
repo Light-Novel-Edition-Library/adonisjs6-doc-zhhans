@@ -1,17 +1,18 @@
 ---
-summary: Verify user credentials in an AdonisJS application using the AuthFinder mixin.
+summary: 使用 AuthFinder mixin 在 AdonisJS 应用中验证用户凭据。
 ---
 
-# Verifying user credentials
+# 验证用户凭据
 
-In an AdonisJS application, verifying user credentials is decoupled from the authentication layer. This ensures you can continue using the auth guards without limiting the options to verify the user credentials.
+在 AdonisJS 应用中，验证用户凭据与身份认证层是解耦的。这确保你可以在不限制验证用户凭据选项的前提下，继续使用身份认证守卫。
 
-By default, we provide secure APIs to find users and verify their passwords. However, you can also implement additional ways to verify a user, like sending an OTP to their phone number or using 2FA.
+默认情况下，我们提供了安全的 API 来查找用户并验证其密码。不过，你也可以实现额外的验证用户方式，例如向其手机号发送 OTP 或使用 2FA（双因素认证）。
 
-In this guide, we will cover the process of finding a user by a UID and verifying their password before marking them as logged in.
+在本指南中，我们将介绍先通过 UID 查找用户，并在将其标记为已登录之前验证其密码的过程。
 
-## Basic example
-You can use the User model directly to find a user and verify their password. In the following example, we find a user by email and use the [hash](../security/hashing.md) service to verify the password hash.
+## 基础示例
+
+你可以直接使用 User 模型来查找用户并验证其密码。在以下示例中，我们通过 email 查找用户，并使用 [hash](../security/hashing.md) 服务来验证密码哈希。
 
 ```ts
 // highlight-start
@@ -26,8 +27,8 @@ export default class SessionController {
 
     // highlight-start
     /**
-     * Find a user by email. Return error if a user does
-     * not exists
+     * 通过 email 查找用户。如果用户不存在，
+     * 则返回错误
      */
     const user = await User.findBy('email', email)
 
@@ -38,7 +39,7 @@ export default class SessionController {
 
     // highlight-start
     /**
-     * Verify the password using the hash service
+     * 使用 hash 服务验证密码
      */
     const isPasswordValid = await hash.verify(user.password, password)
 
@@ -48,39 +49,40 @@ export default class SessionController {
     // highlight-end
 
     /**
-     * Now login the user or create a token for them
+     * 现在登录该用户，或为其创建令牌
      */
     // ...
   }
 }
 ```
 
-:::caption{for="error"}
+::::caption{for="error"}
 
-**Issues with the above approach**
+**上述做法存在的问题**
 
-:::
+::::
 
 <div class="card">
 
-The code we have written in the above example is prone to [timing attacks](https://en.wikipedia.org/wiki/Timing_attack). In the case of authentication, an attacker can observe the application response time to find whether the email or the password is incorrect in their provided credentials. We recommend you use the [AuthFinder mixin](#using-the-auth-finder-mixin) to prevent timing attacks and have a better developer experience.
+我们在上述示例中编写的代码容易受到[时序攻击（timing attack）](https://en.wikipedia.org/wiki/Timing_attack) 的攻击。在身份认证场景下，攻击者可以通过观察应用的响应时间来判断其提供的凭据中是 email 还是密码不正确。我们建议你使用 [AuthFinder mixin](#using-the-auth-finder-mixin) 来防范时序攻击，并获得更好的开发体验。
 
-As per the above implementation:
+根据上述实现：
 
-- The request will take less time if the user's email is incorrect. This is because we do not verify the password hash when we cannot find a user.
+- 如果用户的 email 不正确，请求所花费的时间会更短。这是因为当我们找不到用户时，不会去验证密码哈希。
 
-- The request will take longer if the email exists and the password is incorrect. This is because password hashing algorithms are slow in nature.
+- 如果 email 存在但密码不正确，请求所花费的时间会更长。这是因为密码哈希算法本身就很慢。
 
-The difference in response time is enough for an attacker to find a valid email address and try different password combinations.
+响应时间的差异足以让攻击者找到一个有效的 email 地址，并尝试不同的密码组合。
 
 </div>
 
-## Using the Auth finder mixin
-To prevent the timing attacks, we recommend you use the [AuthFinder mixin](https://github.com/adonisjs/auth/blob/main/src/mixins/lucid.ts) on the User model.
+## 使用 Auth finder mixin
 
-The Auth finder mixin adds `findForAuth` and `verifyCredentials` methods to the applied model. The `verifyCredentials` method offers a timing attack safe API for finding a user and verifying their password.
+为防止时序攻击，我们建议你在 User 模型上使用 [AuthFinder mixin](https://github.com/adonisjs/auth/blob/main/src/mixins/lucid.ts)。
 
-You can import and apply the mixin on a model as follows.
+Auth finder mixin 会为所应用的模型添加 `findForAuth` 和 `verifyCredentials` 方法。`verifyCredentials` 方法提供了一个能防范时序攻击的 API，用于查找用户并验证其密码。
+
+你可以按如下方式导入并在模型上应用该 mixin。
 
 ```ts
 import { DateTime } from 'luxon'
@@ -121,16 +123,17 @@ export default class User extends compose(BaseModel, AuthFinder) {
 }
 ```
 
-- The `withAuthFinder` method accepts a callback that returns a hasher as the first argument. We use the `scrypt` hasher in the above example. However, you can replace it with a different hasher.
+- `withAuthFinder` 方法接受第一个参数，即一个返回哈希器（hasher）的回调函数。在上面的示例中，我们使用了 `scrypt` 哈希器。不过，你也可以将其替换为其他哈希器。
 
-- Next, it accepts a configuration object with the following properties.
-  - `uids`: An array of model properties that can be used to identify a user uniquely. If you assign a user a username or phone number, you can also use them as a UID.
-  - `passwordColumnName`: The model property name that holds the user password.
+- 其次，它接受一个包含以下属性的配置对象。
+  - `uids`：可用于唯一标识用户的模型属性数组。如果你为用户分配了用户名或手机号，也可以将它们用作 UID。
+  - `passwordColumnName`：保存用户密码的模型属性名称。
 
-- Finally, you can use the return value of the `withAuthFinder` method as a [mixin](../references/helpers.md#compose) on the User model.
+- 最后，你可以将 `withAuthFinder` 方法的返回值作为[mixin](../references/helpers.md#compose) 应用在 User 模型上。
 
-### Verifying credentials
-Once you have applied the Auth finder mixin, you can replace all the code from the `SessionController.store` method with the following code snippet.
+### 验证凭据
+
+一旦你应用了 Auth finder mixin，就可以用以下代码片段替换 `SessionController.store` 方法中的所有代码。
 
 ```ts
 import { HttpContext } from '@adonisjs/core/http'
@@ -150,8 +153,8 @@ export default class SessionController {
 
     // delete-start
     /**
-     * Find a user by email. Return error if a user does
-     * not exists
+     * 通过 email 查找用户。如果用户不存在，
+     * 则返回错误
      */ 
     const user = await User.findBy('email', email)
     if (!user) {
@@ -159,7 +162,7 @@ export default class SessionController {
     }
 
     /**
-     * Verify the password using the hash service
+     * 使用 hash 服务验证密码
      */
     await hash.verify(user.password, password)
     // delete-end
@@ -168,26 +171,27 @@ export default class SessionController {
     // insert-end
 
     /**
-     * Now login the user or create a token for them
+     * 现在登录该用户，或为其创建令牌
      */
   }
 }
 ```
 
-### Handling exceptions
-In case of invalid credentials, the `verifyCredentials` method will throw [E_INVALID_CREDENTIALS](../references/exceptions.md#e_invalid_credentials) exception.
+### 处理异常
 
-The exception is self-handled and will be converted to a response using the following content negotiation rules.
+如果凭据无效，`verifyCredentials` 方法会抛出 [E_INVALID_CREDENTIALS](../references/exceptions.md#e_invalid_credentials) 异常。
 
-- HTTP requests with the `Accept=application/json` header will receive an array of error messages. Each array element will be an object with the message property.
+该异常会被自动处理，并使用以下内容协商（content negotiation）规则转换为响应。
 
-- HTTP requests with the `Accept=application/vnd.api+json` header will receive an array of error messages formatted per the JSON API spec.
+- 带有 `Accept=application/json` 请求头的 HTTP 请求会收到一个错误消息数组。数组中的每个元素都是一个包含 `message` 属性的对象。
 
-- If you use sessions, the user will be redirected to the form and receive the errors via [session flash messages](../basics/session.md#flash-messages).
+- 带有 `Accept=application/vnd.api+json` 请求头的 HTTP 请求会收到一个按照 JSON API 规范格式化的错误消息数组。
 
-- All other requests will receive errors back as plain text.
+- 如果你使用会话，用户将被重定向到表单页面，并通过[会话闪存消息（session flash messages）](../basics/session.md#flash-messages) 收到错误。
 
-However, if needed, you can handle the exception inside the [global exception handler](../basics/exception_handling.md) as follows.
+- 所有其他请求会以纯文本形式收到错误。
+
+不过，如有需要，你可以按如下方式在[全局异常处理器](../basics/exception_handling.md) 中处理该异常。
 
 ```ts
 // highlight-start
@@ -214,5 +218,6 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 }
 ```
 
-## Hashing user password
-The `AuthFinder` mixin registers a [beforeSave](https://github.com/adonisjs/auth/blob/main/src/mixins/lucid.ts#L40-L50) hook to automatically hash the user passwords during `INSERT` and `UPDATE` calls. Therefore, you do not have to manually perform password hashing in your models.
+## 对用户密码进行哈希
+
+`AuthFinder` mixin 会注册一个 [beforeSave](https://github.com/adonisjs/auth/blob/main/src/mixins/lucid.ts#L40-L50) 钩子，在 `INSERT` 和 `UPDATE` 调用期间自动对用户的密码进行哈希处理。因此，你无需在模型中手动执行密码哈希。

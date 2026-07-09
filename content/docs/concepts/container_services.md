@@ -1,47 +1,47 @@
 ---
-summary: Learn about container services and how they help in keeping your codebase clean and testable.
+summary: 了解容器服务，以及它们如何帮助你保持代码整洁且可测试。
 ---
 
-# Container services
+# 容器服务
 
-As we discussed in the [IoC container guide](./dependency_injection.md#container-bindings), the container bindings are one of the primary reasons for the IoC container to exists in AdonisJS.
+正如我们在 [IoC 容器指南](./dependency_injection.md#container-bindings) 中所讨论的，容器绑定是 AdonisJS 中 IoC 容器存在的主要原因之一。
 
-Container bindings keep your codebase clean from boilerplate code required to construct objects before they can be used.
+容器绑定让你的代码库摆脱了在使用对象之前构建它们所需的样板代码。
 
-In the following example before you can use the `Database` class, you will have to create an instance of it. Depending the class you are constructing, you might have write a lot of boilerplate code to get all of its dependencies.
+在以下示例中，在使用 `Database` 类之前，你必须先创建它的一个实例。根据你构建的类不同，你可能需要编写大量样板代码来获取它的所有依赖。
 
 ```ts
 import { Database } from '@adonisjs/lucid'
 export const db = new Database(
-  // inject config and other dependencies
+  // 注入 config 及其他依赖
 )
 ```
 
-However, when using an IoC container, you can offload the task of constructing a class to the container and fetch a pre-built instance.
+然而，当使用 IoC 容器时，你可以将构建类的任务交给容器，并获取一个预先构建好的实例。
 
 ```ts
 import app from '@adonisjs/core/services/app'
 const db = await app.container.make('lucid.db')
 ```
 
-## The need for container services
+## 容器服务的必要性
 
-Using the container to resolve pre-configured objects is great. However, using the `container.make` method has its own downsides.
+使用容器来解析预先配置好的对象是很棒的事。不过，使用 `container.make` 方法也有它自身的缺点。
 
-- Editors are good with auto imports. If you attempt to use a variable and the editor can guess the import path of the variable, then it will write the import statement for you. **However, this cannot work with `container.make` calls.**
+- 编辑器擅长自动导入。如果你尝试使用一个变量，并且编辑器能猜出该变量的导入路径，它就会帮你写好导入语句。**但是，这在 `container.make` 调用上无法生效。**
 
-- Using a mix of import statements and `container.make` calls feels unintuitive compared to having a unified syntax for importing/using modules.
+- 混用 import 语句和 `container.make` 调用，相比拥有一套统一的导入/使用模块的语法，会让人感觉不够直观。
 
-To overcome these downsides, we wrap `container.make` calls inside a regular JavaScript module, so you can fetch them using the `import` statement.
+为了克服这些缺点，我们将 `container.make` 调用封装在普通的 JavaScript 模块中，这样你就可以通过 `import` 语句来获取它们。
 
-For example, the `@adonisjs/lucid` package has a file called `services/db.ts` and this file has roughly the following contents.
+例如，`@adonisjs/lucid` 包中有一个名为 `services/db.ts` 的文件，该文件大致包含以下内容。
 
 ```ts
 const db = await app.container.make('lucid.db')
 export { db as default }
 ```
 
-Within your application, you can replace the `container.make` call with an import pointing to the `services/db.ts` file.
+在你的应用中，你可以用指向 `services/db.ts` 文件的 import 语句来替换 `container.make` 调用。
 
 ```ts
 // delete-start
@@ -53,15 +53,15 @@ import db from '@adonisjs/lucid/services/db'
 // insert-end
 ```
 
-As you can see, we are still relying on the container to resolve an instance of the Database class for us. However, with a layer of indirection, we can replace the `container.make` call with a regular `import` statement.
+如你所见，我们仍然依赖容器为我们解析 Database 类的实例。不过，借助一层间接封装，我们可以用普通的 `import` 语句来替换 `container.make` 调用。
 
-**The JavaScript module wrapping the `container.make` calls is known as a Container service.** Almost every package that interacts with the container ships with one or more container services.
+**封装了 `container.make` 调用的 JavaScript 模块被称为容器服务。几乎每个与容器交互的包都会附带一个或多个容器服务。**
 
-## Container services vs. Dependency injection
+## 容器服务 vs. 依赖注入
 
-Container services are an alternative to dependency injection. For example, instead of accepting the `Disk` class as a dependency, you ask the `drive` service to give you a disk instance. Let's look at some code examples.
+容器服务是依赖注入的一种替代方案。例如，与其将 `Disk` 类作为依赖接受，不如让 `drive` 服务为你提供一个磁盘实例。让我们看一些代码示例。
 
-In the following example, we use the `@inject` decorator to inject an instance of the `Disk` class.
+在以下示例中，我们使用 `@inject` 装饰器注入一个 `Disk` 类的实例。
 
 ```ts
 import { Disk } from '@adonisjs/drive'
@@ -87,7 +87,7 @@ export class PostService {
 }
 ```
 
-When using the `drive` service, we call the `drive.use` method to get an instance of `Disk` with `s3` driver.
+当使用 `drive` 服务时，我们调用 `drive.use` 方法来获取一个使用 `s3` 驱动的 `Disk` 实例。
 
 ```ts
 import drive from '@adonisjs/drive/services/main'
@@ -107,17 +107,17 @@ export class PostService {
 }
 ```
 
-Container services are great for keeping your code terse. Whereas, dependency injection creates a loose coupling between different application parts.
+容器服务在保持代码简洁方面表现出色。而依赖注入则在不同应用部分之间创建了松耦合。
 
-Choosing one over the other comes down to your personal choice and the approach you want to take to structure your code.
+选择哪一种取决于你的个人偏好以及你想采用的代码结构方式。
 
-## Testing with container services
+## 使用容器服务进行测试
 
-The outright benefit of dependency injection is the ability to swap dependencies at the time of writing tests.
+依赖注入的显著优势在于能够在编写测试时替换依赖。
 
-To provide a similar testing experience with container services, AdonisJS provides first-class APIs for faking implementations when writing tests.
+为了在使用容器服务时提供类似的测试体验，AdonisJS 提供了一流的 API，用于在编写测试时伪造实现。
 
-In the following example, we call the `drive.fake` method to swap drive disks with an in-memory driver. After a fake is created, any call to the `drive.use` method will receive the fake implementation.
+在以下示例中，我们调用 `drive.fake` 方法，用内存驱动替换 drive 磁盘。一旦创建了伪造对象，任何对 `drive.use` 方法的调用都会收到伪造的实现。
 
 ```ts
 import drive from '@adonisjs/drive/services/main'
@@ -125,7 +125,7 @@ import { PostService } from '#services/post_service'
 
 test('save post', async ({ assert }) => {
   /**
-   * Fake s3 disk
+   * 伪造 s3 磁盘
    */
   drive.fake('s3')
  
@@ -133,20 +133,20 @@ test('save post', async ({ assert }) => {
   await postService.save(post, coverImage)
   
   /**
-   * Write assertions
+   * 编写断言
    */
   assert.isTrue(await drive.use('s3').exists(coverImage.name))
   
   /**
-   * Restore fake
+   * 恢复伪造对象
    */
   drive.restore('s3')
 })
 ```
 
-## Container bindings and services
+## 容器绑定与服务
 
-The following table outlines a list of container bindings and their related services exported by the framework core and first-party packages.
+下表列出了框架核心和官方包导出的容器绑定及其相关服务。
 
 <table>
   <thead>

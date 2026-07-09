@@ -1,10 +1,10 @@
 ---
-summary: Learn about the commands shipped with the AdonisJS framework core and official packages.
+summary: 了解 AdonisJS 框架核心与官方包随附的命令用法。
 ---
 
-# Commands reference
+# 命令参考
 
-In this guide, we cover the usage of all the commands shipped with the framework core and the official packages. You may also view the commands help using the `node ace list` command or the `node ace <command-name> --help` command.
+在本指南中，我们将介绍框架核心和官方包随附的所有命令的用法。你也可以使用 `node ace list` 命令或 `node ace <command-name> --help` 命令查看命令帮助。
 
 ```sh
 node ace list
@@ -12,26 +12,27 @@ node ace list
 
 ![](../ace/ace_help_screen.jpeg)
 
-:::note
+::::note
 
-The output of the help screen is formatted as per the [docopt](http://docopt.org/) standard.
+帮助屏幕的输出是按照 [docopt](http://docopt.org/) 标准格式化的。
 
-:::
+::::
 
 ## serve
-The `serve` uses the [@adonisjs/assembler](https://github.com/adonisjs/assembler?tab=readme-ov-file#dev-server) package to start the AdonisJS application in development environment. You can optionally watch for file changes and restart the HTTP server on every file change.
+
+`serve` 使用 [@adonisjs/assembler](https://github.com/adonisjs/assembler?tab=readme-ov-file#dev-server) 包在开发环境中启动 AdonisJS 应用。你可以选择性地监听文件更改，并在每次文件更改时重启 HTTP 服务器。
 
 ```sh
 node ace serve --hmr
 ```
 
-The `serve` command starts the development server (via the `bin/server.ts` file) as a child process. If you want to pass [node arguments](https://nodejs.org/api/cli.html#options) to the child process, you can define them before the command name.
+`serve` 命令以子进程的方式启动开发服务器（通过 `bin/server.ts` 文件）。如果你想向子进程传递 [node 参数](https://nodejs.org/api/cli.html#options)，可以在命令名称之前定义它们。
 
 ```sh
 node ace --no-warnings --inspect serve --hmr
 ```
 
-Following is the list of available options you can pass to the `serve` command. Alternatively, use the `--help` flag to view the command's help.
+以下是你可以传递给 `serve` 命令的可用选项列表。或者，使用 `--help` 标志查看命令的帮助。
 
 <dl>
 
@@ -43,7 +44,7 @@ Following is the list of available options you can pass to the `serve` command. 
 
 <dd>
 
-Watch the filesystem and reload the server in HMR mode.
+以 HMR 模式监听文件系统并重新加载服务器。
 
 </dd>
 
@@ -55,7 +56,7 @@ Watch the filesystem and reload the server in HMR mode.
 
 <dd>
 
-Watch the filesystem and always restart the process on file change.
+监听文件系统，并在每次文件更改时始终重启进程。
 
 </dd>
 
@@ -67,7 +68,7 @@ Watch the filesystem and always restart the process on file change.
 
 <dd>
 
-Use polling to detect filesystem changes. You might want to use polling when using a Docker container for development.
+使用轮询来检测文件系统的更改。当你使用 Docker 容器进行开发时，可能想要使用轮询。
 
 </dd>
 
@@ -79,7 +80,7 @@ Use polling to detect filesystem changes. You might want to use polling when usi
 
 <dd>
 
-Clear the terminal after every file change and before displaying the new logs. Use the `--no-clear` flag to retain old logs.
+在每次文件更改后、显示新日志之前清空终端。使用 `--no-clear` 标志保留旧日志。
 
 </dd>
 
@@ -91,7 +92,7 @@ Clear the terminal after every file change and before displaying the new logs. U
 
 <dd>
 
-Start the assets bundle development server alongside the AdonisJS HTTP server. Use the `--no-assets` flag to turn off the assets bundler dev server.
+在 AdonisJS HTTP 服务器旁边启动资源打包开发服务器。使用 `--no-assets` 标志关闭资源打包开发服务器。
 
 </dd>
 
@@ -103,7 +104,7 @@ Start the assets bundle development server alongside the AdonisJS HTTP server. U
 
 <dd>
 
-Pass commandline arguments to the asset manager child process. For example, if you use vite, you can define its options as follows.
+向资源管理器子进程传递命令行参数。例如，如果你使用 vite，可以如下定义其选项。
 
 ```sh
 node ace serve --hmr --assets-args="--cors --open"
@@ -114,15 +115,16 @@ node ace serve --hmr --assets-args="--cors --open"
 </dl>
 
 ## build
-The `build` command uses the [@adonisjs/assembler](https://github.com/adonisjs/assembler?tab=readme-ov-file#bundler) package to create the production build of your AdonisJS application. The following steps are performed to generate the build.
 
-See also: [TypeScript build process](../concepts/typescript_build_process.md).
+`build` 命令使用 [@adonisjs/assembler](https://github.com/adonisjs/assembler?tab=readme-ov-file#bundler) 包来创建 AdonisJS 应用的生产构建。生成构建会执行以下步骤。
+
+相关阅读：[TypeScript 构建流程](../concepts/typescript_build_process.md)。
 
 ```sh
 node ace build
 ```
 
-Following is the list of available options you can pass to the `build` command. Alternatively, use the `--help` flag to view the command's help.
+以下是你可以传递给 `build` 命令的可用选项列表。或者，使用 `--help` 标志查看命令的帮助。
 
 <dl>
 
@@ -134,7 +136,7 @@ Following is the list of available options you can pass to the `build` command. 
 
 <dd>
 
-The build command terminates the build process when your project has TypeScript errors. However, you can ignore those errors and finish the build using the `--ignore-ts-errors` flag.
+当你的项目存在 TypeScript 错误时，build 命令会终止构建过程。不过，你可以使用 `--ignore-ts-errors` 标志忽略这些错误并完成构建。
 
 </dd>
 
@@ -146,9 +148,9 @@ The build command terminates the build process when your project has TypeScript 
 
 <dd>
 
-The build command copies the `package.json` file alongside the lock file of the package manager your application is using. 
+build 命令会复制你的应用正在使用的包管理器的 `package.json` 文件以及对应的锁定文件。
 
-We detect the package manager using the [@antfu/install-pkg](https://github.com/antfu/install-pkg) package. However, you can turn off detection by explicitly providing the package manager's name.
+我们使用 [@antfu/install-pkg](https://github.com/antfu/install-pkg) 包检测包管理器。不过，你可以通过显式提供包管理器名称来关闭检测。
 
 </dd>
 
@@ -160,7 +162,7 @@ We detect the package manager using the [@antfu/install-pkg](https://github.com/
 
 <dd>
 
-Bundle frontend assets alongside your backend application. Use the `--no-assets` flag to turn off the assets bundler dev server.
+将前端资源与后端应用一起打包。使用 `--no-assets` 标志关闭资源打包开发服务器。
 
 </dd>
 
@@ -172,7 +174,7 @@ Bundle frontend assets alongside your backend application. Use the `--no-assets`
 
 <dd>
 
-Pass commandline arguments to the asset manager child process. For example, if you use vite, you can define its options as follows.
+向资源管理器子进程传递命令行参数。例如，如果你使用 vite，可以如下定义其选项。
 
 ```sh
 node ace build --assets-args="--sourcemap --debug"
@@ -184,19 +186,19 @@ node ace build --assets-args="--sourcemap --debug"
 
 ## add
 
-The `add` command combines the `npm install <package-name>` and `node ace configure` commands. So, instead of running two separate commands, you can install and configure the package in one go using the `add` command.
+`add` 命令将 `npm install <package-name>` 和 `node ace configure` 命令组合在一起。因此，你无需运行两条独立的命令，而是可以使用 `add` 命令一次性安装并配置该包。
 
-The `add` command will automatically detect the package manager used by your application and use that to install the package. However, you can always opt for a specific package manager using the `--package-manager` CLI flag.
+`add` 命令会自动检测你的应用所使用的包管理器，并使用它来安装该包。不过，你始终可以使用 `--package-manager` CLI 标志选择特定的包管理器。
 
 ```sh
-# Install and configure the @adonisjs/lucid package
+# 安装并配置 @adonisjs/lucid 包
 node ace add @adonisjs/lucid
 
-# Install the package as a development dependency and configure it
+# 以开发依赖方式安装该包并配置它
 node ace add my-dev-package --dev
 ```
 
-If the package can be configured using flags, you can pass them directly to the `add` command. Every unknown flag will be passed down to the `configure` command.
+如果该包可以使用标志进行配置，你可以直接将它们传递给 `add` 命令。每个未知的标志都会被向下传递给 `configure` 命令。
 
 ```sh
 node ace add @adonisjs/lucid --db=sqlite
@@ -212,7 +214,7 @@ node ace add @adonisjs/lucid --db=sqlite
 
 <dd>
 
-Enable verbose mode to display the package installation and configuration logs.
+启用 verbose 模式以显示包的安装和配置日志。
 
 </dd>
 
@@ -224,7 +226,7 @@ Enable verbose mode to display the package installation and configuration logs.
 
 <dd>
 
-Passed down to the `configure` command. Force overwrite files when configuring the package. See the `configure` command for more information.
+向下传递给 `configure` 命令。在配置包时强制覆盖文件。详见 `configure` 命令。
 
 <dt>
 
@@ -234,7 +236,7 @@ Passed down to the `configure` command. Force overwrite files when configuring t
 
 <dd>
 
-Define the package manager to use for installing the package. The value must be `npm`, `pnpm`, `bun` or `yarn`.
+定义用于安装该包的包管理器。值必须是 `npm`、`pnpm`、`bun` 或 `yarn`。
 
 </dd>
 
@@ -246,14 +248,15 @@ Define the package manager to use for installing the package. The value must be 
 
 <dd>
 
-Install the package as a development dependency.
+以开发依赖方式安装该包。
 
 </dd>
 
 </dl>
 
 ## configure
-Configure a package after it has been installed. The command accepts the package name as the first argument.
+
+在安装包之后对其进行配置。该命令接受包名称作为第一个参数。
 
 ```sh
 node ace configure @adonisjs/lucid
@@ -269,7 +272,7 @@ node ace configure @adonisjs/lucid
 
 <dd>
 
-Enable verbose mode to display the package installation logs.
+启用 verbose 模式以显示包的安装日志。
 
 </dd>
 
@@ -281,9 +284,9 @@ Enable verbose mode to display the package installation logs.
 
 <dd>
 
-The stubs system of AdonisJS does not overwrite existing files. For example, if you configure the `@adonisjs/lucid` package and your application already has a `config/database.ts` file, the configure process will not overwrite the existing config file.
+AdonisJS 的 stubs 系统不会覆盖现有文件。例如，如果你配置了 `@adonisjs/lucid` 包，而你的应用已经有一个 `config/database.ts` 文件，那么 configure 过程不会覆盖现有的配置文件。
 
-However, you can force overwrite files using the `--force` flag.
+不过，你可以使用 `--force` 标志强制覆盖文件。
 
 </dd>
 
@@ -291,22 +294,23 @@ However, you can force overwrite files using the `--force` flag.
 
 ## eject
 
-Eject stubs from a given package to your application `stubs` directory. In the following example, we copy the `make/controller` stubs to our application for modification.
+将给定包中的 stubs 导出到你的应用 `stubs` 目录。在以下示例中，我们将 `make/controller` stubs 复制到我们的应用中以进行修改。
 
-See also: [Customizing stubs](../concepts/scaffolding.md#ejecting-stubs)
+相关阅读：[自定义 stubs](../concepts/scaffolding.md#ejecting-stubs)
 
 ```sh
-# Copy stub from @adonisjs/core package
+# 从 @adonisjs/core 包复制 stub
 node ace eject make/controller
 
-# Copy stub from @adonisjs/bouncer package
+# 从 @adonisjs/bouncer 包复制 stub
 node ace eject make/policy --pkg=@adonisjs/bouncer
 ```
 
 ## generate\:key
-Generate a cryptographically secure random key and write to the `.env` file as the `APP_KEY` environment variable.
 
-See also: [App key](../security/encryption.md)
+生成一个加密安全的随机密钥，并作为 `APP_KEY` 环境变量写入 `.env` 文件。
+
+相关阅读：[应用密钥](../security/encryption.md)
 
 ```sh
 node ace generate:key
@@ -322,7 +326,7 @@ node ace generate:key
 
 <dd>
 
-Display the key on the terminal instead of writing it to the `.env` file. By default, the key is written to the env file.
+在终端显示密钥，而不是将其写入 `.env` 文件。默认情况下，密钥会被写入 env 文件。
 
 </dd>
 
@@ -334,7 +338,7 @@ Display the key on the terminal instead of writing it to the `.env` file. By def
 
 <dd>
 
-The `generate:key` command does not write the key to the `.env` file when running your application in production. However, you can use the `--force` flag to override this behavior.
+在应用以生产环境运行时，`generate:key` 命令不会将密钥写入 `.env` 文件。不过，你可以使用 `--force` 标志覆盖此行为。
 
 </dd>
 
@@ -342,21 +346,21 @@ The `generate:key` command does not write the key to the `.env` file when runnin
 
 ## make\:controller
 
-Create a new HTTP controller class. Controllers are created inside the `app/controllers` directory and use the following naming conventions.
+创建一个新的 HTTP 控制器类。控制器创建在 `app/controllers` 目录中，并遵循以下命名约定。
 
-- Form: `plural`
-- Suffix: `controller`
-- Class name example: `UsersController`
-- File name example: `users_controller.ts`
+- 形式：`plural`（复数）
+- 后缀：`controller`
+- 类名示例：`UsersController`
+- 文件名示例：`users_controller.ts`
 
 ```sh
 node ace make:controller users
 ```
 
-You also generate a controller with custom action names, as shown in the following example.
+你也可以像下面的示例一样生成带有自定义操作名称的控制器。
 
 ```sh
-# Generates controller with "index", "show", and "store" methods
+# 生成带有 "index"、"show" 和 "store" 方法的控制器
 node ace make:controller users index show store
 ```
 
@@ -370,7 +374,7 @@ node ace make:controller users index show store
 
 <dd>
 
-Force the controller name to be in singular form.
+强制控制器名称为单数形式。
 
 </dd>
 
@@ -382,7 +386,7 @@ Force the controller name to be in singular form.
 
 <dd>
 
-Generate a controller with methods to perform CRUD operations on a resource.
+生成一个包含对资源执行 CRUD 操作的方法的控制器。
 
 </dd>
 
@@ -394,19 +398,20 @@ Generate a controller with methods to perform CRUD operations on a resource.
 
 <dd>
 
-The `--api` flag is similar to the `--resource` flag. However, it does not define the `create` and the `edit` methods since they are used to display forms.
+`--api` 标志与 `--resource` 标志类似。不过，它不会定义 `create` 和 `edit` 方法，因为它们用于显示表单。
 
 </dd>
 
 </dl>
 
 ## make\:middleware
-Create a new middleware for HTTP requests. Middleware are stored inside the `app/middleware` directory and uses the following naming conventions.
 
-- Form: `singular`
-- Suffix: `middleware`
-- Class name example: `BodyParserMiddleware`
-- File name example: `body_parser_middleware.ts`
+创建一个新的 HTTP 请求中间件。中间件存储在 `app/middleware` 目录中，并遵循以下命名约定。
+
+- 形式：`singular`（单数）
+- 后缀：`middleware`
+- 类名示例：`BodyParserMiddleware`
+- 文件名示例：`body_parser_middleware.ts`
 
 ```sh
 node ace make:middleware bodyparser
@@ -422,7 +427,7 @@ node ace make:middleware bodyparser
 
 <dd>
 
-Skip the [middleware stack](../basics/middleware.md#middleware-stacks) selection prompt by defining the stack explicitly. The value must be `server`, `named`, or `router`.
+通过显式定义栈来跳过 [中间件栈](../basics/middleware.md#middleware-stacks) 选择提示。值必须是 `server`、`named` 或 `router`。
 
 ```sh
 node ace make:middleware bodyparser --stack=router
@@ -433,31 +438,33 @@ node ace make:middleware bodyparser --stack=router
 </dl>
 
 ## make\:event
-Create a new event class. Events are stored inside the `app/events` directory and use the following naming conventions.
 
-- Form: `NA`
-- Suffix: `NA`
-- Class name example: `OrderShipped`
-- File name example: `order_shipped.ts`
-- Recommendation: You must name your events around the lifecycle of an action. For example: `MailSending`, `MailSent`, `RequestCompleted`, and so on.
+创建一个新的事件类。事件存储在 `app/events` 目录中，并遵循以下命名约定。
+
+- 形式：`NA`
+- 后缀：`NA`
+- 类名示例：`OrderShipped`
+- 文件名示例：`order_shipped.ts`
+- 建议：你应当围绕某个操作的生命周期来为事件命名。例如：`MailSending`、`MailSent`、`RequestCompleted` 等等。
 
 ```sh
 node ace make:event orderShipped
 ```
 
 ## make\:validator
-Create a new VineJS validator file. The validators are stored inside the `app/validators` directory, and each file may export multiple validators.
 
-- Form: `singular`
-- Suffix: `NA`
-- File name example: `user.ts`
-- Recommendation: You must create validator files around the resources of your application.
+创建一个新的 VineJS 校验器文件。校验器存储在 `app/validators` 目录中，每个文件可以导出多个校验器。
+
+- 形式：`singular`（单数）
+- 后缀：`NA`
+- 文件名示例：`user.ts`
+- 建议：你应当围绕应用的资源来创建校验器文件。
 
 ```sh
-# A validator for managing a user
+# 用于管理用户的校验器
 node ace make:validator user
 
-# A validator for managing a post
+# 用于管理文章的校验器
 node ace make:validator post
 ```
 
@@ -471,7 +478,7 @@ node ace make:validator post
 
 <dd>
 
-Create a validator file with pre-defined validators for `create` and `update` actions.
+创建一个包含用于 `create` 和 `update` 操作的预定义校验器的校验器文件。
 
 ```sh
 node ace make:validator post --resource
@@ -483,13 +490,13 @@ node ace make:validator post --resource
 
 ## make\:listener
 
-Create a new event listener class. The listener classes are stored inside the `app/listeners` directory and use the following naming conventions.
+创建一个新的事件监听器类。监听器类存储在 `app/listeners` 目录中，并遵循以下命名约定。
 
-- Form: `NA`
-- Suffix: `NA`
-- Class name example: `SendShipmentNotification`
-- File name example: `send_shipment_notification.ts`
-- Recommendation: The event listeners must be named after the action they perform. For example, a listener that sends the shipment notification email should be called `SendShipmentNotification`.
+- 形式：`NA`
+- 后缀：`NA`
+- 类名示例：`SendShipmentNotification`
+- 文件名示例：`send_shipment_notification.ts`
+- 建议：事件监听器应当根据它们所执行的操作来命名。例如，发送发货通知邮件的监听器应命名为 `SendShipmentNotification`。
 
 ```sh
 node ace make:listener sendShipmentNotification
@@ -505,7 +512,7 @@ node ace make:listener sendShipmentNotification
 
 <dd>
 
-Generate an event class alongside the event listener.
+在创建事件监听器的同时生成一个事件类。
 
 ```sh
 node ace make:listener sendShipmentNotification --event=shipment_received
@@ -517,18 +524,18 @@ node ace make:listener sendShipmentNotification --event=shipment_received
 
 ## make\:service
 
-Create a new service class. Service classes are stored inside the `app/services` directory and use the following naming conventions.
+创建一个新的服务类。服务类存储在 `app/services` 目录中，并遵循以下命名约定。
 
-:::note
+::::note
 
-A service has no pre-defined meaning, and you can use it to extract the business logic inside your application. For example, if your application generates a lot of PDFs, you may create a service called `PdfGeneratorService` and reuse it in multiple places.
+服务没有预定义的含义，你可以用它来抽取应用中的业务逻辑。例如，如果你的应用会生成大量 PDF，你可以创建一个名为 `PdfGeneratorService` 的服务，并在多个地方复用它。
 
-:::
+::::
 
-- Form: `singular`
-- Suffix: `service`
-- Class name example: `InvoiceService`
-- File name example: `invoice_service.ts`
+- 形式：`singular`（单数）
+- 后缀：`service`
+- 类名示例：`InvoiceService`
+- 文件名示例：`invoice_service.ts`
 
 ```sh
 node ace make:service invoice
@@ -536,12 +543,12 @@ node ace make:service invoice
 
 ## make\:exception
 
-Create a new [custom exception class](../basics/exception_handling.md#custom-exceptions). Exceptions are stored inside the `app/exceptions` directory.
+创建一个新的 [自定义异常类](../basics/exception_handling.md#custom-exceptions)。异常存储在 `app/exceptions` 目录中。
 
-- Form: `NA`
-- Suffix: `exception`
-- Class name example: `CommandValidationException`
-- File name example: `command_validation_exception.ts`
+- 形式：`NA`
+- 后缀：`exception`
+- 类名示例：`CommandValidationException`
+- 文件名示例：`command_validation_exception.ts`
 
 ```sh
 node ace make:exception commandValidation
@@ -549,27 +556,28 @@ node ace make:exception commandValidation
 
 ## make\:command
 
-Create a new Ace command. By default, the commands are stored inside the `commands` directory at the root of your application.
+创建一个新的 Ace 命令。默认情况下，命令存储在应用根目录的 `commands` 目录中。
 
-Commands from this directory are imported automatically by AdonisJS when you try to execute any Ace command. You may prefix the filename with an `_` to store additional files that are not Ace commands in this directory.
+当你尝试执行任何 Ace 命令时，AdonisJS 会自动导入此目录中的命令。你可以在文件名前加上 `_` 前缀，以在此目录中存储其他非 Ace 命令的文件。
 
-- Form: `NA`
-- Suffix: `NA`
-- Class name example: `ListRoutes`
-- File name example: `list_routes.ts`
-- Recommendation: Commands must be named after the action they perform. For example, `ListRoutes`, `MakeController`, and `Build`.
+- 形式：`NA`
+- 后缀：`NA`
+- 类名示例：`ListRoutes`
+- 文件名示例：`list_routes.ts`
+- 建议：命令应当围绕它们所执行的操作来命名。例如：`ListRoutes`、`MakeController` 和 `Build`。
 
 ```sh
 node ace make:command listRoutes
 ```
 
 ## make\:view
-Create a new Edge.js template file. The templates are created inside the `resources/views` directory.
 
-- Form: `NA`
-- Suffix: `NA`
-- File name example: `posts/view.edge`
-- Recommendation: You must group templates for a resource inside a subdirectory. For example: `posts/list.edge`, `posts/create.edge`, and so on.
+创建一个新的 Edge.js 模板文件。模板创建在 `resources/views` 目录中。
+
+- 形式：`NA`
+- 后缀：`NA`
+- 文件名示例：`posts/view.edge`
+- 建议：你应当将某个资源的模板归组到一个子目录中。例如：`posts/list.edge`、`posts/create.edge` 等等。
 
 ```sh
 node ace make:view posts/create
@@ -578,17 +586,16 @@ node ace make:view posts/list
 
 ## make\:provider
 
-Create a [service provider file](../concepts/service_providers.md). Providers are stored inside the `providers` directory at the root of your application and use the following naming conventions.
+创建一个 [服务提供者文件](../concepts/service_providers.md)。提供者存储在应用根目录的 `providers` 目录中，并遵循以下命名约定。
 
-- Form: `singular`
-- Suffix: `provider`
-- Class name example: `AppProvider`
-- File name example: `app_provider.ts`
+- 形式：`singular`（单数）
+- 后缀：`provider`
+- 类名示例：`AppProvider`
+- 文件名示例：`app_provider.ts`
 
 ```sh
 node ace make:provider app
 ```
-
 
 <dl>
 
@@ -600,7 +607,7 @@ node ace make:provider app
 
 <dd>
 
-Define environments in which the provider should get imported. [Learn more about app environments](../concepts/application.md#environment)
+定义应该导入该提供者的环境。[了解更多关于应用环境的信息](../concepts/application.md#environment)
 
 ```sh
 node ace make:provider app -e=web -e=console
@@ -612,7 +619,7 @@ node ace make:provider app -e=web -e=console
 
 ## make\:preload
 
-Create a new [preload file](../concepts/adonisrc_file.md#preloads). Preload files are stored inside the `start` directory.
+创建一个新的 [预加载文件](../concepts/adonisrc_file.md#preloads)。预加载文件存储在 `start` 目录中。
 
 ```sh
 node ace make:preload view
@@ -628,7 +635,7 @@ node ace make:preload view
 
 <dd>
 
-Define environments in which the preload file should get imported. [Learn more about app environments](../concepts/application.md#environment)
+定义应该导入该预加载文件的环境。[了解更多关于应用环境的信息](../concepts/application.md#environment)
 
 ```sh
 node ace make:preload view app -e=web -e=console
@@ -639,11 +646,12 @@ node ace make:preload view app -e=web -e=console
 </dl>
 
 ## make\:test
-Create a new test file inside the `tests/<suite>` directory.
 
-- Form: NA
-- Suffix: `.spec`
-- File name example: `posts/list.spec.ts`, `posts/update.spec.ts`
+在 `tests/<suite>` 目录中创建一个新的测试文件。
+
+- 形式：NA
+- 后缀：`.spec`
+- 文件名示例：`posts/list.spec.ts`、`posts/update.spec.ts`
 
 ```sh
 node ace make:test --suite=unit
@@ -659,7 +667,7 @@ node ace make:test --suite=unit
 
 <dd>
 
-Define the suite for which you want to create the test file. Otherwise, the command will display a prompt for suite selection.
+定义你要为其创建测试文件的测试套件（suite）。否则，命令将显示一个用于选择套件的提示。
 
 </dd>
 
@@ -667,18 +675,17 @@ Define the suite for which you want to create the test file. Otherwise, the comm
 
 ## make\:mail
 
-Create a new mail class inside the `app/mails` directory. The mail classes are suffixed with the `Notification` keyword. However, you may define a custom suffix using the `--intent` CLI flag.
+在 `app/mails` 目录中创建一个新的邮件类。邮件类以 `Notification` 关键字作为后缀。不过，你可以使用 `--intent` CLI 标志定义自定义后缀。
 
-- Form: NA
-- Suffix: `Intent`
-- Class name example: ShipmentNotification
-- File name example: shipment_notification.ts
+- 形式：NA
+- 后缀：`Intent`
+- 类名示例：ShipmentNotification
+- 文件名示例：shipment_notification.ts
 
 ```sh
 node ace make:mail shipment
 # ./app/mails/shipment_notification.ts
 ```
-
 
 <dl>
 
@@ -690,7 +697,7 @@ node ace make:mail shipment
 
 <dd>
 
-Define a custom intent for the mail.
+为邮件定义自定义意图。
 
 ```sh
 node ace make:mail shipment --intent=confirmation
@@ -706,34 +713,36 @@ node ace make:mail storage --intent=warning
 
 ## make\:policy
 
-Create a new Bouncer policy class. The policies are stored inside the `app/policies` folder and use the following naming conventions.
+创建一个新的 Bouncer 策略类。策略存储在 `app/policies` 文件夹中，并遵循以下命名约定。
 
-- Form: `singular`
-- Suffix: `policy`
-- Class name example: `PostPolicy`
-- File name example: `post_policy.ts`
+- 形式：`singular`（单数）
+- 后缀：`policy`
+- 类名示例：`PostPolicy`
+- 文件名示例：`post_policy.ts`
 
 ```sh
 node ace make:policy post
 ```
 
 ## inspect\:rcfile
-View the contents of the `adonisrc.ts` file after merging the defaults. You may use this command to inspect the available configuration options and override them per your application requirements.
 
-See also: [AdonisRC file](../concepts/adonisrc_file.md)
+在合并默认值之后查看 `adonisrc.ts` 文件的内容。你可以使用此命令来检查可用的配置选项，并根据你的应用需求覆盖它们。
+
+相关阅读：[AdonisRC 文件](../concepts/adonisrc_file.md)
 
 ```sh
 node ace inspect:rcfile
 ```
 
 ## list\:routes
-View list of routes registered by your application. This command will boot your AdonisJS application in the `console` environment.
+
+查看你的应用注册的所有路由列表。该命令会在 `console` 环境中启动你的 AdonisJS 应用。
 
 ```sh
 node ace list:routes
 ```
 
-Also, you can see the routes list from the VSCode activity bar if you are using our [official VSCode extension](https://marketplace.visualstudio.com/items?itemName=jripouteau.adonis-vscode-extension).
+此外，如果你正在使用我们的 [官方 VSCode 扩展](https://marketplace.visualstudio.com/items?itemName=jripouteau.adonis-vscode-extension)，你也可以从 VSCode 活动栏中查看路由列表。
 
 ![](../basics/vscode_routes_list.png)
 
@@ -747,7 +756,7 @@ Also, you can see the routes list from the VSCode activity bar if you are using 
 
 <dd>
 
-View routes as a JSON string. The output will be an array of object.
+以 JSON 字符串形式查看路由。输出将是一个对象数组。
 
 </dd>
 
@@ -759,7 +768,7 @@ View routes as a JSON string. The output will be an array of object.
 
 <dd>
 
-View routes inside a CLI table. By default, we display routes inside a compact, pretty list.
+在 CLI 表格中查看路由。默认情况下，我们以紧凑、美观的列表形式显示路由。
 
 </dd>
 
@@ -771,7 +780,7 @@ View routes inside a CLI table. By default, we display routes inside a compact, 
 
 <dd>
 
-Filter routes list and include the ones using the mentioned middleware. You may use the `*` keyword to include routes using one or more middleware.
+筛选路由列表，只包含使用所指定中间件的路由。你可以使用 `*` 关键字来包含使用一个或多个中间件的路由。
 
 </dd>
 
@@ -783,7 +792,7 @@ Filter routes list and include the ones using the mentioned middleware. You may 
 
 <dd>
 
-Filter routes list and include the ones NOT using the mentioned middleware. You may use the `*` keyword to include routes that do not use any middleware.
+筛选路由列表，只包含**未**使用所指定中间件的路由。你可以使用 `*` 关键字来包含不使用任何中间件的路由。
 
 </dd>
 
@@ -791,15 +800,15 @@ Filter routes list and include the ones NOT using the mentioned middleware. You 
 
 ## env\:add
 
-The `env:add` command allows you to add a new environment variables to the `.env`, `.env.example` files and will also define the validation rules in the `start/env.ts` file. 
+`env:add` 命令允许你向 `.env`、`.env.example` 文件添加一个新的环境变量，并且还会在 `start/env.ts` 文件中定义校验规则。
 
-You can just run the command and it will prompt you for the variable name, value, and validation rules. Or you can pass them as arguments.
+你可以直接运行该命令，它会提示你输入变量名、值和校验规则。或者你也可以将它们作为参数传递。
 
 ```sh
-# Will prompt for the variable name, value, and validation rules
+# 将提示你输入变量名、值和校验规则
 node ace env:add
 
-# Define the variable name, value, and validation rule
+# 定义变量名、值和校验规则
 node ace env:add MY_VARIABLE value --type=string
 ```
 
@@ -813,7 +822,7 @@ node ace env:add MY_VARIABLE value --type=string
 
 <dd>
 
-Define the type of the environment variable. The value must be one of the following: `string`, `boolean`, `number`, `enum`.
+定义环境变量的类型。值必须是以下之一：`string`、`boolean`、`number`、`enum`。
 
 </dd>
 
@@ -825,7 +834,7 @@ Define the type of the environment variable. The value must be one of the follow
 
 <dd>
 
-Define the allowed values for the environment variable when the type is `enum`. 
+当类型为 `enum` 时，定义环境变量的允许值。
 
 ```sh
 node ace env:add MY_VARIABLE foo --type=enum --enum-values=foo --enum-values=bar

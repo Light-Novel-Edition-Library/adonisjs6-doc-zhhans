@@ -1,31 +1,31 @@
 ---
-summary: Learn about the tooling configuration presets used by AdonisJS for TypeScript, Prettier, and ESLint.
+summary: 了解 AdonisJS 用于 TypeScript、Prettier 和 ESLint 的工具配置预设。
 ---
 
-# Tooling config
+# 工具配置
 
-AdonisJS relies heavily on TypeScript, Prettier, and ESLint to have consistency in code, check for errors at build time, and more importantly, have a joyful development experience.
+AdonisJS 重度依赖 TypeScript、Prettier 和 ESLint 来保持代码的一致性、在构建时检查错误，更重要的是，带来愉悦的开发体验。
 
-We have abstracted all our choices inside ready-to-use configuration presets used by all the official packages and by the official starter kits.
+我们已将所有这些选择抽象封装到现成可用的配置预设中，这些预设被所有官方软件包以及官方启动套件所使用。
 
-Continue reading this guide if you want to use the same configuration presets in your Node.js applications written in TypeScript.
+如果你想在自己的 TypeScript 编写的 Node.js 应用中使用相同的配置预设，请继续阅读本指南。
 
 ## TSConfig
 
-The [`@adonisjs/tsconfig`](https://github.com/adonisjs/tooling-config/tree/main/packages/typescript-config) package contains the base configuration for TypeScript projects. We set the TypeScript module system to `NodeNext` and use `TS Node + SWC` for Just-in-Time compilation.
+[`@adonisjs/tsconfig`](https://github.com/adonisjs/tooling-config/tree/main/packages/typescript-config) 软件包包含 TypeScript 项目的基础配置。我们将 TypeScript 的模块系统设置为 `NodeNext`，并使用 `TS Node + SWC` 进行即时（Just-in-Time）编译。
 
-Feel free to explore options inside the [base config file](https://github.com/adonisjs/tooling-config/blob/main/packages/typescript-config/tsconfig.base.json), [application config file](https://github.com/adonisjs/tooling-config/blob/main/packages/typescript-config/tsconfig.app.json), and [package development config file](https://github.com/adonisjs/tooling-config/blob/main/packages/typescript-config/tsconfig.package.json).
+欢迎查看 [base 配置文件](https://github.com/adonisjs/tooling-config/blob/main/packages/typescript-config/tsconfig.base.json)、[application 配置文件](https://github.com/adonisjs/tooling-config/blob/main/packages/typescript-config/tsconfig.app.json) 和 [package development 配置文件](https://github.com/adonisjs/tooling-config/blob/main/packages/typescript-config/tsconfig.package.json) 中的选项。
 
-You can install the package and use it as follows.
+你可以安装该软件包并按如下方式使用它。
 
 ```sh
 npm i -D @adonisjs/tsconfig
 
-# Make sure also to install the following packages
+# 同时请确保安装以下软件包
 npm i -D typescript ts-node-maintained @swc/core
 ```
 
-Extend from the `tsconfig.app.json` file when creating an AdonisJS application. (Comes pre-configured with starter kits).
+在创建 AdonisJS 应用时，从 `tsconfig.app.json` 文件继承。（启动套件已预配置好）。
 
 ```jsonc
 {
@@ -37,7 +37,7 @@ Extend from the `tsconfig.app.json` file when creating an AdonisJS application. 
 }
 ```
 
-Extend from the `tsconfig.package.json` file when creating a package for the AdonisJS ecosystem.
+在创建 AdonisJS 生态的软件包时，从 `tsconfig.package.json` 文件继承。
 
 ```jsonc
 {
@@ -49,19 +49,20 @@ Extend from the `tsconfig.package.json` file when creating a package for the Ado
 }
 ```
 
-## Prettier config
-The [`@adonisjs/prettier-config`](https://github.com/adonisjs/tooling-config/tree/main/packages/prettier-config) package contains the base configuration to auto-format the source code for consistent styling. Feel free to explore configuration options inside the [index.json file](https://github.com/adonisjs/tooling-config/blob/main/packages/prettier-config/index.json).
+## Prettier 配置
 
-You can install the package and use it as follows.
+[`@adonisjs/prettier-config`](https://github.com/adonisjs/tooling-config/tree/main/packages/prettier-config) 软件包包含用于自动格式化源代码以保持风格一致的基础配置。欢迎查看 [index.json 文件](https://github.com/adonisjs/tooling-config/blob/main/packages/prettier-config/index.json) 中的配置选项。
+
+你可以安装该软件包并按如下方式使用它。
 
 ```sh
 npm i -D @adonisjs/prettier-config
 
-# Make sure also to install prettier
+# 同时请确保安装 prettier
 npm i -D prettier
 ```
 
-Define the following property inside the `package.json` file.
+在 `package.json` 文件中定义以下属性。
 
 ```jsonc
 {
@@ -69,7 +70,7 @@ Define the following property inside the `package.json` file.
 }
 ```
 
-Also, create a `.prettierignore` file to ignore specific files and directories.
+此外，创建一个 `.prettierignore` 文件以忽略特定的文件和目录。
 
 ```
 // title: .prettierignore
@@ -77,25 +78,26 @@ build
 node_modules
 ```
 
-## ESLint config
-The [`@adonisjs/eslint-config`](https://github.com/adonisjs/tooling-config/tree/main/packages/eslint-config) package contains the base configuration to apply the linting rules.  Feel free to explore options inside the [base config file](https://github.com/adonisjs/tooling-config/blob/main/packages/eslint-config/presets/ts_base.js), [application config file](https://github.com/adonisjs/tooling-config/blob/main/packages/eslint-config/presets/ts_app.js), and [package development config file](https://github.com/adonisjs/tooling-config/blob/main/packages/eslint-config/presets/ts_package.js).
+## ESLint 配置
 
-You can install the package and use it as follows.
+[`@adonisjs/eslint-config`](https://github.com/adonisjs/tooling-config/tree/main/packages/eslint-config) 软件包包含用于应用 linting 规则的基础配置。欢迎查看 [base 配置文件](https://github.com/adonisjs/tooling-config/blob/main/packages/eslint-config/presets/ts_base.js)、[application 配置文件](https://github.com/adonisjs/tooling-config/blob/main/packages/eslint-config/presets/ts_app.js) 和 [package development 配置文件](https://github.com/adonisjs/tooling-config/blob/main/packages/eslint-config/presets/ts_package.js) 中的选项。
 
-:::note
+你可以安装该软件包并按如下方式使用它。
 
-Our config preset uses the [eslint-plugin-prettier](https://github.com/prettier/eslint-plugin-prettier) to ensure ESLint and Prettier can work together without stepping over each other.
+::::note
 
-:::
+我们的配置预设使用了 [eslint-plugin-prettier](https://github.com/prettier/eslint-plugin-prettier)，以确保 ESLint 和 Prettier 能够协同工作而互不冲突。
+
+::::
 
 ```sh
 npm i -D @adonisjs/eslint-config
 
-# Make sure also to install eslint
+# 同时请确保安装 eslint
 npm i -D eslint
 ```
 
-Extend from the `eslint-config/app` file when creating an AdonisJS application. (Comes pre-configured with starter kits).
+在创建 AdonisJS 应用时，从 `eslint-config/app` 文件继承。（启动套件已预配置好）。
 
 ```json
 // title: package.json
@@ -106,7 +108,7 @@ Extend from the `eslint-config/app` file when creating an AdonisJS application. 
 }
 ```
 
-Extend from the `eslint-config/package` file when creating a package for the AdonisJS ecosystem.
+在创建 AdonisJS 生态的软件包时，从 `eslint-config/package` 文件继承。
 
 ```json
 // title: package.json

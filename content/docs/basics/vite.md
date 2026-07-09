@@ -1,56 +1,56 @@
 ---
-summary: Learn how to use Vite to bundle frontend assets in AdonisJS applications.
+summary: 学习如何在 AdonisJS 应用中使用 Vite 打包前端资源。
 ---
 
 # Vite
 
-AdonisJS uses [Vite](https://vitejs.dev/) to bundle the frontend assets of your applications. We provide an official integration that performs all the heavy lifting required to integrate Vite with a backend framework like AdonisJS. It includes:
+AdonisJS 使用 [Vite](https://vitejs.dev/) 来打包应用的前端资源。我们提供了一个官方集成，它完成了将 Vite 与 AdonisJS 这样的后端框架集成所需的所有繁重工作。它包括：
 
-- Embedding the Vite development server inside AdonisJS.
-- A dedicated Vite plugin to simplify configuration options.
-- Edge helpers and tags to generate URLs for assets processed by Vite.
-- Access to the [Vite Runtime API](https://vitejs.dev/guide/api-vite-runtime.html#vite-runtime-api) to perform server-side rendering (SSR).
+- 将 Vite 开发服务器嵌入 AdonisJS 中。
+- 一个专用的 Vite 插件，用于简化配置选项。
+- 用于为 Vite 处理的资源生成 URL 的 Edge 辅助函数和标签。
+- 访问 [Vite Runtime API](https://vitejs.dev/guide/api-vite-runtime.html#vite-runtime-api) 以执行服务端渲染（SSR）。
 
-Vite is embedded inside the AdonisJS dev server, and every request that should be handled by Vite is proxied to it through an AdonisJS middleware. It allows us to directly access Vite's runtime API to perform server-side rendering (SSR) and manage a single dev server. That also means that assets are served by AdonisJS directly and not by a separate process.
+Vite 被嵌入在 AdonisJS 开发服务器中，每个应由 Vite 处理的请求都会通过 AdonisJS 中间件代理给它。这让我们可以直接访问 Vite 的运行时 API 来执行服务端渲染（SSR），并管理单一的开发服务器。这也意味着资源由 AdonisJS 直接提供，而不是由单独的进程提供。
 
-:::tip
-Still using @adonisjs/vite 2.x ? [See the migration guide](https://github.com/adonisjs/vite/releases/tag/v3.0.0) to upgrade to the latest version.
-:::
+::::tip
+还在使用 @adonisjs/vite 2.x？[查看迁移指南](https://github.com/adonisjs/vite/releases/tag/v3.0.0) 升级到最新版本。
+::::
 
-## Installation
+## 安装
 
-First, make sure to have at least the following versions of AdonisJS installed:
+首先，确保至少安装了以下版本的 AdonisJS：
 
-- `@adonisjs/core`: 6.9.1 or later
-- `@adonisjs/assembler`: 7.7.0 or later
+- `@adonisjs/core`：6.9.1 或更高
+- `@adonisjs/assembler`：7.7.0 或更高
 
-Then install and configure the `@adonisjs/vite` package. The command below installs the package and `vite`, and configures the project by creating the necessary configuration files.
+然后安装并配置 `@adonisjs/vite` 包。下面的命令会安装该包和 `vite`，并通过创建必要的配置文件来配置项目。
 
 ```sh
 // title: npm
 node ace add @adonisjs/vite
 ```
 
-:::disclosure{title="See steps performed by the configure command"}
+::::disclosure{title="查看 configure 命令执行的步骤"}
 
-1. Registers the following service provider inside the `adonisrc.ts` file.
+1. 在 `adonisrc.ts` 文件中注册以下 service provider。
 
     ```ts
     {
       providers: [
-        // ...other providers
+        // ...其他 providers
         () => import('@adonisjs/vite/vite_provider')
       ]
     }
     ```
 
-2. Create `vite.config.ts` and `config/vite.ts` configuration files.
+2. 创建 `vite.config.ts` 和 `config/vite.ts` 配置文件。
 
-3. Create the frontend entry point file, i.e. `resources/js/app.js`.
+3. 创建前端入口点文件，即 `resources/js/app.js`。
 
-:::
+::::
 
-Once done, add the following to your `adonisrc.ts` file.
+完成后，将以下内容添加到你的 `adonisrc.ts` 文件中。
 
 ```ts
 import { defineConfig } from '@adonisjs/core/build/standalone'
@@ -65,18 +65,19 @@ export default defineConfig({
 })
 ```
 
-The `assetsBundler` property is set to `false` to turn off the assets bundler management done by the AdonisJS Assembler.
+将 `assetsBundler` 属性设为 `false`，以关闭由 AdonisJS Assembler 管理的资源打包器。
 
-The `hooks` property registers the `@adonisjs/vite/build_hook` to execute the Vite build process. See [Assembler hooks](../concepts/assembler_hooks.md) for more information.
+`hooks` 属性注册了 `@adonisjs/vite/build_hook` 来执行 Vite 构建过程。详见 [Assembler hooks](../concepts/assembler_hooks.md)。
 
+## 配置
 
-## Configuration
-The setup process creates two configuration files. The `vite.config.ts` file is used to configure the Vite bundler, and `config/vite.ts` is used by AdonisJS on the backend.
+设置过程会创建两个配置文件。`vite.config.ts` 文件用于配置 Vite 打包器，`config/vite.ts` 由 AdonisJS 在后端使用。
 
-### Vite config file
-The `vite.config.ts` file is a regular configuration file used by Vite. Per your project requirements, you can install and register additional Vite plugins inside this file.
+### Vite 配置文件
 
-By default, the `vite.config.ts` file uses the AdonisJS plugin, which accepts the following options.
+`vite.config.ts` 文件是 Vite 使用的常规配置文件。你可以根据项目需求，在该文件中安装并注册额外的 Vite 插件。
+
+默认情况下，`vite.config.ts` 文件使用 AdonisJS 插件，它接受以下选项。
 
 ```ts
 // title: vite.config.ts
@@ -101,9 +102,9 @@ entrypoints
 
 <dd>
 
-The `entrypoints` refers to the entry point file of your frontend codebase. Usually, it will be a JavaScript or a TypeScript file with additional imports. Each entry point will result in a separate output bundle.
+`entrypoints` 指你前端代码库的入口点文件。通常它会是一个带有额外导入的 JavaScript 或 TypeScript 文件。每个入口点都会生成一个独立的输出包。
 
-Also, if needed, you can define multiple entrypoints. For example, an entry point for your user-facing app and another for the admin panel.
+此外，如果需要，你可以定义多个入口点。例如，一个面向用户的 app 入口点，另一个管理后台入口点。
 
 </dd>
 
@@ -113,11 +114,11 @@ buildDirectory
 
 <dd>
 
-The `buildDirectory` option defines a relative path to the output directory. The option value is supplied to Vite as the [`build.outDir`](https://vitejs.dev/config/build-options.html#build-outdir) option.
+`buildDirectory` 选项定义了输出目录的相对路径。该选项的值作为 [`build.outDir`](https://vitejs.dev/config/build-options.html#build-outdir) 选项提供给 Vite。
 
-If you decide to change the default value, make sure also to update the `buildDirectory` path in the `config/vite.ts` file.
+如果你决定更改默认值，请确保同时更新 `config/vite.ts` 文件中的 `buildDirectory` 路径。
 
-**Default: public/assets**
+**默认：public/assets**
 
 </dd>
 
@@ -127,7 +128,7 @@ reload
 
 <dd>
 
-It contains an array of glob patterns to watch and reload the browser on file change. By default, we watch for Edge templates. However, you can configure additional patterns as well.
+它包含一个 glob 模式数组，用于监听文件变化并刷新浏览器。默认情况下，我们监听 Edge 模板。不过，你也可以配置额外的模式。
 
 </dd>
 
@@ -137,17 +138,19 @@ assetsUrl
 
 <dd>
 
-It contains the URL to prefix when generating links for assets in production. If you upload the Vite output to a CDN, then the value of this property should be the CDN server URL.
+它包含在为生产环境生成资源链接时添加前缀的 URL。如果你将 Vite 输出上传到 CDN，那么该属性的值应该是 CDN 服务器 URL。
 
-Ensure you update the backend configuration to use the same `assetsUrl` value.
+确保你更新后端配置以使用相同的 `assetsUrl` 值。
 
 </dd>
+
 </dl>
 
 ---
 
-### AdonisJS config file
-AdonisJS uses the `config/vite.ts` file on the backend to know about the output paths of the Vite build process. 
+### AdonisJS 配置文件
+
+AdonisJS 在后端使用 `config/vite.ts` 文件来了解 Vite 构建过程的输出路径。
 
 ```ts
 // title: config/vite.ts
@@ -169,7 +172,7 @@ buildDirectory
 
 <dd>
 
-It contains the path to the Vite's build output directory. You must also update this backend config if you change the default value inside the `vite.config.ts` file.
+它包含 Vite 构建输出目录的路径。如果你在 `vite.config.ts` 文件中更改了默认值，也必须更新此后端配置。
 
 </dd>
 
@@ -179,7 +182,7 @@ assetsUrl
 
 <dd>
 
-The URL to prefix when generating links for assets in production. If you upload the Vite output to a CDN, then the value of this property should be the CDN server URL.
+为生产环境生成资源链接时添加前缀的 URL。如果你将 Vite 输出上传到 CDN，那么该属性的值应该是 CDN 服务器 URL。
 
 </dd>
 
@@ -189,7 +192,7 @@ scriptAttributes
 
 <dd>
 
-You can use the `scriptAttributes` property to set attributes on the script tags generated using the `@vite` tag. The attributes are a collection of key-value pairs.
+你可以使用 `scriptAttributes` 属性为使用 `@vite` 标签生成的 script 标签设置属性。属性是一组键值对。
 
 ```ts
 // title: config/vite.ts
@@ -209,7 +212,7 @@ styleAttributes
 
 <dd>
 
-You can use the `styleAttributes` property to set attributes on the link tags generated using the `@vite` tag. The attributes are a collection of key-value pairs.
+你可以使用 `styleAttributes` 属性为使用 `@vite` 标签生成的 link 标签设置属性。属性是一组键值对。
 
 ```ts
 // title: config/vite.ts
@@ -220,7 +223,7 @@ defineConfig({
 })
 ```
 
-You can also apply the attributes conditionally by assigning a function to the `styleAttributes` option.
+你还可以通过将函数赋值给 `styleAttributes` 选项来有条件地应用这些属性。
 
 ```ts
 defineConfig({
@@ -238,10 +241,11 @@ defineConfig({
 
 </dl>
 
-## Folder structure for frontend assets
-Technically, AdonisJS does not enforce any folder structure for storing your frontend assets. You can organize them as you like.
+## 前端资源的目录结构
 
-However, we recommend storing frontend assets inside the `resources` folder, with each asset class inside its subdirectory.
+从技术上讲，AdonisJS 并不强制前端资源使用任何目录结构。你可以按照自己喜欢的方式组织它们。
+
+不过，我们建议将前端资源存放在 `resources` 文件夹中，每种资源类别放在其自己的子目录中。
 
 ```
 resources
@@ -251,18 +255,19 @@ resources
 └── images
 ```
 
-The vite output will be in the `public/assets` folder. We choose the `/assets` subdirectory so you can continue using the `public` folder for other static files you wish not to process using Vite.
+Vite 的输出会位于 `public/assets` 文件夹中。我们选择 `/assets` 子目录，这样你还可以继续使用 `public` 文件夹存放其他你不想用 Vite 处理的静态文件。
 
-## Starting the dev server
+## 启动开发服务器
 
-You can start your application as usual, and AdonisJS will automatically proxy the needed requests to Vite.
+你可以像往常一样启动应用，AdonisJS 会自动将所需的请求代理给 Vite。
 
 ```sh
 node ace serve --hmr
 ```
 
-## Including entrypoints in Edge templates
-You can render the script and the style tags for the entrypoints defined inside the `vite.config.ts` file using the `@vite` Edge tag. The tag accepts an array of entrypoints and returns the `script` and the `link` tags.
+## 在 Edge 模板中包含入口点
+
+你可以使用 `@vite` Edge 标签渲染 `vite.config.ts` 文件中定义的入口点对应的 script 和 style 标签。该标签接受一个入口点数组，并返回 `script` 和 `link` 标签。
 
 ```edge
 <!DOCTYPE html>
@@ -280,7 +285,7 @@ You can render the script and the style tags for the entrypoints defined inside 
 </html>
 ```
 
-We recommend importing CSS files inside your JavaScript files and not registering them separately as an entry point. For example:
+我们建议将 CSS 文件导入到你的 JavaScript 文件中，而不是单独将它们注册为一个入口点。例如：
 
 ```
 resources
@@ -295,48 +300,51 @@ resources
 import '../css/app.css'
 ```
 
-## Referencing assets inside Edge templates
-Vite creates a dependency graph of files imported by the entrypoints and auto-updates their paths per the bundled output. However, Vite is unaware of Edge templates and cannot detect their referenced assets.
+## 在 Edge 模板中引用资源
 
-Therefore, we provide an Edge helper you can use to create URLs for files processed by Vite. In the following example:
+Vite 会创建由入口点导入的文件的依赖关系图，并根据打包输出自动更新它们的路径。不过，Vite 并不知道 Edge 模板，也无法检测到它们引用的资源。
 
-- The `asset` helper will return a URL pointing to the Vite dev server during development.
-- Return a URL pointing to the output filename during production.
+因此，我们提供了一个 Edge 辅助函数，你可以用它来为 Vite 处理的文件创建 URL。在下面的示例中：
+
+- `asset` 辅助函数会在开发期间返回一个指向 Vite 开发服务器的 URL。
+- 在生产期间返回指向输出文件名的 URL。
 
 ```edge
 <link rel="stylesheet" href="{{ asset('resources/css/app.css') }}">
 ```
 
 ```html
-// title: Output in development
+// title: 开发环境的输出
 <link rel="stylesheet" href="http://localhost:5173/resources/css/app.css">
 ```
 
 ```html
-// title: Output in production
+// title: 生产环境的输出
 <link rel="stylesheet" href="/assets/app-3bc29777.css">
 ```
 
-## Processing additional assets with Vite
-Vite ignores static assets not imported by the frontend code. It could be static images, fonts, or SVG icons only referenced inside the Edge templates.
+## 使用 Vite 处理额外资源
 
-Therefore, you will have to notify Vite about the existence of these assets using its [Glob imports](https://vitejs.dev/guide/features.html#glob-import) API.
+Vite 会忽略未被前端代码导入的静态资源。这些可能是仅在 Edge 模板中引用的静态图片、字体或 SVG 图标。
 
-In the following example, we ask Vite to process all the files within the `resources/images` directory. This code should be written within an entry point file.
+因此，你需要使用 Vite 的 [Glob imports](https://vitejs.dev/guide/features.html#glob-import) API 通知 Vite 这些资源的存在。
+
+在下面的示例中，我们要求 Vite 处理 `resources/images` 目录中的所有文件。这段代码应写在一个入口点文件中。
 
 ```js
 // title: resources/js/app.js
 import.meta.glob(['../images/**'])
 ```
 
-Now, you can reference the images within your Edge templates as follows.
+现在，你可以像下面这样在 Edge 模板中引用这些图片。
 
 ```edge
 <img src="{{ asset('resources/images/hero.jpg') }}" />
 ```
 
-## Configuring TypeScript
-If you plan to use TypeScript in your frontend codebase, create an additional `tsconfig.json` file inside the `resources` directory. Vite and your code editor will automatically use this config file for the TypeScript source code inside the `resources` directory.
+## 配置 TypeScript
+
+如果你计划在前端代码库中使用 TypeScript，请在 `resources` 目录内创建一个额外的 `tsconfig.json` 文件。Vite 和你的代码编辑器会自动将此配置文件用于 `resources` 目录内的 TypeScript 源代码。
 
 ```json
 // title: resources/tsconfig.json
@@ -345,7 +353,7 @@ If you plan to use TypeScript in your frontend codebase, create an additional `t
   "compilerOptions": {
     "baseUrl": ".",
     "lib": ["DOM"],
-    "jsx": "preserve", // If you are using React
+    "jsx": "preserve", // 如果你在使用 React
     "paths": {
       "@/*": ["./js/*"]
     }
@@ -353,8 +361,9 @@ If you plan to use TypeScript in your frontend codebase, create an additional `t
 }
 ```
 
-## Enabling HMR with React
-To enable [react-refresh](https://www.npmjs.com/package/react-refresh) during development, you must use the `@viteReactRefresh` Edge tag. It should be written before you include the entrypoints using the `@vite` tag.
+## 配合 React 启用 HMR
+
+要在开发期间启用 [react-refresh](https://www.npmjs.com/package/react-refresh)，你必须使用 `@viteReactRefresh` Edge 标签。它应写在使用 `@vite` 标签包含入口点之前。
 
 ```edge
 <!DOCTYPE html>
@@ -373,7 +382,7 @@ To enable [react-refresh](https://www.npmjs.com/package/react-refresh) during de
 </html>
 ```
 
-Once done, you can configure the React plugin as usual in a regular Vite project.
+完成后，你可以像在常规 Vite 项目中一样配置 React 插件。
 
 ```ts
 import { defineConfig } from 'vite'
@@ -392,12 +401,13 @@ export default defineConfig({
 })
 ```
 
-## Deploying assets to a CDN
-After you create the production build using Vite, you can upload the bundled output to a CDN server to serve the files.
+## 将资源部署到 CDN
 
-However, before you do that, you must register the URL of your CDN server with both Vite and AdonisJS so that the output URLs inside the `manifest.json` file or lazy loaded chunks should point to your CDN server.
+使用 Vite 创建生产构建后，你可以将打包输出上传到 CDN 服务器以提供文件。
 
-You must define the `assetsUrl` inside the `vite.config.ts` and `config/vite.ts` files.
+不过，在此之前，你必须在 Vite 和 AdonisJS 中注册你的 CDN 服务器 URL，这样 `manifest.json` 文件或懒加载的 chunk 中的输出 URL 才会指向你的 CDN 服务器。
+
+你必须在 `vite.config.ts` 和 `config/vite.ts` 文件中定义 `assetsUrl`。
 
 ```ts
 // title: vite.config.ts
@@ -431,19 +441,20 @@ const viteBackendConfig = defineConfig({
 export default viteBackendConfig
 ```
 
-## Advanced concepts
+## 进阶概念
 
-### Middleware Mode 
+### 中间件模式
 
-With older versions of AdonisJS, Vite was spawned as a separate process and had its own dev server.
+在 AdonisJS 的旧版本中，Vite 是作为一个单独的进程启动的，并拥有自己的开发服务器。
 
-With the 3.x version, Vite is embedded inside the AdonisJS dev server, and every request that should be handled by Vite are proxied to it through an AdonisJS middleware.
+在 3.x 版本中，Vite 被嵌入到 AdonisJS 开发服务器中，每个应由 Vite 处理的请求都会通过 AdonisJS 中间件代理给它。
 
-The advantages of the middleware mode are that we can directly access Vite's runtime API to perform server-side rendering (SSR) and have a single dev server to manage.
+中间件模式的优势在于，我们可以直接访问 Vite 的运行时 API 来执行服务端渲染（SSR），并且只需管理单一的开发服务器。
 
-You can read more about the middleware mode in the [Vite documentation](https://vitejs.dev/guide/ssr#setting-up-the-dev-server).
+你可以在 [Vite 文档](https://vitejs.dev/guide/ssr#setting-up-the-dev-server) 中阅读更多关于中间件模式的内容。
 
-### Manifest file
-Vite generates the [manifest file](https://vitejs.dev/guide/backend-integration.html) alongside the production build of your assets.
+### Manifest 文件
 
-The manifest file contains the URLs to the assets processed by Vite, and AdonisJS uses this file to create URLs for assets referenced inside the Edge templates either using the `asset` helper or the `@vite` tag.
+Vite 会生成 [manifest 文件](https://vitejs.dev/guide/backend-integration.html)，与你的资源生产构建一起。
+
+manifest 文件包含 Vite 处理的资源的 URL，AdonisJS 使用该文件为 Edge 模板中引用的资源创建 URL，无论这些资源是使用 `asset` 辅助函数还是 `@vite` 标签引用的。

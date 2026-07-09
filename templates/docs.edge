@@ -31,9 +31,7 @@
       @end
 
       @if(file.toc)
-        @component('docs::toc', {
-          carbonAds: siteConfig.carbon_ads
-        })
+        @component('docs::toc')
           @!component('dimer_element', { node: file.toc, pipeline })~
         @end
       @end

@@ -1,9 +1,9 @@
 ---
-summary: AdonisJS offers an application-aware REPL to interact with your application from the command line. 
+summary: AdonisJS 提供了一个应用感知（application-aware）的 REPL，让你可以从命令行与应用交互。
 ---
 
 # REPL
-Like the [Node.js REPL](https://nodejs.org/api/repl.html), AdonisJS offers an application-aware REPL to interact with your application from the command line. You can start the REPL session using the `node ace repl` command.
+与 [Node.js REPL](https://nodejs.org/api/repl.html) 类似，AdonisJS 提供了一个应用感知的 REPL，让你可以从命令行与应用交互。你可以使用 `node ace repl` 命令启动 REPL 会话。
 
 ```sh
 node ace repl
@@ -11,25 +11,25 @@ node ace repl
 
 ![](../ace/ace_repl.png)
 
-On top of a standard Node.js REPL, AdonisJS provides the following features.
+在标准 Node.js REPL 的基础上，AdonisJS 还提供了以下特性。
 
-- Import and execute TypeScript files.
-- Shorthand methods to import container services like the `router`, `helpers`, `hash` service, and so on.
-- Shorthand method to make class instances using the [IoC container](../concepts/dependency_injection.md#constructing-a-tree-of-dependencies).
-- Extensible API to add custom methods and REPL commands.
+- 导入并执行 TypeScript 文件。
+- 用于导入容器服务（如 `router`、`helpers`、`hash` 服务等）的简写方法。
+- 使用 [IoC 容器](../concepts/dependency_injection.md#constructing-a-tree-of-dependencies)创建类实例的简写方法。
+- 可扩展的 API，用于添加自定义方法和 REPL 命令。
 
-## Interacting with REPL
-Once you start the REPL session, you will see an interactive prompt in which you can write valid JavaScript code and press enter to execute it. The output of the code will be printed on the following line.
+## 与 REPL 交互
+一旦启动 REPL 会话，你会看到一个交互式提示符，你可以在其中编写有效的 JavaScript 代码并按回车执行。代码的输出将打印在下一行。
 
-If you want to type multiple lines of code, you can enter into the editor mode by typing the `.editor` command. Press `Ctrl+D` to execute a multiline statement or `Ctrl+C` to cancel and exit the editor mode.
+如果你想输入多行代码，可以通过输入 `.editor` 命令进入编辑器模式。按 `Ctrl+D` 执行多行语句，或按 `Ctrl+C` 取消并退出编辑器模式。
 
 ```sh
 > (js) .editor
 # // Entering editor mode (Ctrl+D to finish, Ctrl+C to cancel)
 ```
 
-### Accessing the result of the last executed command
-If you forget to assign the value of a statement to a variable, you can access it using the `_` variable. For example:
+### 访问上一条执行命令的结果
+如果你忘记将某条语句的值赋给变量，你可以使用 `_` 变量访问它。例如：
 
 ```sh
 > (js) helpers.string.generateRandom(32)
@@ -41,8 +41,8 @@ If you forget to assign the value of a statement to a variable, you can access i
 > (js)
 ```
 
-### Accessing error raised by last executed command
-You can access the exception raised by the previous command using the `_error` variable. For example:
+### 访问上一条执行命令抛出的错误
+你可以使用 `_error` 变量访问上一条命令抛出的异常。例如：
 
 ```sh
 > (js) helpers.string.generateRandom()
@@ -50,31 +50,31 @@ You can access the exception raised by the previous command using the `_error` v
 # 'The value of "size" is out of range. It must be >= 0 && <= 2147483647. Received NaN'
 ```
 
-### Searching through history
-The REPL history is saved in the `.adonisjs_v6_repl_history` file in the user's home directory. 
+### 搜索历史记录
+REPL 历史记录保存在用户主目录下的 `.adonisjs_v6_repl_history` 文件中。
 
-You can loop through the commands from the history by pressing the up arrow `↑` key or pressing `Ctrl+R` to search within the history.
+你可以按上箭头 `↑` 键循环浏览历史记录中的命令，或按 `Ctrl+R` 在历史记录中搜索。
 
-### Exiting from REPL session
-You can exit the REPL session by typing `.exit` or press the `Ctrl+C` twice. AdonisJS will perform a graceful shutdown before closing the REPL session.
+### 退出 REPL 会话
+你可以通过输入 `.exit` 或连按两次 `Ctrl+C` 退出 REPL 会话。AdonisJS 会在关闭 REPL 会话之前执行优雅关闭。
 
-Also, if you modify your codebase, you must exit and restart the REPL session for new changes to pick up.
+此外，如果你修改了代码库，必须退出并重启 REPL 会话，才能使新更改生效。
 
-## Importing modules
-Node.js does not allow using the `import` statements inside the REPL session. Therefore, you must use the dynamic `import` function and assign the output to a variable. For example:
+## 导入模块
+Node.js 不允许在 REPL 会话中使用 `import` 语句。因此，你必须使用动态 `import` 函数，并将输出赋给一个变量。例如：
 
 ```ts
 const { default: User } = await import('#models/user')
 ```
 
-You can use the `importDefault` method to access default export without destructuring the exports.
+你可以使用 `importDefault` 方法访问默认导出，而无需解构导出内容。
 
 ```ts
 const User = await importDefault('#models/user')
 ```
 
-## Helpers methods
-Helper methods are shortcut functions you can execute to perform specific actions. You can view the list of available methods using the `.ls` command.
+## Helper 方法
+Helper 方法是你可以执行以完成特定操作的快捷函数。你可以使用 `.ls` 命令查看可用方法的列表。
 
 ```sh
 > (js) .ls
@@ -93,10 +93,10 @@ clear                 Clear a property from the REPL context
 p                     Promisify a function. Similar to Node.js "util.promisify"
 ```
 
-## Adding custom methods to REPL
-You can add custom methods to the REPL using `repl.addMethod`. The method accepts the name as the first argument and the implementation callback as the second argument.
+## 向 REPL 添加自定义方法
+你可以使用 `repl.addMethod` 向 REPL 添加自定义方法。该方法接受名称作为第一个参数，实现回调作为第二个参数。
 
-For demonstration, let's create a [preload file](../concepts/adonisrc_file.md#preloads) file and define a method to import all models from the `./app/models` directory.
+作为演示，让我们创建一个[预加载文件](../concepts/adonisrc_file.md#preloads)，并定义一个方法从 `./app/models` 目录导入所有模型。
 
 ```sh
 node ace make:preload repl -e=repl
@@ -117,12 +117,12 @@ repl.addMethod('loadModels', async () => {
 })
 ```
 
-You can pass the following options to the `repl.addMethod` method as the third argument.
+你可以将以下选项作为第三个参数传递给 `repl.addMethod` 方法。
 
-- `description`: Human-readable description to display in the help output.
-- `usage`: Define the method usage code snippet. If not set, the method name will be used.
+- `description`：在帮助输出中显示的人类可读描述。
+- `usage`：定义方法用法的代码片段。如果未设置，将使用方法名称。
 
-Once done, you can restart the REPL session and execute the `loadModels` method to import all the models.
+完成后，你可以重启 REPL 会话并执行 `loadModels` 方法以导入所有模型。
 
 ```sh
 node ace repl

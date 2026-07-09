@@ -1,113 +1,114 @@
 ---
-summary: Learn about the authentication system in AdonisJS and how to authenticate users in your application.
+summary: 了解 AdonisJS 中的身份认证系统，以及如何在应用中对用户进行身份认证。
 ---
 
-# Authentication
+# 身份认证
 
-AdonisJS ships with a robust and secure authentication system you can use to log in and authenticate users of your application. Be it a server-rendered application, a SPA client, or a mobile app, you can set up authentication for all of them.
+AdonisJS 自带一套健壮且安全的身份认证系统，可用于登录并认证应用的用户。无论是服务端渲染的应用、SPA 客户端还是移动应用，你都可以为它们配置身份认证。
 
-The authentication package is built around **guards** and **providers**. 
+身份认证软件包围绕**守卫（guards）**和**提供器（providers）**构建。
 
-- Guards are end-to-end implementations of a specific login type. For example, the `session` guard allows you to authenticate users using cookies and session. Meanwhile, the `access_tokens` guard will enable you to authenticate clients using tokens.
+- 守卫是某种特定登录方式的端到端实现。例如，`session` 守卫允许你使用 cookie 和会话来认证用户；而 `access_tokens` 守卫则允许你使用令牌（token）来认证客户端。
 
-- Providers are used to look up users and tokens from a database. You can either use the inbuilt providers or implement your own.
-
-
-:::note
-
-To ensure the security of your applications, we properly hash user passwords and tokens. Moreover, the security primitives of AdonisJS are protected from [timing attacks](https://en.wikipedia.org/wiki/Timing_attack) and [session fixation attacks](https://owasp.org/www-community/attacks/Session_fixation).
+- 提供器（providers）用于从数据库中查找用户和令牌。你可以使用内置的提供器，也可以实现自己的提供器。
 
 
-:::
+::::note
 
-## Features not supported by the Auth package
+为保障应用的安全，我们会对用户密码和令牌进行恰当的哈希处理。此外，AdonisJS 的安全原语能够防范[时序攻击（timing attack）](https://en.wikipedia.org/wiki/Timing_attack) 和[会话固定攻击（session fixation attacks）](https://owasp.org/www-community/attacks/Session_fixation)。
 
-The auth package narrowly focuses on authenticating HTTP requests, and the following features are outside its scope.
 
-- User registration features like **registration forms**, **email verification**, and **account activation**.
-- Account management features like **password recovery** or **email update**.
-- Assigning roles or verifying permissions. Instead, [use bouncer](../security/authorization.md) to implement authorization checks in your application.
+::::
+
+## Auth 软件包不支持的功能
+
+auth 软件包专注于认证 HTTP 请求，以下功能不在其范围内。
+
+- 用户注册相关功能，如**注册表单**、**邮箱验证**和**账户激活**。
+- 账户管理相关功能，如**密码找回**或**邮箱更新**。
+- 分配角色或验证权限。相反，请[使用 bouncer](../security/authorization.md) 在你的应用中实现授权检查。
 
 
 <!-- :::note
 
-**Looking for a fully-fledged user management system?**\
+**在寻找一套功能完备的用户管理系统？**\
 
-Checkout persona. Persona is an official package and a starter kit with a fully-fledged user management system. 
+可以了解一下 persona。Persona 是一个官方软件包，也是一个带有功能完备的用户管理系统的启动套件。
 
-It provides ready-to-use actions for user registration, email management, session tracking, profile management, and 2FA.
+它提供了开箱即用的操作，用于用户注册、邮件管理、会话跟踪、个人资料管理以及 2FA（双因素认证）。
 
-::: -->
+:::: -->
 
 
-## Choosing an auth guard
+## 选择合适的身份认证守卫
 
-The following inbuilt authentication guards provide you with the most straightforward workflow for authenticating users without compromising the security of your applications. Also, you can [build your authentication guards](./custom_auth_guard.md) for custom requirements.
+以下内置的身份认证守卫为你提供了最直接的工作流，在保障应用安全的同时完成用户认证。此外，你也可以为自定义需求[构建自己的身份认证守卫](./custom_auth_guard.md)。
 
-### Session
+### 会话守卫（Session）
 
-The session guard uses the [@adonisjs/session](../basics/session.md) package to track the logged-in user state inside the session store. 
+会话守卫使用 [@adonisjs/session](../basics/session.md) 软件包来在会话存储中跟踪已登录用户的状态。
 
-Sessions and cookies have been on the internet for a long time and work great for most applications. We recommend using the session guard:
+会话和 cookie 已在互联网上存在很长时间，并且对大多数应用来说都表现良好。我们推荐使用会话守卫：
 
-- If you are creating a server-rendered web application.
-- Or, an AdonisJS API with its client on the same top-level domain. For example, `api.example.com` and `example.com`.
+- 如果你正在创建一个服务端渲染的 Web 应用。
+- 或者，一个客户端与 AdonisJS API 位于同一顶级域下的 AdonisJS API。例如，`api.example.com` 和 `example.com`。
 
-### Access tokens
+### 访问令牌守卫（Access tokens）
 
-Access tokens are cryptographically secure random tokens (also known as Opaque access tokens) issued to users after successful login. You may use access tokens for apps where your AdonisJS server cannot write/read cookies. For example:
+访问令牌（access tokens）是在登录成功后颁发给用户的加密安全随机令牌（也称为不透明访问令牌，Opaque access tokens）。你可以将访问令牌用于那些 AdonisJS 服务器无法写入/读取 cookie 的应用。例如：
 
-- A native mobile app.
-- A web application hosted on a different domain than your AdonisJS API server.
+- 原生移动应用。
+- 托管在与你的 AdonisJS API 服务器不同域名上的 Web 应用。
 
-When using access tokens, it becomes the responsibility of your client-side application to store them securely. Access tokens provide unrestricted access to your application (on behalf of a user), and leaking them can lead to security issues.
+使用访问令牌时，安全地存储它们是客户端应用的责任。访问令牌提供了对你的应用（以用户身份）的无限制访问，一旦泄漏可能导致安全问题。
 
-### Basic auth
+### 基础认证守卫（Basic auth）
 
-The basic auth guard is an implementation of the [HTTP authentication framework](https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication), in which the client must pass the user credentials as a base64 encoded string via the `Authorization` header.
+基础认证守卫是 [HTTP 认证框架](https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication) 的一种实现，客户端必须通过 `Authorization` 请求头以 base64 编码字符串的形式传递用户凭据。
 
-There are better ways to implement a secure login system than basic authentication. However, you may use it temporarily while your application is in active development.
+相比于基础认证，有更好的方式来实现安全的登录系统。不过，在应用处于活跃开发阶段时，你可以临时使用它。
 
-## Choosing a user provider
-As covered earlier in this guide, a user provider is responsible for finding users during the authentication process.
+## 选择用户提供器
 
-The user providers are guards specific; for example, The user provider for the session guard is responsible for finding users by their ID, and the user provider for the access tokens guard is also responsible for verifying access tokens.
+正如本指南前面所述，用户提供器（user provider）负责在身份认证过程中查找用户。
 
-We ship with a Lucid user provider for the inbuilt guards, which uses Lucid models to find users, generate tokens, and verify tokens. 
+用户提供器是与守卫相关的；例如，会话守卫的用户提供器负责通过用户 ID 查找用户，而访问令牌守卫的用户提供器还负责验证访问令牌。
 
-<!-- If you are not using Lucid, you must [implement a custom user provider](). -->
+我们为内置守卫提供了一个 Lucid 用户提供器，它使用 Lucid 模型来查找用户、生成令牌以及验证令牌。
 
-## Installation
+<!-- 如果你没有使用 Lucid，则必须[实现一个自定义的用户提供器]()。 -->
 
-The auth system comes pre-configured with the `web` and the `api` starter kits. However, you can install and configure it manually inside an application as follows.
+## 安装
+
+auth 系统已预先配置在 `web` 和 `api` 启动套件中。不过，你也可以按照以下方式在应用中手动安装并配置它。
 
 ```sh
-# Configure with session guard (default)
+# 使用会话守卫配置（默认）
 node ace add @adonisjs/auth --guard=session
 
-# Configure with access tokens guard
+# 使用访问令牌守卫配置
 node ace add @adonisjs/auth --guard=access_tokens
 
-# Configure with basic auth guard
+# 使用基础认证守卫配置
 node ace add @adonisjs/auth --guard=basic_auth
 ```
 
-:::disclosure{title="See steps performed by the add command"}
+::::disclosure{title="查看 add 命令执行的步骤"}
 
-1. Install the `@adonisjs/auth` package using the detected package manager.
+1. 使用检测到的包管理器安装 `@adonisjs/auth` 软件包。
 
-2. Registers the following service provider inside the `adonisrc.ts` file.
+2. 在 `adonisrc.ts` 文件中注册以下服务提供者。
 
     ```ts
     {
       providers: [
-        // ...other providers
+        // ...其他 providers
         () => import('@adonisjs/auth/auth_provider')
       ]
     }
     ```
 
-3. Creates and registers the following middleware inside the `start/kernel.ts` file.
+3. 在 `start/kernel.ts` 文件中创建并注册以下中间件。
 
     ```ts
     router.use([
@@ -118,22 +119,23 @@ node ace add @adonisjs/auth --guard=basic_auth
     ```ts
     router.named({
       auth: () => import('#middleware/auth_middleware'),
-      // only if using the session guard
+      // 仅在使用会话守卫时
       guest: () => import('#middleware/guest_middleware')
     })
     ```
 
-4. Creates the user model inside the `app/models` directory.
-5. Creates database migration for the `users` table.
-6. Creates database migrations for the selected guard.
-:::
+4. 在 `app/models` 目录下创建用户模型。
+5. 为 `users` 表创建数据库迁移。
+6. 为所选守卫创建数据库迁移。
+::::
 
-## The Initialize auth middleware
-During setup, we register the `@adonisjs/auth/initialize_auth_middleware` within your application. The middleware is responsible for creating an instance of the [Authenticator](https://github.com/adonisjs/auth/blob/main/src/authenticator.ts) class and shares it via the `ctx.auth` property with the rest of the request.
+## 初始化身份认证中间件（Initialize auth middleware）
 
-Note that the initialize auth middleware does not authenticate the request or protect the routes. It's used only for initializing the authenticator and sharing it with the rest of the request. You must use the [auth](./session_guard.md#protecting-routes) middleware for protecting routes.
+在设置过程中，我们会在你的应用中注册 `@adonisjs/auth/initialize_auth_middleware`。该中间件负责创建 [Authenticator](https://github.com/adonisjs/auth/blob/main/src/authenticator.ts) 类的实例，并通过 `ctx.auth` 属性将其共享给请求的其余部分。
 
-Also, the same authenticator instance is shared with Edge templates (if your app is using Edge), and you can access it using the `auth` property. For example:
+请注意，初始化身份认证中间件不会对请求进行认证，也不会保护路由。它仅用于初始化认证器（authenticator）并将其共享给请求的其余部分。你必须使用 [auth](./session_guard.md#protecting-routes) 中间件来保护路由。
+
+同时，同一个认证器实例也会共享给 Edge 模板（如果你的应用使用了 Edge），你可以通过 `auth` 属性访问它。例如：
 
 ```edge
 @if(auth.isAuthenticated)
@@ -141,10 +143,11 @@ Also, the same authenticator instance is shared with Edge templates (if your app
 @end
 ```
 
-## Creating the users table
-The `configure` command creates a database migration for the `users` table inside the `database/migrations` directory. Feel free to open this file and make changes per your application requirements.
+## 创建 users 表
 
-By default, the following columns are created.
+`configure` 命令会在 `database/migrations` 目录下为 `users` 表创建一份数据库迁移。你可以自由打开该文件，并根据你的应用需求进行修改。
+
+默认情况下，会创建以下列。
 
 ```ts
 import { BaseSchema } from '@adonisjs/lucid/schema'
@@ -170,10 +173,10 @@ export default class extends BaseSchema {
 }
 ```
 
-Also, update the `User` model if you define, rename, or remove columns from the `users` table.
+此外，如果你对 `users` 表定义、重命名或删除了列，请更新 `User` 模型。
 
-## Next steps
+## 下一步
 
-- Learn how to [verify user credentials](./verifying_user_credentials.md) without compromising the security of your application.
-- Use [session guard](./session_guard.md) for stateful authentication.
-- Use [access tokens guard](./access_tokens_guard.md) for tokens based authentication.
+- 了解如何在不损害应用安全的前提下[验证用户凭据](./verifying_user_credentials.md)。
+- 使用[会话守卫](./session_guard.md) 进行有状态的身份认证。
+- 使用[访问令牌守卫](./access_tokens_guard.md) 进行基于令牌的身份认证。

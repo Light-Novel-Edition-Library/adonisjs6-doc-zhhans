@@ -1,14 +1,14 @@
 ---
-summary: Learn about config providers and how they help you lazily compute the configuration after the application is booted.
+summary: 了解配置服务提供者，以及它们如何在应用启动后帮你懒计算配置。
 ---
 
-# Config providers
+# 配置服务提供者
 
-Some configuration files like (`config/hash.ts`) do not export config as a plain object. Instead, they export a [config provider](https://github.com/adonisjs/core/blob/main/src/config_provider.ts#L16). The config provider provides a transparent API for packages to lazily compute the configuration after the application is booted.
+某些配置文件（如 `config/hash.ts`）并不会将配置作为普通对象导出，而是导出一个[配置服务提供者](https://github.com/adonisjs/core/blob/main/src/config_provider.ts#L16)。配置服务提供者为软件包提供了一套透明的 API，可以在应用启动后懒计算配置。
 
-## Without config providers
+## 不使用配置服务提供者
 
-To understand config providers, let's see what the `config/hash.ts` file would look like if we were not using config providers.
+为了理解配置服务提供者，我们先看看如果不使用配置服务提供者，`config/hash.ts` 文件会是什么样子。
 
 ```ts
 import { Scrypt } from '@adonisjs/core/hash/drivers/scrypt'
@@ -26,9 +26,9 @@ export default {
 }
 ```
 
-So far, so good. Instead of referencing the `scrypt` driver from the `drivers` collection. We are importing it directly and returning an instance using a factory function.
+到目前为止，一切顺利。我们没有从 `drivers` 集合中引用 `scrypt` 驱动，而是直接导入它，并使用工厂函数返回一个实例。
 
-Let's say the `Scrypt` driver needs an instance of the Emitter class to emit an event every time it hashes a value.
+假设 `Scrypt` 驱动需要一个 Emitter 类的实例，以便在每次哈希一个值时发出一个事件。
 
 ```ts
 import { Scrypt } from '@adonisjs/core/hash/drivers/scrypt'
@@ -51,10 +51,11 @@ export default {
 }
 ```
 
-**🚨 The above example will fail** because the AdonisJS [container services](./container_services.md) are unavailable until the application has been booted and the config files are imported before the application boot phase.
+**🚨 上面的示例会失败**，因为 [容器服务](./container_services.md) 在应用启动之前是不可用的，而 config 文件会在应用启动阶段之前被导入。
 
-### Well, that's a problem with AdonisJS architecture 🤷🏻‍♂️
-Not really. Let's not use the container service and create an instance of the Emitter class directly within the config file.
+### 嗯，这是 AdonisJS 架构的问题吗 🤷🏻‍♂️
+
+并非如此。我们不去使用容器服务，而是直接在 config 文件内创建 Emitter 类的实例。
 
 ```ts
 import { Scrypt } from '@adonisjs/core/hash/drivers/scrypt'
@@ -82,9 +83,9 @@ export default {
 }
 ```
 
-Now, we have a new problem. The `emitter` instance we have created for the `Scrypt` driver is not globally available for us to import and listen for events emitted by the driver.
+现在，我们有了一个新问题。我们为 `Scrypt` 驱动创建的 `emitter` 实例并非全局可用，我们无法导入它并监听该驱动发出的事件。
 
-Therefore, you might want to move the construction of the `Emitter` class to its file and export an instance of it. This way, you can pass the emitter instance to the driver and use it to listen to events.
+因此，你可能想把 `Emitter` 类的构建移到它自己的文件里，并导出一个它的实例。这样，你就可以将 emitter 实例传递给驱动，并用它来监听事件。
 
 ```ts
 // title: start/emitter.ts
@@ -118,12 +119,13 @@ export default {
 }
 ```
 
-The above code will work fine. However, you are manually constructing the dependencies your application needs this time. As a result, your application will have a lot of boilerplate code to wire everything together.
+上面的代码可以正常工作。不过，这次你是手动构建了应用所需的依赖。结果就是，你的应用将充斥着大量样板代码来把一切连接起来。
 
-With AdonisJS, we strive to write minimal boilerplate code and use the IoC container for lookup dependencies.
+使用 AdonisJS，我们力求编写最少的样板代码，并使用 IoC 容器来查找依赖。
 
-## With config provider
-Now, let's re-write the `config/hash.ts` file and use a config provider this time. Config provider is a fancy name for a function that accepts an [instance of the Application class](./application.md) and resolves its dependencies using the container.
+## 使用配置服务提供者
+
+现在，让我们重新编写 `config/hash.ts` 文件，这次使用一个配置服务提供者。配置服务提供者是一个花哨的名称，指代一个接受 [Application 类实例](./application.md) 并使用容器解析其依赖的函数。
 
 ```ts
 // highlight-start
@@ -150,9 +152,9 @@ export default {
 }
 ```
 
-Once you use the [hash](../security/hashing.md) service, the config provider for the `scrypt` driver will be executed to resolve its dependencies. As a result, we do not attempt to look up the `emitter` until we use the hash service elsewhere inside our code.
+一旦你使用了 [hash](../security/hashing.md) 服务，就会执行 `scrypt` 驱动的配置服务提供者来解析其依赖。因此，在我们于代码其他地方使用 hash 服务之前，我们不会去查找 `emitter`。
 
-Since config providers are async, you might want to import the `Scrypt` driver lazily via dynamic import.
+由于配置服务提供者是异步的，你可能想通过动态导入懒加载 `Scrypt` 驱动。
 
 ```ts
 import { configProvider } from '@adonisjs/core'
@@ -180,8 +182,9 @@ export default {
 }
 ```
 
-## How do I access the resolved config?
-You may access the resolved config from the service directly. For example, in the case of the hash service, you can get a reference to the resolved config as follows.
+## 如何访问已解析的配置？
+
+你可以直接从服务访问已解析的配置。例如，对于 hash 服务，你可以这样获取已解析配置的引用。
 
 ```ts
 import hash from '@adonisjs/core/services/hash'

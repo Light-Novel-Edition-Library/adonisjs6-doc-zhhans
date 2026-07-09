@@ -1,18 +1,18 @@
 ---
-summary: Assembler hooks are a way of executing code at specific points in the assembler lifecycle. 
+summary: 汇编器钩子是一种在汇编器生命周期的特定节点执行代码的方式。
 ---
 
-# Assembler hooks
+# 汇编器钩子
 
-Assembler hooks are a way of executing code at specific points in the assembler lifecycle. As a reminder, the Assembler is a part of AdonisJS that enables you to launch your dev server, build your application, and run your tests. 
+汇编器钩子是一种在汇编器生命周期的特定节点执行代码的方式。提醒一下，汇编器是 AdonisJS 的一部分，它让你能够启动开发服务器、构建应用并运行测试。
 
-These hooks can be helpful for tasks such as file generation, code compilation, or injecting custom build steps.
+这些钩子对文件生成、代码编译或注入自定义构建步骤之类的任务非常有帮助。
 
-For example, the `@adonisjs/vite` package uses the `onBuildStarting` hook to inject a step where front-end assets are built. So, when you run `node ace build`, the `@adonisjs/vite` package will build your front-end assets before the rest of the build process. This is a good example of how hooks can be used to customize the build process.
+例如，`@adonisjs/vite` 包使用 `onBuildStarting` 钩子来注入一个构建前端资源的步骤。所以，当你运行 `node ace build` 时，`@adonisjs/vite` 包会在其余构建过程之前先构建你的前端资源。这是钩子如何用于自定义构建流程的一个很好的例子。
 
-## Adding a hook
+## 添加钩子
 
-Assembler hooks are defined in the `adonisrc.ts` file, in the `hooks` key :
+汇编器钩子定义在 `adonisrc.ts` 文件的 `hooks` 键中：
 
 ```ts
 import { defineConfig } from '@adonisjs/core/app'
@@ -35,13 +35,13 @@ export default defineConfig({
 })
 ```
 
-Several hooks can be defined for each stage of the assembly lifecycle. Each hook is an array of functions to be executed.
+汇编生命周期的每个阶段都可以定义多个钩子。每个钩子都是一组待执行的函数。
 
-We recommend using dynamic imports to load hooks. It ensures that hooks are not loaded unnecessarily but only when needed. If you write your hook code directly in the `adonisrc.ts` file, this may slow down the start-up of your application.
+我们建议使用动态导入来加载钩子。这样可以确保钩子只在需要时才被加载，而不会在不必要的时机被加载。如果你将钩子代码直接写在 `adonisrc.ts` 文件中，可能会拖慢应用的启动速度。
 
-## Create a hook
+## 创建钩子
 
-A hook is just a simple function. Let's take an example of a hook that is supposed to execute a custom build task.
+钩子只是一个简单的函数。让我们以一个应该执行自定义构建任务的钩子为例。
 
 ```ts
 // title: hooks/on_build_starting.ts
@@ -56,9 +56,9 @@ const buildHook: AssemblerHookHandler = async ({ logger }) => {
 export default buildHook
 ```
 
-Note that the hook must be exported by default.
+注意，该钩子必须通过默认导出导出。
 
-Once this hook has been defined, all you have to do is add it to the `adonisrc.ts` file like this:
+定义好这个钩子后，你只需像下面这样将它添加到 `adonisrc.ts` 文件中：
 
 ```ts
 // title: adonisrc.ts
@@ -73,24 +73,24 @@ export default defineConfig({
 })
 ```
 
-And now, every time you run `node ace build`, the `onBuildStarting` hook will be executed with the custom logic you defined.
+现在，每次你运行 `node ace build` 时，`onBuildStarting` 钩子都会以你定义的自定义逻辑被执行。
 
-## Hooks list
+## 钩子列表
 
-Here's the list of available hooks:
+以下是可用钩子的列表：
 
 ### onBuildStarting
 
-This hook is executed before the build starts. It is helpful for tasks such as file generation or for injecting custom build steps.
+此钩子在构建开始之前执行。它对文件生成或注入自定义构建步骤之类的任务很有帮助。
 
 ### onBuildCompleted
 
-This hook is executed once the build is complete. It can also be used to customize the build process.
+此钩子在构建完成后执行。它也可以用于自定义构建过程。
 
 ### onDevServerStarted
 
-This hook is executed once the Adonis dev server is started. 
+此钩子在 Adonis 开发服务器启动后执行。
 
 ### onSourceFileChanged
 
-This hook is executed each time a source file (included by your `tsconfig.json` ) is modified. Your hook will receive the path of the modified file as an argument.
+此钩子在每次源文件（被你的 `tsconfig.json` 包含）被修改时执行。你的钩子会收到被修改文件的路径作为参数。

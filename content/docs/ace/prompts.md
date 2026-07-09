@@ -1,11 +1,10 @@
 ---
-summary: Prompts are terminal widgets for user input, using the @poppinss/prompts package. They support various types like input, password, and select, and are designed for easy testing integration.
+summary: 交互提示是用于接收用户输入的终端组件，由 @poppinss/prompts 包提供支持。它们支持 input、password、select 等多种类型，并且为测试集成而设计。
 ---
 
+# 交互提示
 
-# Prompts
-
-Prompts are interactive terminal widgets you can use to accept user input. Ace prompts are powered by the [@poppinss/prompts](https://github.com/poppinss/prompts) package, which supports the following prompt types.
+交互提示（prompts）是你可以用来接收用户输入的交互式终端组件。Ace 的交互提示由 [@poppinss/prompts](https://github.com/poppinss/prompts) 包提供支持，它支持以下提示类型。
 
 - input
 - list
@@ -16,13 +15,13 @@ Prompts are interactive terminal widgets you can use to accept user input. Ace p
 - multi-select
 - autocomplete
 
-Ace prompts are built with testing in mind. When writing tests, you may trap prompts and respond to them programmatically.
+Ace 的交互提示在设计时就考虑了测试。在编写测试时，你可以拦截提示并以编程方式对它们作出响应。
 
-See also: [Testing ace commands](../testing/console_tests.md)
+相关阅读：[测试 ace 命令](../testing/console_tests.md)
 
-## Displaying a prompt
+## 显示提示
 
-You may display prompts using the `this.prompt` property available on all Ace commands.
+你可以使用所有 Ace 命令上可用的 `this.prompt` 属性来显示提示。
 
 ```ts
 import { BaseCommand } from '@adonisjs/core/ace'
@@ -36,16 +35,15 @@ export default class GreetCommand extends BaseCommand {
 }
 ```
 
-## Prompt options
+## 提示选项
 
-Following is the list of options accepted by prompts. You may reference this table as the single source of truth.
-
+以下是提示接受的选项列表。你可以将此表作为唯一权威参考。
 
 <table>
 <tr>
-<td width="110px">Option</td>
-<td width="120px">Accepted by</td>
-<td>Description</td>
+<td width="110px">选项</td>
+<td width="120px">被以下接受</td>
+<td>描述</td>
 </tr>
 <tr>
 <td>
@@ -56,13 +54,13 @@ Following is the list of options accepted by prompts. You may reference this tab
 
 <td>
 
-All prompts
+所有提示
 
 </td>
 
 <td>
 
-The default value to use when no value is entered. In the case of `select`, `multiselect`, and `autocomplete` prompts, the value must be the choices array index.
+未输入值时使用的默认值。在 `select`、`multiselect` 和 `autocomplete` 提示中，该值必须是选项数组的索引。
 
 </td>
 </tr>
@@ -76,13 +74,13 @@ The default value to use when no value is entered. In the case of `select`, `mul
 
 <td>
 
-All prompts
+所有提示
 
 </td>
 
 <td>
 
-The unique name for the prompt
+提示的唯一名称
 
 </td>
 </tr>
@@ -96,13 +94,13 @@ The unique name for the prompt
 
 <td>
 
-All prompts
+所有提示
 
 </td>
 
 <td>
 
-The hint text to display next to the prompt
+显示在提示旁边的提示文本
 
 </td>
 </tr>
@@ -113,10 +111,10 @@ The hint text to display next to the prompt
 
 </td>
 
-<td>All prompts</td>
+<td>所有提示</td>
 <td>
 
-Transform the prompt return value. The input value of the `result` method depends on the prompt. For example, the `multiselect` prompt value will be an array of selected choices.
+转换提示的返回值。`result` 方法的输入值取决于提示类型。例如，`multiselect` 提示的值将是一个已选选项的数组。
 
 ```ts
 {
@@ -136,11 +134,11 @@ Transform the prompt return value. The input value of the `result` method depend
 
 </td>
 
-<td>All prompts</td>
+<td>所有提示</td>
 
 <td>
 
-Live format the input value as the user types. The formatting is only applied to the CLI output, not the return value.
+在用户键入时实时格式化输入值。格式化仅应用于 CLI 输出，不影响返回值。
 
 ```ts
 {
@@ -160,11 +158,11 @@ Live format the input value as the user types. The formatting is only applied to
 
 </td>
 
-<td>All prompts</td>
+<td>所有提示</td>
 
 <td>
 
-Validate the user input. Returning `true` from the method will pass the validation. Returning `false` or an error message string will be considered a failure.
+校验用户输入。从方法返回 `true` 将通过校验。返回 `false` 或错误消息字符串将被视为失败。
 
 ```ts
 {
@@ -193,23 +191,22 @@ Validate the user input. Returning `true` from the method will pass the validati
 
 <td>
 
-Limit the number of options to display. You will have to scroll to see the rest of the options.
+限制要显示的选项数量。你需要滚动才能看到其余的选项。
 
 </td>
 </tr>
 </table>
 
+## 文本输入
 
-## Text input
-
-You may render the prompt to accept text input using the `prompt.ask` method. The method accepts the prompt message as the first parameter and the [options object](#prompt-options) as the second parameter.
+你可以使用 `prompt.ask` 方法渲染用于接受文本输入的提示。该方法接受提示消息作为第一个参数，以及 [选项对象](#prompt-options) 作为第二个参数。
 
 ```ts
 await this.prompt.ask('Enter the model name')
 ```
 
 ```ts
-// Validate input
+// 校验输入
 await this.prompt.ask('Enter the model name', {
   validate(value) {
     return value.length > 0
@@ -218,17 +215,17 @@ await this.prompt.ask('Enter the model name', {
 ```
 
 ```ts
-// Default value
+// 默认值
 await this.prompt.ask('Enter the model name', {
   default: 'User'
 })
 ```
 
-## Masked input
+## 掩码输入
 
-As the name suggests, the masked input prompt masks the user input in the terminal. You may display the masked prompt using the `prompt.secure` method.
+顾名思义，掩码输入提示会遮蔽终端中的用户输入。你可以使用 `prompt.secure` 方法显示掩码提示。
 
-The method accepts the prompt message as the first parameter and the [options object](#prompt-options) as the second parameter.
+该方法接受提示消息作为第一个参数，以及 [选项对象](#prompt-options) 作为第二个参数。
 
 ```ts
 await this.prompt.secure('Enter account password')
@@ -244,13 +241,13 @@ await this.prompt.secure('Enter account password', {
 })
 ```
 
-## List of choices
+## 选项列表
 
-You may display a list of choices for a single selection using the `prompt.choice` method. The method accepts the following parameters.
+你可以使用 `prompt.choice` 方法显示用于单选的列表。该方法接受以下参数。
 
-1. Prompt message.
-2. An array of choices.
-3. Optional [options object](#prompt-options).
+1. 提示消息。
+2. 选项数组。
+3. 可选的 [选项对象](#prompt-options)。
 
 ```ts
 await this.prompt.choice('Select package manager', [
@@ -260,7 +257,7 @@ await this.prompt.choice('Select package manager', [
 ])
 ```
 
-To mention a different display value, you can define options as objects. The `name` property is returned as the prompt result, and the `message` property is displayed in the terminal.
+要指定不同的显示值，你可以将选项定义为对象。`name` 属性作为提示结果返回，`message` 属性显示在终端中。
 
 ```ts
 await this.prompt.choice('Select database driver', [
@@ -279,9 +276,9 @@ await this.prompt.choice('Select database driver', [
 ])
 ```
 
-## Multi-select choices
+## 多选选项
 
-You may use the `prompt.multiple` method to allow multiple selections in the choices list. The accepted parameters are the same as the `choice` prompt.
+你可以使用 `prompt.multiple` 方法允许在选项列表中进行多项选择。接受的参数与 `choice` 提示相同。
 
 ```ts
 await this.prompt.multiple('Select database drivers', [
@@ -300,11 +297,11 @@ await this.prompt.multiple('Select database drivers', [
 ])
 ```
 
-## Confirm action
+## 确认操作
 
-You can display a confirmation prompt with `Yes/No` options using the `prompt.confirm` method. The method accepts the prompt message as the first parameter and the [options object](#prompt-options) as the second parameter.
+你可以使用 `prompt.confirm` 方法显示带有 `Yes/No` 选项的确认提示。该方法接受提示消息作为第一个参数，以及 [选项对象](#prompt-options) 作为第二个参数。
 
-The `confirm` prompt returns a boolean value.
+`confirm` 提示返回一个布尔值。
 
 ```ts
 const deleteFiles = await this.prompt.confirm(
@@ -315,7 +312,7 @@ if (deleteFiles) {
 }
 ```
 
-To customize the `Yes/No` options display value, you may use the `prompt.toggle` method. 
+要自定义 `Yes/No` 选项的显示值，你可以使用 `prompt.toggle` 方法。
 
 ```ts
 const deleteFiles = await this.prompt.toggle(
@@ -327,9 +324,9 @@ if (deleteFiles) {
 }
 ```
 
-## Autocomplete
+## 自动补全
 
-The `autocomplete` prompt is a combination of the select and the multi-select prompt, but with the ability to fuzzy search the choices.
+`autocomplete` 提示是 select 和 multi-select 提示的组合，但具备对选项进行模糊搜索的能力。
 
 ```ts
 const selectedCity = await this.prompt.autocomplete(

@@ -1,41 +1,40 @@
 ---
-summary: "AdonisJS is a TypeScript-first web framework for Node.js. You can use it to create a full-stack web application or a JSON API server."
+summary: "AdonisJS 是一个以 TypeScript 为首选语言的 Node.js Web 框架。你可以用它创建全栈 Web 应用或 JSON API 服务。"
 ---
 
-# Introduction
+# 简介
 
-::include{template="partials/introduction_cards"}
+:include{template="partials/introduction_cards"}
 
-## What is AdonisJS?
+## 什么是 AdonisJS？
 
-AdonisJS is a TypeScript-first web framework for Node.js. You can use it to create a full-stack web application or a JSON API server.
+AdonisJS 是一个以 TypeScript 为首选语言的 Node.js Web 框架。你可以用它创建全栈 Web 应用或 JSON API 服务。
 
-At the fundamental level, AdonisJS [provides structure to your applications](../getting_started/folder_structure.md), configures a [seamless TypeScript development environment](../concepts/typescript_build_process.md), configures [HMR](../concepts/hmr.md) for your backend code, and offers a vast collection of well-maintained and extensively documented packages.
+从根本上说，AdonisJS [为你的应用提供了结构](../getting_started/folder_structure.md)，配置了[无缝的 TypeScript 开发环境](../concepts/typescript_build_process.md)，为你的后端代码配置了 [HMR（热模块替换）](../concepts/hmr.md)，并提供大量维护良好、文档齐全的软件包。
 
-We envision teams using AdonisJS **spending less time** on trivial decisions like cherry-picking npm packages for every minor feature, writing glue code, debating for the perfect folder structure, and **spending more time** delivering real-world features critical for the business needs.
+我们希望使用 AdonisJS 的团队能够**少花时间**在琐碎的决策上，比如为每个小功能挑选 npm 包、编写胶水代码、争论完美的目录结构，从而**把更多时间**投入到对业务至关重要的真实功能交付上。
 
-### Frontend agnostic
+### 前端无关
 
-AdonisJS focuses on the backend and lets you choose the frontend stack of your choice.
+AdonisJS 专注于后端，让你可以自由选择喜欢的前端技术栈。
 
-If you like to keep things simple, pair AdonisJS with a [traditional template engine](../views-and-templates/introduction.md) to generate static HTML on the server, create a JSON API for your frontend Vue/React application or use [Inertia](../views-and-templates/inertia.md) to make your favorite frontend framework work together in perfect harmony.
+如果你喜欢保持简单，可以将 AdonisJS 与[传统模板引擎](../views-and-templates/introduction.md)搭配，在服务器端生成静态 HTML；或者为你的 Vue/React 前端应用创建 JSON API；又或者使用 [Inertia](../views-and-templates/inertia.md)，让你喜欢的前端框架完美协同工作。
 
-AdonisJS aims to provide you with batteries to create a robust backend application from scratch. Be it sending emails, validating user input, performing CRUD operations, or authenticating users. We take care of it all.
+AdonisJS 致力于为你提供开箱即用的能力，从零开始创建健壮的后端应用。无论是发送邮件、校验用户输入、执行 CRUD 操作，还是对用户进行身份认证，我们都已为你打理妥当。
 
-### Modern and Type-safe
+### 现代且类型安全
 
-AdonisJS is built on top of modern JavaScript primitives. We use ES modules, Node.js sub-path import aliases, SWC for executing TypeScript source, and Vite for assets bundling.
+AdonisJS 构建于现代 JavaScript 基础之上。我们使用 ES 模块、Node.js 子路径导入别名、SWC 执行 TypeScript 源码，以及 Vite 打包资源。
 
+此外，TypeScript 在框架 API 的设计中扮演着重要角色。例如，AdonisJS 具备：
 
-Also, TypeScript plays a considerable role when designing the framework's APIs. For example, AdonisJS has:
+- [类型安全的事件发射器](../digging_deeper/emitter.md#making-events-type-safe)
+- [类型安全的环境变量](../getting_started/environment_variables.md)
+- [类型安全的校验库](../basics/validation.md)
 
-- [Type-safe event emitter](../digging_deeper/emitter.md#making-events-type-safe)
-- [Type-safe environment variables](../getting_started/environment_variables.md)
-- [Type-safe validation library](../basics/validation.md)
+### 拥抱 MVC
 
-### Embracing MVC
-
-AdonisJS embraces the classic MVC design pattern. You start by defining the routes using the functional JavaScript API, bind controllers to them and write logic to handle the HTTP requests within the controllers.
+AdonisJS 采用经典的 MVC 设计模式。你首先使用函数式 JavaScript API 定义路由，将控制器绑定到路由，并在控制器中编写处理 HTTP 请求的逻辑。
 
 ```ts
 // title: start/routes.ts
@@ -45,7 +44,7 @@ const PostsController = () => import('#controllers/posts_controller')
 router.get('posts', [PostsController, 'index'])
 ```
 
-Controllers can use models to fetch data from the database and render a view (aka template) as a response.
+控制器可以使用模型从数据库获取数据，并渲染一个视图（即模板）作为响应。
 
 ```ts
 // title: app/controllers/posts_controller.ts
@@ -60,7 +59,7 @@ export default class PostsController {
 }
 ```
 
-If you are building an API server, you can replace the view layer with a JSON response. But, the flow of handling and responding to the HTTP requests remains the same.
+如果你正在构建 API 服务，可以用 JSON 响应替换视图层。但处理和响应 HTTP 请求的流程保持不变。
 
 ```ts
 // title: app/controllers/posts_controller.ts
@@ -84,19 +83,20 @@ export default class PostsController {
 }
 ```
 
-## Guides assumptions
+## 本指南的假设
 
-The AdonisJS documentation is written as a reference guide, covering the usage and the API of several packages and modules maintained by the core team.
+AdonisJS 文档以参考指南的形式编写，涵盖了核心团队维护的多个软件包和模块的用法与 API。
 
-**The guide does not teach you how to build an application from scratch**. If you are looking for a tutorial, we recommend starting your journey with [Adocasts](https://adocasts.com/). Tom (the creator of Adocasts) has created some high quality screencasts, helping you to take the first steps with AdonisJS.
+**本指南不会教你如何从零开始构建一个应用**。如果你正在寻找教程，我们推荐从 [Adocasts](https://adocasts.com/) 开启你的旅程。Tom（Adocasts 的创建者）制作了一些高质量的 screencast，帮助你迈出使用 AdonisJS 的第一步。
 
-With that said, the documentation extensively covers the usage of available modules and the inner workings of the framework.
+尽管如此，文档广泛涵盖了可用模块的使用方法以及框架的内部运作机制。
 
-## Recent releases
-Following is the list of recent releases. [Click here](./releases.md) to view all the releases.
+## 近期发布
 
-::include{template="partials/recent_releases"}
+以下是近期发布的版本列表。[点击此处](./releases.md) 查看全部发布版本。
 
-## Sponsors
+:include{template="partials/recent_releases"}
 
-::include{template="partials/sponsors"}
+## 赞助商
+
+:include{template="partials/sponsors"}

@@ -1,45 +1,50 @@
 ---
-summary: Scaffold source files from templates and update TypeScript source code using codemods in AdonisJS
+summary: 在 AdonisJS 中使用模板生成的源文件，并通过 codemod 更新 TypeScript 源代码。
 ---
 
-# Scaffolding and codemods
+# 脚手架生成与 codemod
 
-Scaffolding refers to the process of generating source files from static templates (aka stubs), and codemods refer to updating the TypeScript source code by parsing the AST.
+脚手架生成（Scaffolding）指的是从静态模板（即 stubs）生成源文件的过程，而 codemod 指的是通过解析 AST 来更新 TypeScript 源代码。
 
-AdonisJS uses both to speed up the repetitive tasks of creating new files and configuring packages. In this guide, we will go through the building blocks of Scaffolding and cover the codemods API you can use within Ace commands.
+AdonisJS 同时使用这两者来加速创建新文件和配置软件包的重复性任务。在本指南中，我们将了解脚手架生成的组成部分，并介绍你可以在 Ace 命令中使用的 codemod API。
 
-## Building blocks
+## 组成部分
 
 ### Stubs
-Stubs refers to the templates, that are used to create source files on a given action. For example, The `make:controller` command uses the [controller stub](https://github.com/adonisjs/core/blob/main/stubs/make/controller/main.stub) to create a controller file inside the host project.
+
+Stubs 指的是用于在给定操作时创建源文件的模板。例如，`make:controller` 命令使用 [controller stub](https://github.com/adonisjs/core/blob/main/stubs/make/controller/main.stub) 在宿主项目中创建一个控制器文件。
 
 ### Generators
-Generators enforce a naming convention and generate file, class, or method names based on the pre-defined conventions.
 
-For example, the controller stubs use the [controllerName](https://github.com/adonisjs/application/blob/main/src/generators.ts#L122) and [controllerFileName](https://github.com/adonisjs/application/blob/main/src/generators.ts#L139) generators to create a controller. 
+Generators 强制执行命名约定，并基于预定义的约定生成文件、类或方法名。
 
-Since generators are defined as an object, you can override the existing methods to tweak the conventions. We learn more about that later in this guide.
+例如，controller stub 使用 [controllerName](https://github.com/adonisjs/application/blob/main/src/generators.ts#L122) 和 [controllerFileName](https://github.com/adonisjs/application/blob/main/src/generators.ts#L139) generators 来创建控制器。
+
+由于 generators 是定义为一个对象的，你可以通过覆盖现有方法来调整这些约定。我们会在本指南后面了解更多相关内容。
 
 ### Codemods
-The codemods API comes from the [@adonisjs/assembler](https://github.com/adonisjs/assembler/blob/main/src/code_transformer/main.ts) package, and it uses [ts-morph](https://github.com/dsherret/ts-morph) under the hood.
 
-Since `@adonisjs/assembler` is a development dependency, `ts-morph` does not bloat your project dependencies in production. Also, it means, the codemods APIs are not available in production.
+Codemod API 来自 [@adonisjs/assembler](https://github.com/adonisjs/assembler/blob/main/src/code_transformer/main.ts) 软件包，它在底层使用了 [ts-morph](https://github.com/dsherret/ts-morph)。
 
-The codemods API exposed by AdonisJS are very specific to accomplish high-level tasks like **add a provider to the `.adonisrc.ts` file**, or **register a middleware inside the `start/kernel.ts`** file. Also, these APIs rely on the default naming conventions, so if you make drastic changes to your project, you will not be able to run codemods.
+由于 `@adonisjs/assembler` 是一个开发依赖，`ts-morph` 不会让你的项目依赖在生产环境中变得臃肿。同时，这也意味着 codemod API 在生产环境中不可用。
 
-### Configure command
-The configure command is used to configure an AdonisJS package. Under the hood, this command imports the main entry point file and executes the `configure` method exported by the mentioned package.
+AdonisJS 暴露的 codemod API 非常具体，用于完成诸如**向 `.adonisrc.ts` 文件添加一个 provider**，或**在 `start/kernel.ts` 文件中注册一个中间件**之类的高级任务。此外，这些 API 依赖于默认的命名约定，因此，如果你对项目做了大幅改动，你将无法运行 codemod。
 
-The package's `configure` method receives an instance of the [Configure command](https://github.com/adonisjs/core/blob/main/commands/configure.ts), and therefore, it can access the stubs and codemods API from the command instance directly.
+### Configure 命令
 
-## Using stubs
-Most of the time, you will use stubs within an Ace command or inside the `configure` method of a package you have created. You can initialize the codemods module in both cases via the Ace command's `createCodemods` method. 
+configure 命令用于配置一个 AdonisJS 软件包。在底层，该命令会导入主入口文件，并执行该软件包导出的 `configure` 方法。
 
-The `codemods.makeUsingStub` method creates a source file from a stub template. It accepts the following arguments:
+软件包的 `configure` 方法会接收一个 [Configure 命令](https://github.com/adonisjs/core/blob/main/commands/configure.ts) 的实例，因此，它可以直接从命令实例访问 stub 和 codemod API。
 
-- The URL to the root of the directory where stubs are stored.
-- Relative path from the `STUBS_ROOT` directory to the stub file (including extension).
-- And the data object to share with the stub.
+## 使用 stubs
+
+大多数情况下，你会在 Ace 命令中或你创建的软件包的 `configure` 方法内部使用 stubs。在这两种情况下，你都可以通过 Ace 命令的 `createCodemods` 方法初始化 codemod 模块。
+
+`codemods.makeUsingStub` 方法从一个 stub 模板创建一个源文件。它接受以下参数：
+
+- 存放 stub 的目录根路径的 URL。
+- 从 `STUBS_ROOT` 目录到 stub 文件（含扩展名）的相对路径。
+- 以及要与 stub 共享的数据对象。
 
 ```ts
 // title: Inside a command
@@ -57,16 +62,17 @@ export default class MakeApiResource extends BaseCommand {
 }
 ```
 
-### Stubs templating
-We use [Tempura](https://github.com/lukeed/tempura) template engine to process the stubs with runtime data. Tempura is a super lightweight handlebars-style template engine for JavaScript.
+### Stubs 模板化
 
-:::tip
+我们使用 [Tempura](https://github.com/lukeed/tempura) 模板引擎，配合运行时数据来处理 stubs。Tempura 是一个超轻量级的、类似 handlebars 的 JavaScript 模板引擎。
 
-Since Tempura's syntax is compatible with handlebars, you can set your code editors to use handlebar syntax highlighting with `.stub` files.
+::::tip
 
-:::
+由于 Tempura 的语法与 handlebars 兼容，你可以将你的代码编辑器设置为对 `.stub` 文件使用 handlebar 语法高亮。
 
-In the following example, we create a stub that outputs a JavaScript class. It uses the double curly braces to evaluate runtime values.
+::::
+
+在下面的示例中，我们创建一个输出 JavaScript 类的 stub。它使用双花括号来求值运行时值。
 
 ```handlebars
 export default class {{ modelName }}Resource {
@@ -76,11 +82,11 @@ export default class {{ modelName }}Resource {
 }
 ```
 
-### Using generators
+### 使用 generators
 
-If you execute the above stub right now, it will fail because we have not provided the `modelName` and `modelReference` data properties.
+如果你现在就执行上面的 stub，它会失败，因为我们还没有提供 `modelName` 和 `modelReference` 数据属性。
 
-We recommend computing these properties within the stub using inline variables. This way, the host application can [eject the stub](#ejecting-stubs) and modify the variables.
+我们建议在 stub 内部使用内联变量来计算这些属性。这样，宿主应用可以[导出 stub](#ejecting-stubs) 并修改变量。
 
 ```js
 // insert-start
@@ -96,10 +102,11 @@ export default class {{ modelName }}Resource {
 }
 ```
 
-### Output destination
-Finally, we have to specify the destination path of the file that will be created using the stub. Once again, we specify the destination path within the stub file, as it allows the host application to [eject the stub](#ejecting-stubs) and customize its output destination.
+### 输出目标位置
 
-The destination path is defined using the `exports` function. The function accepts an object and exports it as the output state of the stub. Later, the codemods API uses this object to create the file at the mentioned location.
+最后，我们必须指定将使用 stub 创建的文件的输出目标路径。同样，我们在 stub 文件内部指定目标路径，因为这样宿主应用可以[导出 stub](#ejecting-stubs) 并自定义其输出目标位置。
+
+目标路径使用 `exports` 函数来定义。该函数接受一个对象，并将其作为 stub 的输出状态导出。随后，codemod API 使用该对象在指定位置创建文件。
 
 ```js
 {{#var entity = generators.createEntity('user')}}
@@ -120,8 +127,9 @@ export default class {{ modelName }}Resource {
 }
 ```
 
-### Accepting entity name via command
-Right now, we have hardcoded the entity name as `user` within the stub. However, you should accept it as a command argument and share it with the stub as the template state.
+### 通过命令接收实体名
+
+目前，我们已在 stub 内部将实体名硬编码为 `user`。不过，你应该将它作为命令参数接收，并作为模板状态与 stub 共享。
 
 ```ts
 import { BaseCommand, args } from '@adonisjs/core/ace'
@@ -167,28 +175,30 @@ export default class {{ modelName }}Resource {
 }
 ```
 
-### Global variables
-The following global variables are always shared with a stub.
+### 全局变量
+
+以下全局变量始终会与 stub 共享。
 
 | Variable       | Description                                                                                                                                                         |
 |----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `app`          | Reference to an instance of the [application class](./application.md).                                                                                                |
-| `generators`   | Reference to the [generators module](https://github.com/adonisjs/application/blob/main/src/generators.ts).                                                          |
-| `randomString` | Reference to the [randomString](../references/helpers.md#random) helper function.                                                                               |
-| `string`       | A function to create a [string builder](../references/helpers.md#string-builder) instance. You can use the string builder to apply transformations on a string. |
-| `flags`        | The command-line flags are defined when running the ace command.                                                                                                    |
+| `app`          | 对 [application 类](./application.md) 实例的引用。                                                                                                                     |
+| `generators`   | 对 [generators 模块](https://github.com/adonisjs/application/blob/main/src/generators.ts) 的引用。                                                                     |
+| `randomString` | 对 [randomString](../references/helpers.md#random) 辅助函数的引用。                                                                                                    |
+| `string`       | 一个用于创建 [string builder](../references/helpers.md#string-builder) 实例的函数。你可以使用 string builder 对字符串应用转换。                                          |
+| `flags`        | 运行 ace 命令时定义的命令行标志。                                                                                                                                          |
 
 
-## Ejecting stubs
-You can eject/copy stubs inside an AdonisJS application using the `node ace eject` command. The eject command accepts a path to the original stub file or its parent directory and copies the templates inside the `stubs` directory of your project's root.
+## 导出 stubs
 
-In the following example, we will copy the `make/controller/main.stub` file from the `@adonisjs/core` package.
+你可以使用 `node ace eject` 命令在 AdonisJS 应用内部导出/复制 stubs。eject 命令接受一个指向原始 stub 文件或其父目录的路径，并将模板复制到项目根目录下的 `stubs` 目录中。
+
+在下面的示例中，我们将从 `@adonisjs/core` 软件包复制 `make/controller/main.stub` 文件。
 
 ```sh
 node ace eject make/controller/main.stub
 ```
 
-If you open the stub file, it will have the following contents.
+如果你打开该 stub 文件，它会包含以下内容。
 
 ```js
 {{#var controllerName = generators.controllerName(entity.name)}}
@@ -204,15 +214,15 @@ export default class {{ controllerName }} {
 }
 ```
 
-- In the first two lines, we use the [generators module](https://github.com/adonisjs/application/blob/main/src/generators.ts) to generate the controller class name and the controller file name.
-- From lines 3-7, we [define the destination path](#using-cli-flags-to-customize-stub-output-destination)customizing-the-destination-path) for the controller file using the `exports` function.
-- Finally, we define the contents of the scaffolded controller.
+- 在前两行中，我们使用 [generators 模块](https://github.com/adonisjs/application/blob/main/src/generators.ts) 来生成控制器类名和控制器文件名。
+- 从第 3 到 7 行，我们使用 `exports` 函数为控制器文件[定义目标路径](#using-cli-flags-to-customize-stub-output-destination)（自定义目标路径）。
+- 最后，我们定义了脚手架生成的控制器的内容。
 
-Feel free to modify the stub. Next time, the changes will be picked when you run the `make:controller` command.
+你可以随意修改这个 stub。下次，在你运行 `make:controller` 命令时，这些更改会被采用。
 
-### Ejecting directories
+### 导出目录
 
-You may eject an entire directory of stubs using the `eject` command. Pass the path to the directory, and the command will copy the whole directory.
+你可以使用 `eject` 命令导出一个完整的 stub 目录。传入目录的路径，该命令就会复制整个目录。
 
 ```sh
 # Publish all the make stubs
@@ -222,10 +232,11 @@ node ace eject make
 node ace eject make/controller
 ```
 
-### Using CLI flags to customize stub output destination
-All scaffolding commands share the CLI flags (including unsupported ones) with the stub templates. Therefore, you can use them to create custom workflows or change the output destination.
+### 使用 CLI 标志自定义 stub 输出目标位置
 
-In the following example, we use the `--feature` flag to create a controller inside the mentioned features directory.
+所有脚手架生成命令都会与 stub 模板共享 CLI 标志（包括不支持的标志）。因此，你可以使用它们来创建自定义工作流或更改输出目标位置。
+
+在下面的示例中，我们使用 `--feature` 标志在指定的 features 目录中创建一个控制器。
 
 ```sh
 node ace make:controller invoice --feature=billing
@@ -254,24 +265,27 @@ export default class {{ controllerName }} {
 }
 ```
 
-### Ejecting stubs from other packages
+### 从其他软件包导出 stubs
 
-By default, the `eject` command copies templates from the `@adonisjs/core` package. However, you may copy stubs from other packages using the `--pkg` flag.
+默认情况下，`eject` 命令会从 `@adonisjs/core` 软件包复制模板。不过，你可以使用 `--pkg` 标志从其他软件包复制 stubs。
 
 ```sh
 node ace eject make/migration/main.stub --pkg=@adonisjs/lucid
 ```
 
-### How do you find which stubs to copy?
-You can find a package's stubs by visiting its GitHub repo. We store all the stubs at the root level of the package inside the `stubs` directory.
+### 如何找到要复制哪些 stubs？
 
-## Stubs execution flow
-Here's a visual representation of how we find and execute stubs via the `makeUsingStub` method.
+你可以通过访问某个软件包的 GitHub 仓库来找到它的 stubs。我们将所有的 stubs 存放在该软件包根目录下的 `stubs` 目录中。
+
+## Stubs 执行流程
+
+以下是我们通过 `makeUsingStub` 方法查找并执行 stubs 的可视化表示。
 
 ![](./scaffolding_workflow.png)
 
 ## Codemods API
-The codemods API is powered by [ts-morph](https://github.com/dsherret/ts-morph) and is only available during development. You can lazily instantiate the codemods module using the `command.createCodemods` method. The `createCodemods` method returns an instance of the [Codemods](https://github.com/adonisjs/core/blob/main/modules/ace/codemods.ts) class.
+
+Codemod API 由 [ts-morph](https://github.com/dsherret/ts-morph) 提供动力，并且仅在开发期间可用。你可以使用 `command.createCodemods` 方法惰性实例化 codemod 模块。`createCodemods` 方法会返回一个 [Codemods](https://github.com/adonisjs/core/blob/main/modules/ace/codemods.ts) 类的实例。
 
 ```ts
 import type Configure from '@adonisjs/core/commands/configure'
@@ -282,13 +296,14 @@ export async function configure(command: ConfigureCommand) {
 ```
 
 ### defineEnvValidations
-Define validation rules for environment variables. The method accepts a key-value pair of variables. The `key` is the env variable name, and the `value` is the validation expression as a string.
 
-:::note
-This codemod expects the `start/env.ts` file to exist and must have the `export default await Env.create` method call.
+为环境变量定义校验规则。该方法接受一个键值对形式的变量。`key` 是环境变量名，`value` 是作为字符串的校验表达式。
 
-Also, the codemod does not overwrite the existing validation rule for a given environment variable. This is done to respect in-app modifications.
-:::
+::::note
+该 codemod 要求 `start/env.ts` 文件存在，并且必须包含 `export default await Env.create` 方法调用。
+
+此外，该 codemod 不会覆盖给定环境变量的现有校验规则。这样做是为了尊重应用内部的修改。
+::::
 
 ```ts
 const codemods = await command.createCodemods()
@@ -321,7 +336,8 @@ export default await Env.create(new URL('../', import.meta.url), {
 ```
 
 ### defineEnvVariables
-Add one or multiple new environment variables to the `.env` and `.env.example` files. The method accepts a key-value pair of variables.
+
+向 `.env` 和 `.env.example` 文件添加一个或多个新的环境变量。该方法接受一个键值对形式的变量。
 
 ```ts
 const codemods = await command.createCodemods()
@@ -337,7 +353,7 @@ try {
 }
 ```
 
-Sometimes you may want to **not** insert the variable value in the `.env.example` file. You can do so by using the `omitFromExample` option.
+有时你可能**不**想在 `.env.example` 文件中插入变量值。你可以通过 `omitFromExample` 选项来实现这一点。
 
 ```ts
 const codemods = await command.createCodemods()
@@ -349,16 +365,17 @@ await codemods.defineEnvVariables({
 })
 ```
 
-The above code will insert `MY_NEW_VARIABLE=SOME_VALUE` in the `.env` file and `MY_NEW_VARIABLE=` in the `.env.example` file.
+上面的代码会在 `.env` 文件中插入 `MY_NEW_VARIABLE=SOME_VALUE`，并在 `.env.example` 文件中插入 `MY_NEW_VARIABLE=`。
 
 ### registerMiddleware
-Register AdonisJS middleware to one of the known middleware stacks. The method accepts the middleware stack and an array of middleware to register.
 
-The middleware stack could be one of `server | router | named`.
+将 AdonisJS 中间件注册到某个已知的中间件栈中。该方法接受中间件栈以及要注册的中间件数组。
 
-:::note
-This codemod expects the `start/kernel.ts` file to exist and must have a function call for the middleware stack for which you are trying to register a middleware.
-:::
+中间件栈可以是 `server | router | named` 之一。
+
+::::note
+该 codemod 要求 `start/kernel.ts` 文件存在，并且必须包含你试图注册中间件的中间件栈的函数调用。
+::::
 
 ```ts
 const codemods = await command.createCodemods()
@@ -384,7 +401,7 @@ router.use([
 ])
 ```
 
-You may define named middleware as follows.
+你可以如下定义命名中间件。
 
 ```ts
 const codemods = await command.createCodemods()
@@ -403,11 +420,12 @@ try {
 ```
 
 ### updateRcFile
-Register `providers`, `commands`, define `metaFiles` and `commandAliases` to the `adonisrc.ts` file.
 
-:::note
-This codemod expects the `adonisrc.ts` file to exist and must have an `export default defineConfig` function call.
-:::
+将 `providers`、`commands` 注册到 `adonisrc.ts` 文件，并定义 `metaFiles` 和 `commandAliases`。
+
+::::note
+该 codemod 要求 `adonisrc.ts` 文件存在，并且必须包含 `export default defineConfig` 函数调用。
+::::
 
 ```ts
 const codemods = await command.createCodemods()
@@ -443,11 +461,12 @@ export default defineConfig({
 ```
 
 ### registerJapaPlugin
-Register a Japa plugin to the `tests/bootstrap.ts` file.
 
-:::note
-This codemod expects the `tests/bootstrap.ts` file to exist and must have the `export const plugins: Config['plugins']` export.
-:::
+将一个 Japa 插件注册到 `tests/bootstrap.ts` 文件。
+
+::::note
+该 codemod 要求 `tests/bootstrap.ts` 文件存在，并且必须包含 `export const plugins: Config['plugins']` 导出。
+::::
 
 ```ts
 const codemods = await command.createCodemods()
@@ -485,11 +504,12 @@ export const plugins: Config['plugins'] = [
 ```
 
 ### registerPolicies
-Register AdonisJS bouncer policies to the list of `policies` object exported from the `app/policies/main.ts` file.
 
-:::note
-This codemod expects the `app/policies/main.ts` file to exist and must export a `policies` object from it.
-:::
+将 AdonisJS bouncer 策略注册到从 `app/policies/main.ts` 文件导出的 `policies` 对象列表中。
+
+::::note
+该 codemod 要求 `app/policies/main.ts` 文件存在，并且必须从中导出一个 `policies` 对象。
+::::
 
 ```ts
 const codemods = await command.createCodemods()
@@ -516,11 +536,11 @@ export const policies = {
 
 ### registerVitePlugin
 
-Register a Vite plugin to the `vite.config.ts` file.
+将一个 Vite 插件注册到 `vite.config.ts` 文件。
 
-:::note
-This codemod expects the `vite.config.ts` file to exist and must have the `export default defineConfig` function call.
-:::
+::::note
+该 codemod 要求 `vite.config.ts` 文件存在，并且必须包含 `export default defineConfig` 函数调用。
+::::
 
 ```ts
 const transformer = new CodeTransformer(appRoot)
@@ -555,7 +575,7 @@ export default defineConfig({
 
 ### installPackages
 
-Install one or multiple packages using the detected package manager in the user's project.
+使用在用户项目中检测到的包管理器安装一个或多个软件包。
 
 ```ts
 const codemods = await command.createCodemods()
@@ -573,7 +593,7 @@ try {
 
 ### getTsMorphProject
 
-The `getTsMorphProject` method returns an instance of `ts-morph`. This can be useful when you want to perform custom file transformations that are not covered by the Codemods API.
+`getTsMorphProject` 方法返回一个 `ts-morph` 的实例。当你想要执行 Codemods API 未能覆盖的自定义文件转换时，这会很有用。
 
 ```ts
 const project = await codemods.getTsMorphProject()
@@ -581,4 +601,4 @@ const project = await codemods.getTsMorphProject()
 project.getSourceFileOrThrow('start/routes.ts')
 ```
 
-Make sure to read the [ts-morph documentation](https://ts-morph.com/) to know more about the available APIs.
+请务必阅读 [ts-morph 文档](https://ts-morph.com/) 以了解可用的 API。

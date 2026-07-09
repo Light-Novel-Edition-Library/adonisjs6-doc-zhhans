@@ -1,49 +1,49 @@
 ---
-summary: Available options for SQL libraries and ORMs in AdonisJS applications.
+summary: AdonisJS 应用中可选的 SQL 库与 ORM。
 ---
 
-# SQL and ORMs
+# SQL 与 ORM
 
-SQL databases are popular for storing the application's data in persistent storage. You can use any libraries and ORMs to make SQL queries inside an AdonisJS application.
+SQL 数据库因将应用数据持久化存储而广受欢迎。你可以在 AdonisJS 应用中使用任意库和 ORM 来执行 SQL 查询。
 
-:::note
-The AdonisJS core team built the [Lucid ORM](./lucid.md) but does not force you to use it. You can use any other SQL libraries and ORMs you would like inside an AdonisJS application.
-:::
+::::note
+AdonisJS 核心团队构建了 [Lucid ORM](./lucid.md)，但并不会强制你使用它。你可以在 AdonisJS 应用中使用任何你喜欢的 SQL 库和 ORM。
+::::
 
-## Popular options
+## 常用选项
 
-Following is the list of other popular SQL libraries and ORMs you can use inside an AdonisJS application (just like any other Node.js application).
+以下是在 AdonisJS 应用中（与在任何其他 Node.js 应用中一样）可以使用的其他常用 SQL 库和 ORM 列表。
 
-- [**Lucid**](./lucid.md) is a SQL query builder and an **Active Record ORM** built on top of [Knex](https://knexjs.org) created and maintained by the AdonisJS core team.
-- [**Prisma**](https://prisma.io/orm) Prisma ORM is another popular ORM in the Node.js ecosystem. It has a large community following. It offers intuitive data models, automated migrations, type-safety & auto-completion.
-- [**Kysely**](https://kysely.dev/docs/getting-started) is an end-to-end type safe query builder for Node.js. Kysely is a great fit if you need a lean query builder without any models. We have written an article explaining [how you can integrate Kysely inside an AdonisJS application](https://adonisjs.com/blog/kysely-with-adonisjs).
-- [**Drizzle ORM**](https://orm.drizzle.team/) is used by many AdonisJS developers in our community. We do not have any experience using this ORM, but you might want to check it out and see if it's an excellent fit for your use case.
-- [**Mikro ORM**](https://mikro-orm.io/docs/guide/first-entity) is an underrated ORM in the Node.js ecosystem. MikroORM is a little verbose in comparison to Lucid. However, it is actively maintained and also built on top of Knex.
-- [**TypeORM**](https://typeorm.io) is a popular ORM in the TypeScript ecosystem.
+- [**Lucid**](./lucid.md) 是由 AdonisJS 核心团队创建并维护的 SQL 查询构建器，建立在 [Knex](https://knexjs.org) 之上的**Active Record ORM（活动记录 ORM）**。
+- [**Prisma**](https://prisma.io/orm) Prisma ORM 是 Node.js 生态中另一款流行的 ORM，拥有庞大的社区用户群。它提供直观的数据模型、自动化迁移、类型安全与自动补全。
+- [**Kysely**](https://kysely.dev/docs/getting-started) 是面向 Node.js 的端到端类型安全查询构建器。如果你需要一个不带任何模型的轻量查询构建器，Kysely 是很好的选择。我们写过一篇文章讲解[如何在 AdonisJS 应用中集成 Kysely](https://adonisjs.com/blog/kysely-with-adonisjs)。
+- [**Drizzle ORM**](https://orm.drizzle.team/) 被社区中许多 AdonisJS 开发者所使用。我们没有使用过这款 ORM 的经验，但你可以尝试一下，看看它是否非常适合你的使用场景。
+- [**Mikro ORM**](https://mikro-orm.io/docs/guide/first-entity) 是 Node.js 生态中被低估的 ORM。与 Lucid 相比，MikroORM 略显冗长。不过，它处于活跃维护状态，并且同样构建于 Knex 之上。
+- [**TypeORM**](https://typeorm.io) 是 TypeScript 生态中一款流行的 ORM。
 
-## Using other SQL libraries and ORMs
+## 使用其他 SQL 库和 ORM
 
-When using another SQL library or ORM, you will have to change the configuration of some packages manually.
+使用其他 SQL 库或 ORM 时，你需要手动更改某些软件包的配置。
 
-### Authentication
+### 身份认证
 
-The [AdonisJS authentication module](../authentication/introduction.md) comes with built-in support for Lucid to fetch the authenticated user. When using another SQL library or ORM, you will have to implement the `SessionUserProviderContract` or the `AccessTokensProviderContract` interface to fetch the user.
+[AdonisJS 身份认证模块](../authentication/introduction.md) 内置了对 Lucid 的支持，用于获取已认证的用户。使用其他 SQL 库或 ORM 时，你需要实现 `SessionUserProviderContract` 或 `AccessTokensProviderContract` 接口来获取用户。
 
-Here is an example of how you can implement the `SessionUserProviderContract` interface when using `Kysely`.
+以下是使用 `Kysely` 时如何实现 `SessionUserProviderContract` 接口示例。
 
 ```ts
 import { symbols } from '@adonisjs/auth'
 import type { SessionGuardUser, SessionUserProviderContract } from '@adonisjs/auth/types/session'
-import type { Users } from '../../types/db.js' // Specific to Kysely
+import type { Users } from '../../types/db.js' // 特定于 Kysely
 
 export class SessionKyselyUserProvider implements SessionUserProviderContract<Users> {
   /**
-   * Used by the event emitter to add type information to the events emitted by the session guard.
+   * 供事件发射器使用，为会话守卫发出的事件添加类型信息。
    */   
   declare [symbols.PROVIDER_REAL_USER]: Users
 
   /**
-   * Bridge between the session guard and your provider.
+   * 会话守卫与你的提供器之间的桥接。
    */
   async createUserForGuard(user: Users): Promise<SessionGuardUser<Users>> {
     return {
@@ -57,7 +57,7 @@ export class SessionKyselyUserProvider implements SessionUserProviderContract<Us
   }
 
   /**
-   * Find a user using the user id using your custom SQL library or ORM.
+   * 使用你的自定义 SQL 库或 ORM，通过用户 id 查找用户。
    */
   async findById(identifier: number): Promise<SessionGuardUser<Users> | null> {
     const user = await db
@@ -75,7 +75,7 @@ export class SessionKyselyUserProvider implements SessionUserProviderContract<Us
 }
 ```
 
-Once you have implemented the `UserProvider` interface, you can use it inside your configuration.
+一旦你实现了 `UserProvider` 接口，就可以在配置中使用它。
 
 ```ts
 const authConfig = defineConfig({
@@ -90,7 +90,7 @@ const authConfig = defineConfig({
       
       provider: configProvider.create(async () => {
         const { SessionKyselyUserProvider } = await import(
-          '../app/auth/session_user_provider.js' // Path to the file
+          '../app/auth/session_user_provider.js' // 文件路径
         )
 
         return new SessionKyselyUserProvider()

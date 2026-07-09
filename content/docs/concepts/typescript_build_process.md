@@ -1,48 +1,48 @@
 ---
-summary: Learn about the Typescript build process in AdonisJS 
+summary: 了解 AdonisJS 中的 TypeScript 构建流程 
 ---
 
-# TypeScript build process
+# TypeScript 构建流程
 
-Applications written in TypeScript must be compiled into JavaScript before you can run them in production.
+用 TypeScript 编写的应用必须先编译成 JavaScript，然后才能在生产环境中运行。
 
-Compiling TypeScript source files can be performed using many different build tools. However, with AdonisJS, we stick to the most straightforward approach and use the following time-tested tools.
-
-
-:::note
-
-All the below-mentioned tools come pre-installed as development dependencies with official starter kits.
-
-:::
+编译 TypeScript 源文件可以使用许多不同的构建工具来完成。不过，在 AdonisJS 中，我们坚持最简方案，使用以下经过时间检验的工具。
 
 
-- **[TSC](https://www.typescriptlang.org/docs/handbook/compiler-options.html)** is the TypeScript's official compiler. We use TSC to perform type-checking and create the production build.
+::::note
 
-- **[TS Node Maintained](https://github.com/thetutlage/ts-node-maintained)** is a Just-in-Time compiler for TypeScript. It allows you to execute TypeScript files without compiling them to JavaScript and proves to be a great tool for development.
+以下提到的所有工具都已作为开发依赖随官方启动套件预装。
 
-- **[SWC](https://swc.rs/)** is a TypeScript compiler written in Rust. We use it during development with TS Node to make the JIT process extremely fast.
+::::
+
+
+- **[TSC](https://www.typescriptlang.org/docs/handbook/compiler-options.html)** 是 TypeScript 官方的编译器。我们使用 TSC 来执行类型检查并创建生产构建。
+
+- **[TS Node Maintained](https://github.com/thetutlage/ts-node-maintained)** 是一个用于 TypeScript 的即时（Just-in-Time）编译器。它允许你在无需将 TypeScript 编译成 JavaScript 的情况下执行 TypeScript 文件，是开发过程中的绝佳工具。
+
+- **[SWC](https://swc.rs/)** 是一个用 Rust 编写的 TypeScript 编译器。我们在开发期间配合 TS Node 使用它，让 JIT 过程极其迅速。
 
 | Tool      | Used for                  | Type checking |
 |-----------|---------------------------|---------------|
-| `TSC`     | Creating production build | Yes           |
-| `TS Node` | Development               | No            |
-| `SWC`     | Development               | No            |
+| `TSC`     | 创建生产构建                | Yes           |
+| `TS Node` | 开发                      | No            |
+| `SWC`     | 开发                      | No            |
 
-## Executing TypeScript files without compilation
+## 不编译就执行 TypeScript 文件
 
-You may execute the TypeScript files without compiling them using the `ts-node-maintained/register/esm` hook. For example, you may start the HTTP server by running the following command.
+你可以使用 `ts-node-maintained/register/esm` 钩子在不编译的情况下执行 TypeScript 文件。例如，你可以通过运行以下命令来启动 HTTP 服务器。
 
 ```sh
 node --import=ts-node-maintained/register/esm bin/server.js
 ```
 
-- `--import`: The import flag allows you to specify a module that exports customization hooks for module resolution and loading. For more information refer to the [Node.js customization hooks documentation](https://nodejs.org/docs/latest-v22.x/api/module.html#customization-hooks).
+- `--import`：import 标志允许你指定一个模块，该模块导出用于模块解析和加载的自定义钩子。更多信息请参阅 [Node.js 自定义钩子文档](https://nodejs.org/docs/latest-v22.x/api/module.html#customization-hooks)。
 
-- `ts-node-maintained/register/esm`: The path to the `ts-node-maintained/register/esm` script that registers lifecycle hooks to perform Just-in-Time compilation of TypeScript source to JavaScript.
+- `ts-node-maintained/register/esm`：指向 `ts-node-maintained/register/esm` 脚本的路径，该脚本注册生命周期钩子，以执行将 TypeScript 源代码即时编译为 JavaScript 的过程。
 
-- `bin/server.js`: The path to the AdonisJS HTTP server entry point file. **See also: [A note on file extensions](#a-note-on-file-extensions)**
+- `bin/server.js`：AdonisJS HTTP 服务器入口文件的路径。**另请参阅：[关于文件扩展名的说明](#a-note-on-file-extensions)**
 
-You may repeat this process for other TypeScript files as well. For example:
+你也可以对其他 TypeScript 文件重复此过程。例如：
 
 ```sh
 // title: Run tests
@@ -60,73 +60,73 @@ node --import=ts-node-maintained/register/esm bin/console.ts
 node --import=ts-node-maintained/register/esm path/to/file.ts
 ```
 
-### A note on file extensions
+### 关于文件扩展名的说明
 
-You might have noticed us using the `.js` file extension everywhere, even though the file on disk is saved with the `.ts` file extension.
+你可能已经注意到我们到处都使用 `.js` 文件扩展名，即使磁盘上的文件是以 `.ts` 扩展名保存的。
 
-This is because, with ES modules, TypeScript forces you to use the `.js` extension in imports and when running scripts. You can learn about the thesis behind this choice in [TypeScript documentation](https://www.typescriptlang.org/docs/handbook/modules/theory.html#typescript-imitates-the-hosts-module-resolution-but-with-types).
+这是因为在 ES 模块中，TypeScript 强制你在导入和运行脚本时使用 `.js` 扩展名。你可以在 [TypeScript 文档](https://www.typescriptlang.org/docs/handbook/modules/theory.html#typescript-imitates-the-hosts-module-resolution-but-with-types) 中了解这一选择背后的理论依据。
 
-:::tip
+::::tip
 
-If you are using TypeScript 5.7 or later, you can import TypeScript files using the `.ts` extension. This is made possible by the [path rewriting for relative paths](https://devblogs.microsoft.com/typescript/announcing-typescript-5-7-beta/#path-rewriting-for-relative-paths) feature.
+如果你使用的是 TypeScript 5.7 或更高版本，你可以使用 `.ts` 扩展名导入 TypeScript 文件。这是由[相对路径的路径重写](https://devblogs.microsoft.com/typescript/announcing-typescript-5-7-beta/#path-rewriting-for-relative-paths)特性实现的。
 
-Since some runtimes allow you to run TypeScript code "in-place" and require the `.ts` extension, you may prefer to already use `.ts` extension for future compatibility.
+由于某些运行时允许你"原地"运行 TypeScript 代码并要求使用 `.ts` 扩展名，为了未来的兼容性，你可能更倾向于已经使用 `.ts` 扩展名。
 
-:::
+::::
 
-## Running the development server
+## 运行开发服务器
 
-Instead of running the `bin/server.js` file directly, we recommend using the `serve` command for the following reasons.
+我们建议不要直接运行 `bin/server.js` 文件，而是使用 `serve` 命令，原因如下。
 
-- The command includes a file watcher and restarts the development server on file change.
-- The `serve` command detects the frontend assets bundler your app is using and starts its development server. For example, If you have a `vite.config.js` file in your project root, the `serve` command will start the `vite` dev server.
+- 该命令包含一个文件监视器，会在文件变更时重启开发服务器。
+- `serve` 命令会检测你的应用正在使用的前端资源打包器，并启动它的开发服务器。例如，如果你的项目根目录中有一个 `vite.config.js` 文件，`serve` 命令就会启动 `vite` 开发服务器。
 
 ```sh
 node ace serve --watch
 ```
 
-You may pass arguments to the Vite dev server using the `--assets-args` command line flag.
+你可以使用 `--assets-args` 命令行标志向 Vite 开发服务器传递参数。
 
 ```sh
 node ace serve --watch --assets-args="--debug --base=/public"
 ```
 
-You may use the `--no-assets` flag to disable the Vite dev server.
+你可以使用 `--no-assets` 标志来禁用 Vite 开发服务器。
 
 ```sh
 node ace serve --watch --no-assets
 ```
 
-### Passing options to the Node.js commandline
+### 向 Node.js 命令行传递选项
 
-The `serve` command starts the development server `(bin/server.ts file)` as a child process. If you want to pass [node arguments](https://nodejs.org/api/cli.html#options) to the child process, you can define them before the command name.
+`serve` 命令会将开发服务器（`bin/server.ts` 文件）作为一个子进程启动。如果你想向该子进程传递 [node 参数](https://nodejs.org/api/cli.html#options)，可以在命令名之前定义它们。
 
 ```sh
 node ace --no-warnings --inspect serve --watch
 ```
 
-## Creating production build
+## 创建生产构建
 
-The production build of your AdonisJS application is created using the `node ace build` command. The `build` command performs the following operations to create a [**standalone JavaScript application**](#what-is-a-standalone-build) inside the `./build` directory.
+你的 AdonisJS 应用的生产构建是使用 `node ace build` 命令创建的。`build` 命令执行以下操作，以在 `./build` 目录中创建一个[**独立的 JavaScript 应用**](#what-is-a-standalone-build)。
 
-- Remove the existing `./build` folder (if any).
-- Rewrite the `ace.js` file **from scratch** to remove the `ts-node/esm` loader. 
-- Compile frontend assets using Vite (if configured).
-- Compile TypeScript source code to JavaScript using [`tsc`](https://www.typescriptlang.org/docs/handbook/compiler-options.html).
-- Copy non-TypeScript files registered under the [`metaFiles`](../concepts/adonisrc_file.md#metafiles) array to the `./build` folder.
-- Copy the `package.json` and `package-lock.json/yarn.lock` files to the `./build` folder.
+- 删除已存在的 `./build` 文件夹（如果有的话）。
+- 从头**重写** `ace.js` 文件，以移除 `ts-node/esm` 加载器。
+- 使用 Vite 编译前端资源（如果已配置）。
+- 使用 [`tsc`](https://www.typescriptlang.org/docs/handbook/compiler-options.html) 将 TypeScript 源代码编译为 JavaScript。
+- 将注册在 [`metaFiles`](../concepts/adonisrc_file.md#metafiles) 数组下的非 TypeScript 文件复制到 `./build` 文件夹。
+- 将 `package.json` 和 `package-lock.json/yarn.lock` 文件复制到 `./build` 文件夹。
 
-:::warning
-Any modifications to the `ace.js` file will be lost during the build process since the file is rewritten from scratch. If you want to have any additional code that runs before Ace starts, you should instead do it inside the `bin/console.ts` file.
-:::
+::::warning
+对 `ace.js` 文件的任何修改都会在构建过程中丢失，因为该文件是从头重写的。如果你想要在 Ace 启动之前运行任何额外的代码，应该改为在 `bin/console.ts` 文件中完成。
+::::
 
-And that is all!
+就是这样！
 
 ```sh
 node ace build
 ```
 
-Once the build has been created, you can `cd` into the `build` folder, install production dependencies, and run your application.
+构建完成后，你可以 `cd` 进入 `build` 文件夹，安装生产依赖，并运行你的应用。
 
 ```sh
 cd build
@@ -138,22 +138,22 @@ npm ci --omit=dev
 node bin/server.js
 ```
 
-You may pass arguments to the Vite build command using the `--assets-args` command line flag.
+你可以使用 `--assets-args` 命令行标志向 Vite 构建命令传递参数。
 
 ```sh
 node ace build --assets-args="--debug --base=/public"
 ```
 
-You may use the `--no-assets` flag to avoid compiling the frontend assets.
+你可以使用 `--no-assets` 标志来避免编译前端资源。
 
 ```sh
 node ace build --no-assets
 ```
 
-### What is a standalone build?
+### 什么是独立构建？
 
-Standalone build refers to the JavaScript output of your application that you can run without the original TypeScript source. 
+独立构建（standalone build）指的是你应用的 JavaScript 输出，你可以无需原始的 TypeScript 源代码就运行它。
 
-Creating a standalone build helps reduce the size of the code you deploy on your production server, as you do not have to copy both the source files and the JavaScript output.
+创建独立构建有助于减小部署到生产服务器上的代码体积，因为你无需同时复制源文件和 JavaScript 输出。
 
-After creating the production build, you can copy the `./build` to your production server, install dependencies, define environment variables, and run the application.
+创建生产构建后，你可以将 `./build` 复制到你的生产服务器，安装依赖，定义环境变量，并运行应用。
